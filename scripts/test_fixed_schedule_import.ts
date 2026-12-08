@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { strToU8, zipSync } from 'fflate';
 import { spawnSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -7,7 +8,7 @@ import { buildFixedScheduleImportPlan, fixedScheduleDocumentFromDatabase } from 
 import { onRequestPost } from '../functions/api/admin/schedules/fixed';
 import { onRequestPost as refreshSchedule } from '../functions/api/admin/schedules/refresh';
 import { fixedScheduleForDay } from '../src/features/tab/calendar';
-import { parseFixedScheduleCsv } from '../src/features/tab/fixedScheduleCsv';
+import { FIXED_SCHEDULE_CSV_COLUMNS, parseFixedScheduleCsv, parseFixedScheduleXlsx } from '../src/features/tab/fixedScheduleCsv';
 import type { FixedScheduleDocument } from '../src/features/tab/calendar';
 
 const document: FixedScheduleDocument = {
@@ -46,6 +47,29 @@ exception,club-add,M104,社团活动,,,,,15:00,16:00,2026-12-09,add,,
 assert.equal((await buildFixedScheduleImportPlan({ document: csvDocument, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision,
   (await buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision,
   'MAC CSV and equivalent normalized JSON must produce the same schedule revision.');
+const cell = (ref: string, value: string | number) => `<c r="${ref}"${typeof value === 'number' ? '' : ' t="inlineStr"'}>${typeof value === 'number' ? `<v>${value}</v>` : `<is><t>${value}</t></is>`}</c>`;
+const row = (index: number, values: (string | number)[]) => `<row r="${index}">${values.map((value, column) => cell(`${String.fromCharCode(65 + column)}${index}`, value)).join('')}</row>`;
+const metadataRows = [row(1, ['MAC Fixed Schedule XLSX v1']), row(2, ['key', 'value']), ...Object.entries({ room_id: 'M104', mode: 'demo', data_state: 'valid', valid_from: '2026-12-07', valid_through: '2026-12-14', week_anchor: '2026-12-07', anchor_week_pattern: 'odd' }).map(([key, value], index) => row(index + 3, [key, value]))];
+const scheduleRows = [row(1, [...FIXED_SCHEDULE_CSV_COLUMNS]),
+  row(2, ['rule', 'math', 'M104', '数学,工作室', 2, 'every', '2026-12-07', '2026-12-14', 510 / 1440, 560 / 1440, '', '', '', '']),
+  row(3, ['rule', 'science', 'M104', '科学', 2, 'odd', '2026-12-07', '2026-12-14', '10:00', '10:50', '', '', '', '']),
+  row(4, ['exception', 'math-move', 'M104', '', '', '', '', '', '', '', '2026-12-08', 'move', 'math', 'M105']),
+  row(5, ['exception', 'club-add', 'M104', '社团活动', '', '', '', '', '15:00', '16:00', '2026-12-09', 'add', '', ''])];
+const workbookFiles = {
+  'xl/workbook.xml': strToU8('<workbook xmlns:r="urn:test"><sheets><sheet name="Metadata" sheetId="1" r:id="rId1"/><sheet name="Schedule" sheetId="2" r:id="rId2"/></sheets></workbook>'),
+  'xl/_rels/workbook.xml.rels': strToU8('<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Target="worksheets/sheet2.xml"/></Relationships>'),
+  'xl/worksheets/sheet1.xml': strToU8(`<worksheet><sheetData>${metadataRows.join('')}</sheetData></worksheet>`),
+  'xl/worksheets/sheet2.xml': strToU8(`<worksheet><sheetData>${scheduleRows.join('')}</sheetData></worksheet>`),
+};
+const workbookBytes = zipSync(workbookFiles);
+const xlsxDocument = await parseFixedScheduleXlsx(workbookBytes.buffer.slice(workbookBytes.byteOffset, workbookBytes.byteOffset + workbookBytes.byteLength) as ArrayBuffer);
+assert.equal((await buildFixedScheduleImportPlan({ document: xlsxDocument, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision,
+  (await buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision,
+  'MAC XLSX and equivalent normalized JSON must produce the same semantic revision.');
+const asArrayBuffer = (bytes: Uint8Array) => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+await assert.rejects(() => parseFixedScheduleXlsx(asArrayBuffer(zipSync({ ...workbookFiles, 'xl/_rels/workbook.xml.rels': strToU8('<Relationships><Relationship Id="rId1" Target="../worksheets/sheet1.xml"/><Relationship Id="rId2" Target="worksheets/sheet2.xml"/></Relationships>') }))), /XLSX_SHEET_PATH_INVALID/);
+await assert.rejects(() => parseFixedScheduleXlsx(asArrayBuffer(zipSync({ ...workbookFiles, 'xl/worksheets/sheet2.xml': strToU8(`<worksheet><sheetData><row r="2"><c r="A2"><f>1+1</f><v>2</v></c></row></sheetData></worksheet>`) }))), /XLSX_FORMULA_OR_ERROR_CELL/);
+await assert.rejects(() => parseFixedScheduleXlsx(new ArrayBuffer(262_145)), /XLSX_FILE_SIZE_LIMIT/);
 assert.equal((await buildFixedScheduleImportPlan({ document: { ...csvDocument, rules: [], exceptions: [csvDocument.exceptions[1]] }, roomId: 'M104', from: '2026-12-09', days: 1 })).entries.length, 1, 'A date-only fixed schedule may be represented by add exceptions without invented recurrence rules.');
 assert.throws(() => parseFixedScheduleCsv('# room_id=M104\nnot,a,valid,header'), /CSV_METADATA_MISSING/);
 

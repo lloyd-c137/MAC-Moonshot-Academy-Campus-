@@ -8,7 +8,7 @@ import { type CampusConfig, type RoomOverride, type SensorBinding, useCampusConf
 import { type DeviceInfo, type LiveRoomReading, fetchDevices, fetchRoomReadings, formatAge } from '../services/sensorApi';
 import type { AccessStatus } from '../types/campus';
 import type { FixedScheduleDocument } from '../features/tab/calendar';
-import { parseFixedScheduleCsv } from '../features/tab/fixedScheduleCsv';
+import { parseFixedScheduleCsv, parseFixedScheduleXlsx } from '../features/tab/fixedScheduleCsv';
 
 type Section = 'schedules' | 'sensors' | 'rooms' | 'site' | 'publish';
 
@@ -172,12 +172,15 @@ const ScheduleImportSection: React.FC = () => {
   const importFile = async (file?: File) => {
     setPreview(null); setResult(null); setError(null);
     if (!file) { setDocument(null); return; }
-    if (file.size > 262_144) { setDocument(null); setError('JSON 文件最大 256 KB。'); return; }
+    if (file.size > 262_144) { setDocument(null); setError('课表文件最大 256 KB。'); return; }
     try {
-          const content = await file.text();
-          const parsed = (file.name.toLowerCase().endsWith('.csv') ? parseFixedScheduleCsv(content) : JSON.parse(content)) as FixedScheduleDocument;
+      const extension = file.name.toLowerCase().split('.').pop();
+      const parsed = (extension === 'csv' ? parseFixedScheduleCsv(await file.text())
+        : extension === 'xlsx' ? await parseFixedScheduleXlsx(await file.arrayBuffer())
+          : JSON.parse(await file.text())) as FixedScheduleDocument;
       const nextRoom = parsed.rules?.[0]?.roomId ?? parsed.exceptions?.[0]?.roomId ?? '';
-      if (parsed.schemaVersion !== 1 || parsed.source?.type !== 'fixed' || !nextRoom || parsed.rules.some((rule) => rule.roomId !== nextRoom)) throw new Error('当前导入器要求一个空间一份固定课表 JSON。');
+      const recordRooms = [...(parsed.rules ?? []).map((rule) => rule.roomId), ...(parsed.exceptions ?? []).map((item) => item.roomId)];
+      if (parsed.schemaVersion !== 1 || parsed.source?.type !== 'fixed' || !nextRoom || recordRooms.some((id) => id !== nextRoom)) throw new Error('当前导入器要求每个空间单独使用一份 Fixed Schedule 文件。');
       setDocument(parsed);
       setRoomId(nextRoom);
       setFrom(parsed.validFrom);
@@ -239,9 +242,9 @@ const ScheduleImportSection: React.FC = () => {
       <section className={card}>
         <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-ink/20 bg-white/70 px-4 text-center hover:border-ink/40">
           <FileUp className="h-5 w-5 text-ink-soft" />
-          <span className="text-[14px] font-medium text-ink">选择 Fixed Schedule JSON 或 MAC CSV</span>
+          <span className="text-[14px] font-medium text-ink">选择 Fixed Schedule JSON、CSV 或 XLSX</span>
           <span className="text-[12px] text-crater">一个空间一份文件，最大 256 KB</span>
-          <input type="file" accept="application/json,.json,text/csv,.csv" className="sr-only" onChange={(event) => void importFile(event.target.files?.[0])} />
+          <input type="file" accept="application/json,.json,text/csv,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx" className="sr-only" onChange={(event) => void importFile(event.target.files?.[0])} />
         </label>
         {document && <p className="mt-3 text-[13px] text-ink-soft">已载入 {document.rules.length} 条周期规则、{document.exceptions.length} 条日期例外；来源 fixed · {document.source.mode}。</p>}
 

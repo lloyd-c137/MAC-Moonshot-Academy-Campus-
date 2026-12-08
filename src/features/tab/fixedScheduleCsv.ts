@@ -1,6 +1,7 @@
 import { fixedScheduleForDay, type FixedScheduleDocument } from './calendar';
 
 const columns = ['record_type', 'id', 'room_id', 'title', 'weekday', 'week_pattern', 'starts_on', 'ends_on', 'start', 'end', 'date', 'exception_type', 'rule_id', 'destination_room_id'] as const;
+export const FIXED_SCHEDULE_CSV_COLUMNS = columns;
 
 function parseRows(text: string): string[][] {
   const rows: string[][] = [];
@@ -84,4 +85,126 @@ export function parseFixedScheduleCsv(input: string): FixedScheduleDocument {
   };
   fixedScheduleForDay(document, roomId, document.validFrom);
   return document;
+}
+
+function csvCell(value: string) { return `"${value.replaceAll('"', '""')}"`; }
+
+function xmlText(value: string): string {
+  return value.replace(/&#(x[\da-f]+|\d+);/gi, (_, code: string) => String.fromCodePoint(code[0]?.toLowerCase() === 'x' ? parseInt(code.slice(1), 16) : Number(code)))
+    .replace(/&(?:amp|lt|gt|quot|apos);/g, (entity) => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" })[entity]!);
+}
+
+function attributes(tag: string): Record<string, string> {
+  return Object.fromEntries([...tag.matchAll(/([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((match) => [match[1], xmlText(match[2] ?? match[3] ?? '')]));
+}
+
+function xmlValue(block: string): string {
+  return [...block.matchAll(/<(?:[\w.-]+:)?t\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?t\s*>/g)].map((match) => xmlText(match[1])).join('');
+}
+
+function resolveWorkbookTarget(target: string): string {
+  const parts: string[] = [];
+  for (const part of (target.startsWith('/') ? target.slice(1) : `xl/${target}`).split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') { if (!parts.length) throw new Error('XLSX_SHEET_PATH_INVALID'); parts.pop(); }
+    else parts.push(part);
+  }
+  const path = parts.join('/');
+  if (!/^xl\/worksheets\/sheet\d+\.xml$/.test(path)) throw new Error('XLSX_SHEET_PATH_INVALID');
+  return path;
+}
+
+function sheetRows(xml: string, sharedStrings: string[]): string[][] {
+  if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('XLSX_XML_UNSAFE');
+  const matches = [...xml.matchAll(/<(?:[\w.-]+:)?row\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?row\s*>/g)];
+  if (matches.length > 2_000) throw new Error('XLSX_ROW_LIMIT');
+  return matches.map((rowMatch) => {
+    const cells: string[] = [];
+    for (const cellMatch of rowMatch[1].matchAll(/<(?:[\w.-]+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:[\w.-]+:)?c\s*>)/g)) {
+      const attrs = attributes(cellMatch[0].match(/^<[^>]+>/)?.[0] ?? '');
+      const address = attrs.r?.match(/^[A-Z]+/i)?.[0];
+      if (!address) throw new Error('XLSX_CELL_REFERENCE_INVALID');
+      const column = [...address.toUpperCase()].reduce((sum, letter) => sum * 26 + letter.charCodeAt(0) - 64, 0);
+      if (column > 32) throw new Error('XLSX_COLUMN_LIMIT');
+      const body = cellMatch[2] ?? '';
+      if (/<(?:[\w.-]+:)?f\b/.test(body) || attrs.t === 'e') throw new Error('XLSX_FORMULA_OR_ERROR_CELL');
+      let value = '';
+      if (attrs.t === 's') {
+        const index = Number(body.match(/<(?:[\w.-]+:)?v\b[^>]*>(\d+)<\//)?.[1]);
+        if (!Number.isInteger(index) || index < 0 || index >= sharedStrings.length) throw new Error('XLSX_SHARED_STRING_INVALID');
+        value = sharedStrings[index];
+      } else if (attrs.t === 'inlineStr') value = xmlValue(body);
+      else {
+        const raw = body.match(/<(?:[\w.-]+:)?v\b[^>]*>([\s\S]*?)<\//)?.[1] ?? '';
+        value = xmlText(raw);
+      }
+      cells[column - 1] = value;
+    }
+    return cells;
+  });
+}
+
+/** Read the small, non-macro MAC workbook subset; ZIP/XML limits keep untrusted uploads bounded. */
+export async function parseFixedScheduleXlsx(input: ArrayBuffer): Promise<FixedScheduleDocument> {
+  if (input.byteLength === 0 || input.byteLength > 262_144) throw new Error('XLSX_FILE_SIZE_LIMIT');
+  const { unzipSync } = await import('fflate');
+  let expandedSize = 0;
+  let extractedCount = 0;
+  const files = unzipSync(new Uint8Array(input), { filter: (file) => {
+    const allowed = file.name === 'xl/workbook.xml' || file.name === 'xl/_rels/workbook.xml.rels' || file.name === 'xl/sharedStrings.xml' || /^xl\/worksheets\/sheet\d+\.xml$/.test(file.name);
+    if (!allowed) return false;
+    if (file.originalSize > 2 * 1024 * 1024 || file.originalSize > Math.max(65_536, file.size * 100)) throw new Error('XLSX_COMPRESSION_RATIO_LIMIT');
+    extractedCount += 1;
+    expandedSize += file.originalSize;
+    if (extractedCount > 12 || expandedSize > 3 * 1024 * 1024) throw new Error('XLSX_EXPANDED_SIZE_LIMIT');
+    return true;
+  } });
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  const read = (name: string) => files[name] ? decoder.decode(files[name]) : '';
+  const workbookXml = read('xl/workbook.xml');
+  const relationsXml = read('xl/_rels/workbook.xml.rels');
+  if (!workbookXml || !relationsXml || /<!DOCTYPE|<!ENTITY/i.test(workbookXml + relationsXml)) throw new Error('XLSX_TEMPLATE_INVALID');
+  const relations = new Map([...relationsXml.matchAll(/<(?:[\w.-]+:)?Relationship\b[^>]*\/?\s*>/g)].map((match) => {
+    const attrs = attributes(match[0]);
+    return [attrs.Id, attrs.Target];
+  }));
+  const sheets = new Map([...workbookXml.matchAll(/<(?:[\w.-]+:)?sheet\b[^>]*\/?\s*>/g)].map((match) => {
+    const attrs = attributes(match[0]);
+    const relationId = attrs['r:id'] ?? attrs.id;
+    const target = relations.get(relationId);
+    return [attrs.name, target ? resolveWorkbookTarget(target) : ''];
+  }));
+  const metadataPath = sheets.get('Metadata');
+  const schedulePath = sheets.get('Schedule');
+  if (!metadataPath || !schedulePath || metadataPath === schedulePath || !files[metadataPath] || !files[schedulePath]) throw new Error('XLSX_TEMPLATE_INVALID');
+  const sharedXml = read('xl/sharedStrings.xml');
+  if (/<!DOCTYPE|<!ENTITY/i.test(sharedXml)) throw new Error('XLSX_XML_UNSAFE');
+  const sharedStrings = [...sharedXml.matchAll(/<(?:[\w.-]+:)?si\b[^>]*>([\s\S]*?)<\/(?:[\w.-]+:)?si\s*>/g)].map((match) => xmlValue(match[1]));
+  const metadataRows = sheetRows(read(metadataPath), sharedStrings);
+  const scheduleRows = sheetRows(read(schedulePath), sharedStrings);
+  if (metadataRows[0]?.[0]?.trim() !== 'MAC Fixed Schedule XLSX v1') throw new Error('XLSX_TEMPLATE_INVALID');
+  if (metadataRows[1]?.[0]?.trim().toLowerCase() !== 'key' || metadataRows[1]?.[1]?.trim().toLowerCase() !== 'value') throw new Error('XLSX_METADATA_HEADER_INVALID');
+  const directives = ['# MAC Fixed Schedule CSV v1'];
+  for (const [index, row] of metadataRows.slice(2).entries()) {
+    const key = row[0]; const raw = row[1];
+    if (!key && !raw) continue;
+    if (!key || !raw || row.length > 2) throw new Error(`XLSX_METADATA_VALUE:${index + 3}`);
+    directives.push(`# ${key.trim()}=${raw.trim()}`);
+  }
+  const header = scheduleRows[0]?.map((value) => value.trim()) ?? [];
+  if (header.length !== columns.length || header.some((value, index) => value !== columns[index])) throw new Error('XLSX_SCHEDULE_HEADER_INVALID');
+  const rows = [header, ...scheduleRows.slice(1).filter((row) => row.some(Boolean)).map((row, index) => {
+    if (row.length > header.length) throw new Error(`XLSX_COLUMN_COUNT:${index + 2}`);
+    return Array.from({ length: header.length }, (_, column) => {
+      const value = row[column] ?? '';
+      if ((header[column] === 'start' || header[column] === 'end') && /^\d+(?:\.\d+)?$/.test(value)) {
+        const serial = Number(value);
+        if (serial < 0 || serial >= 1) throw new Error(`XLSX_TIME_VALUE:${index + 2}:${column + 1}`);
+        const minutes = Math.round(serial * 1440);
+        return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+      }
+      return value;
+    });
+  })];
+  return parseFixedScheduleCsv(`${directives.join('\n')}\n${rows.map((row) => row.map(csvCell).join(',')).join('\n')}`);
 }
