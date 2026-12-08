@@ -107,3 +107,9 @@ Production deployment and physical device write remain unauthorized and not perf
 - Local Wrangler Pages/Workers + D1/R2 test with isolated synthetic admin/device credentials proved event create → shared calendar/public event read → device manifest/frame revision update. Idempotent replay did not duplicate; overlapping event returned 409; cancellation removed the public event and its frame boundary.
 - The first integration run exposed false conflicts when source schedule rows used `+08:00` while API writes used UTC `Z`. Added migration `0010_calendar_conflicts_compare_instants.sql` and SQLite regression coverage for timezone-normalized overlap, adjacency, source schedule precedence, and concurrent bookings. No overlap policy was relaxed.
 - `test:device-frame-producer`, `test:events-api`, `test:bookings-api`, `validate:calendar-conflicts`, `validate:m0`, `lint`, `build`, and `git diff --check` PASS. Production D1/R2, school identity, actual schedule and physical TAB refresh remain NOT_TESTED.
+
+## 2026-12-08 — M4 booking-to-TAB local runtime validation
+
+- Isolated Pages/Workers+D1/R2 integration with synthetic verified-member sessions, a second member and an explicitly local-only M123 booking policy proved booking → shared calendar → owner-only list/cancel → TAB manifest/frame boundaries. Same-user idempotency replay was stable; cross-user key reuse was rejected; another member could not read or cancel the booking.
+- Two simultaneous requests for one open interval returned exactly one `201` and one `409`; the device timeline showed reservation boundaries and removed them after owner cancellation.
+- Existing `test:bookings-api`, `test:booking-policy`, SQLite concurrent conflict validation, local event→frame tests, `validate:m0`, `lint`, and `build` pass. This does not authorize any real room policy or prove production identity, remote D1/R2, QR scanning, or physical display refresh.
