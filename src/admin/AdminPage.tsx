@@ -11,10 +11,11 @@ import type { FixedScheduleDocument } from '../features/tab/calendar';
 import { parseFixedScheduleCsv, parseFixedScheduleXlsx } from '../features/tab/fixedScheduleCsv';
 import { FixedScheduleWeeklyEditor } from './FixedScheduleWeeklyEditor';
 
-type Section = 'schedules' | 'sensors' | 'rooms' | 'site' | 'publish';
+type Section = 'schedules' | 'events' | 'sensors' | 'rooms' | 'site' | 'publish';
 
 const SECTIONS: Array<{ id: Section; label: string; hint: string; icon: typeof Cpu }> = [
   { id: 'schedules', label: '空间课表', hint: '导入固定课表到共享日历', icon: CalendarDays },
+  { id: 'events', label: '活动日历', hint: '发布、查看和取消空间活动', icon: CalendarDays },
   { id: 'sensors', label: '传感器接入', hint: '房间与传感器的对应关系', icon: Cpu },
   { id: 'rooms', label: '房间资料', hint: '名称、介绍、开放状态', icon: Building2 },
   { id: 'site', label: '站点设置', hint: '数据显示方式', icon: Settings2 },
@@ -120,6 +121,8 @@ export const AdminPage: React.FC = () => {
             <p className="text-crater">正在读取配置…</p>
           ) : section === 'schedules' ? (
             <ScheduleImportSection />
+          ) : section === 'events' ? (
+            <EventsSection />
           ) : section === 'sensors' ? (
             <SensorsSection draft={draft} update={update} />
           ) : section === 'rooms' ? (
@@ -304,6 +307,154 @@ const ScheduleImportSection: React.FC = () => {
           <button disabled={busy} onClick={() => void commit()} className="mt-4 h-10 rounded-full bg-flare px-5 text-[14px] font-semibold text-white hover:bg-ember disabled:opacity-40">{busy ? '提交中…' : '确认并写入共享日历'}</button>
         </section>
       )}
+    </div>
+  );
+};
+
+interface AdminEvent {
+  id: string;
+  space_id: string;
+  title: string;
+  description: string | null;
+  starts_at: string;
+  ends_at: string;
+  visibility: 'public' | 'campus' | 'private';
+  status: 'active' | 'cancelled' | 'conflict' | 'superseded';
+}
+
+const shanghaiInputValue = (date: Date) => {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(date);
+  const value = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
+  return `${value('year')}-${value('month')}-${value('day')}T${value('hour')}:${value('minute')}`;
+};
+
+const eventDate = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+const EventsSection: React.FC = () => {
+  const [events, setEvents] = useState<AdminEvent[] | null>(null);
+  const [spaceId, setSpaceId] = useState('');
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
+  const initialStart = useMemo(() => {
+    const date = new Date();
+    date.setMinutes(Math.ceil(date.getMinutes() / 30) * 30, 0, 0);
+    return shanghaiInputValue(date);
+  }, []);
+  const [startsAt, setStartsAt] = useState(initialStart);
+  const [endsAt, setEndsAt] = useState(() => {
+    const date = new Date();
+    date.setMinutes(Math.ceil(date.getMinutes() / 30) * 30 + 60, 0, 0);
+    return shanghaiInputValue(date);
+  });
+  const [visibility, setVisibility] = useState<AdminEvent['visibility']>('public');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const load = async () => {
+    setError(null);
+    try {
+      const response = await fetch('/api/events', { credentials: 'same-origin' });
+      const payload = await response.json().catch(() => ({})) as { events?: AdminEvent[]; error?: string };
+      if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('活动 API 不可用：当前纯 Vite 服务不托管 Pages Functions。');
+      if (!response.ok) throw new Error(payload.error ?? (response.status === 404 ? '活动 API 不可用：当前纯 Vite 服务不托管 Pages Functions。' : `活动服务返回 ${response.status}。`));
+      setEvents(Array.isArray(payload.events) ? payload.events : []);
+    } catch (cause) {
+      setEvents([]);
+      setError(cause instanceof Error ? cause.message : '读取活动失败。');
+    }
+  };
+
+  useEffect(() => { void load(); }, []);
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setBusy(true); setError(null); setNotice(null);
+    try {
+      if (!spaceId || !title.trim() || !startsAt || !endsAt) throw new Error('请填写活动空间、标题和起止时间。');
+      const starts = new Date(`${startsAt}:00+08:00`);
+      const ends = new Date(`${endsAt}:00+08:00`);
+      if (!Number.isFinite(starts.getTime()) || !Number.isFinite(ends.getTime()) || starts >= ends) throw new Error('结束时间必须晚于开始时间。');
+      const response = await fetch('/api/events', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'content-type': 'application/json', 'idempotency-key': idempotencyKey },
+        body: JSON.stringify({ space_id: spaceId, title: title.trim(), description: description.trim(), starts_at: starts.toISOString(), ends_at: ends.toISOString(), visibility }),
+      });
+      const payload = await response.json().catch(() => ({})) as { error?: string; id?: string };
+      if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('活动 API 不可用：请使用 Pages 本地运行器和测试 D1；没有数据写入。');
+      if (!response.ok) {
+        if (response.status === 401) throw new Error('需要有效的校园管理员会话；当前环境没有配置身份签发。');
+        if (response.status === 403) throw new Error('请求未通过同源安全校验。');
+        if (response.status === 404) throw new Error('活动 API 不可用：请使用 Pages 本地运行器和测试 D1；没有数据写入。');
+        if (response.status === 409) throw new Error('该空间在所选时间已有冲突日历记录。');
+        throw new Error(payload.error ?? `活动服务返回 ${response.status}。`);
+      }
+      setNotice(payload.id ? `活动已加入共享空间日历（${payload.id}）。` : '活动已加入共享空间日历。');
+      setTitle(''); setDescription('');
+      setIdempotencyKey(crypto.randomUUID());
+      await load();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '发布活动失败。');
+    } finally { setBusy(false); }
+  };
+
+  const cancel = async (item: AdminEvent) => {
+    if (!window.confirm(`取消「${item.title}」？该操作会同步更新共享日历与 TAB。`)) return;
+    setBusy(true); setError(null); setNotice(null);
+    try {
+      const response = await fetch(`/api/admin/events/${encodeURIComponent(item.id)}`, {
+        method: 'PATCH', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status: 'cancelled' }),
+      });
+      const payload = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('活动 API 不可用：当前纯 Vite 服务不托管 Pages Functions。');
+      if (!response.ok) {
+        if (response.status === 401) throw new Error('需要有效的校园管理员会话；当前环境没有配置身份签发。');
+        if (response.status === 404 && payload.error !== 'EVENT_NOT_FOUND') throw new Error('活动 API 不可用：当前纯 Vite 服务不托管 Pages Functions。');
+        if (response.status === 404) throw new Error('找不到该活动。');
+        throw new Error(payload.error ?? `活动服务返回 ${response.status}。`);
+      }
+      setNotice('活动已取消，共享日历与 TAB 会读取更新后的状态。');
+      await load();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : '取消活动失败。');
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <div className="space-y-8">
+      <header>
+        <h1 className="text-[28px] font-semibold tracking-tight">活动日历</h1>
+        <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-crater">活动与课程、预约写入同一空间日历。时间按校园时区 Asia/Shanghai 提交；空间冲突由服务端拒绝。</p>
+      </header>
+      <form className={card} onSubmit={(event) => void submit(event)}>
+        <h2 className="text-[17px] font-semibold">发布空间活动</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <label className="md:col-span-2"><span className={label}>活动标题</span><input className={`${input} mt-1.5`} maxLength={180} required value={title} onChange={(event) => setTitle(event.target.value)} placeholder="例如：开放工作室" /></label>
+          <label><span className={label}>空间</span><select className={`${input} mt-1.5`} required value={spaceId} onChange={(event) => setSpaceId(event.target.value)}><option value="">选择空间</option>{CAMPUS_SPACES.map((space) => <option key={space.id} value={space.id}>{displayName(space)}</option>)}</select></label>
+          <label><span className={label}>可见范围</span><select className={`${input} mt-1.5`} value={visibility} onChange={(event) => setVisibility(event.target.value as AdminEvent['visibility'])}><option value="public">公开</option><option value="campus">校园成员</option><option value="private">仅组织者与管理员</option></select></label>
+          <label><span className={label}>开始时间 · Asia/Shanghai</span><input type="datetime-local" className={`${input} mt-1.5`} required value={startsAt} onChange={(event) => setStartsAt(event.target.value)} /></label>
+          <label><span className={label}>结束时间 · Asia/Shanghai</span><input type="datetime-local" className={`${input} mt-1.5`} required value={endsAt} onChange={(event) => setEndsAt(event.target.value)} /></label>
+          <label className="md:col-span-2"><span className={label}>活动说明（可选）</span><textarea className={`${input} mt-1.5 min-h-24 resize-y`} maxLength={4000} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="说明活动内容或参与方式" /></label>
+        </div>
+        <button disabled={busy} className="mt-5 flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"><Plus className="h-4 w-4" />{busy ? '处理中…' : '发布活动'}</button>
+        <p className="mt-2 text-[12px] text-crater">需要管理员会话。成功发布后，活动进入 MAC 共享日历并可用于空间状态和 TAB 画面。</p>
+      </form>
+
+      <section className={card}>
+        <div className="flex items-center justify-between gap-4"><div><h2 className="text-[17px] font-semibold">即将开始的活动</h2><p className="mt-1 text-[13px] text-crater">根据当前活动 API 的可见范围返回。</p></div><button type="button" onClick={() => void load()} disabled={busy} className="flex h-9 items-center gap-1.5 rounded-full border hairline bg-white px-3 text-[13px] font-medium text-ink-soft hover:text-ink disabled:opacity-40"><RefreshCw className="h-4 w-4" />刷新</button></div>
+        {events === null ? <p className="mt-5 text-[14px] text-crater">正在读取活动…</p> : events.length === 0 ? <p className="mt-5 text-[14px] text-crater">暂时没有可见的即将开始活动。</p> : (
+          <ul className="mt-4 divide-y divide-ink/10">{events.map((item) => {
+            const space = CAMPUS_SPACES.find((entry) => entry.id === item.space_id);
+            return <li key={item.id} className="flex flex-wrap items-center gap-3 py-4"><div className="min-w-[220px] flex-1"><p className="font-medium text-ink">{item.title}</p><p className="mt-1 text-[13px] text-crater">{space ? displayName(space) : item.space_id} · {eventDate.format(new Date(item.starts_at))}–{eventDate.format(new Date(item.ends_at))} · {{ public: '公开', campus: '校园', private: '私有' }[item.visibility]}</p>{item.description && <p className="mt-1 max-w-[64ch] text-[13px] text-ink-soft">{item.description}</p>}</div><span className="rounded-full bg-calm/10 px-2.5 py-1 text-[12px] text-calm">{item.status === 'active' ? '已发布' : item.status}</span>{item.status === 'active' && <button type="button" disabled={busy} onClick={() => void cancel(item)} className="h-9 rounded-full border border-alert/20 px-3 text-[13px] text-alert hover:bg-alert/5 disabled:opacity-40">取消活动</button>}</li>;
+          })}</ul>
+        )}
+      </section>
+      {error && <p role="alert" className="rounded-[10px] bg-alert/10 px-3 py-2 text-[13px] text-alert">{error}</p>}
+      {notice && <p role="status" className="rounded-[10px] bg-calm/10 px-3 py-2 text-[13px] text-calm">{notice}</p>}
     </div>
   );
 };
