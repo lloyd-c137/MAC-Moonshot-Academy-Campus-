@@ -1,6 +1,7 @@
 #include <cassert>
 #include <iostream>
 #include "tab/device_core.hpp"
+#include "tab/ota_core.hpp"
 
 struct FakeMillis : tab::MonotonicMillis { uint64_t value = 0; uint64_t millis() override { return value; } };
 struct FakeClock : tab::ClockProvider { int64_t value = 150; bool valid = true; bool nowEpoch(int64_t& epoch) override { epoch = value; return valid; } };
@@ -9,6 +10,30 @@ struct FakeFrameClient : tab::FrameClient { tab::DownloadedFrame value; bool ok 
 struct FakeDisplay : tab::DisplayDriverAdapter { int refreshes = 0; bool ok = true; bool refreshMono1(const uint8_t*, size_t) override { ++refreshes; return ok; } void sleepPanel() override {} };
 struct FakeStore : tab::DeviceStateStore { std::string revision; std::string displayedRevision() override { return revision; } bool storeDisplayedRevision(const std::string& value, const std::string&) override { revision = value; return true; } };
 int main() {
+  tab::OtaReleaseMetadata release;
+  release.version = "2.0.0";
+  release.hardwareModel = "esp32l-f53";
+  release.sha256 = std::string(64, 'a');
+  release.signatureAlgorithm = "ed25519";
+  release.signingKeyId = "mac-ota-2026";
+  release.path = "/api/devices/me/firmware/2.0.0";
+  release.byteLength = 300000;
+  assert(tab::validOtaRelease(release, "esp32l-f53", "mac-ota-2026", 0x140000));
+  release.hardwareModel = "other-board";
+  assert(!tab::validOtaRelease(release, "esp32l-f53", "mac-ota-2026", 0x140000));
+  release.hardwareModel = "esp32l-f53";
+  release.signingKeyId = "untrusted-key";
+  assert(!tab::validOtaRelease(release, "esp32l-f53", "mac-ota-2026", 0x140000));
+  release.signingKeyId = "mac-ota-2026";
+  release.path = "/api/devices/me/firmware/../admin";
+  assert(!tab::validOtaRelease(release, "esp32l-f53", "mac-ota-2026", 0x140000));
+  release.path = "/api/devices/me/firmware/2.0.0";
+  release.byteLength = 0x140001;
+  assert(!tab::validOtaRelease(release, "esp32l-f53", "mac-ota-2026", 0x140000));
+  assert(tab::firmwareVersionAtLeast("1.4.0", "1.2.3"));
+  assert(!tab::firmwareVersionAtLeast("1.2.2", "1.2.3"));
+  assert(!tab::firmwareVersionAtLeast("mvp-online-v1", "1.2.3"));
+
   tab::Manifest manifest{"M123", "2026-11-10", 1, "schedule-v1", 48000, 900, {
     {100, 200, "frame-a", "/a.bin", 48000, "a"},
     {200, 300, "frame-b", "/b.bin", 48000, "b"},

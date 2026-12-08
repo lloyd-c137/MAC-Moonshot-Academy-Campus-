@@ -20,3 +20,18 @@
 #ifndef TAB_TLS_ROOT_CA
 #define TAB_TLS_ROOT_CA ""
 #endif
+
+// OTA stays disabled until these match the authorized release channel.
+// The Ed25519 public key is not secret; never place a private signing key here.
+#ifndef TAB_FIRMWARE_HARDWARE_MODEL
+#define TAB_FIRMWARE_HARDWARE_MODEL ""
+#endif
+#ifndef TAB_FIRMWARE_VERSION
+#define TAB_FIRMWARE_VERSION "mvp-online-v1"
+#endif
+#ifndef TAB_OTA_SIGNING_KEY_ID
+#define TAB_OTA_SIGNING_KEY_ID ""
+#endif
+#ifndef TAB_OTA_PUBLIC_KEY_HEX
+#define TAB_OTA_PUBLIC_KEY_HEX ""
+#endif
