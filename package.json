@@ -27,6 +27,9 @@
     "test:m0-auth": "tsx scripts/test_m0_auth.ts",
     "validate:m0": "npm run seed:mvp-spaces && python3 scripts/validate_m0.py && npm run test:m0-auth",
     "test:space-calendar": "tsx scripts/test_space_calendar.ts",
+    "test:tab-schedule": "npm run test:space-calendar",
+    "test:epaper-render": "tsx scripts/test_epaper_render.ts",
+    "test:device-api": "tsx scripts/test_device_api.ts",
     "rebuild:nav-grid": "python3 scripts/build_nav_grid.py",
     "validate:nav-grid": "python3 scripts/validate_nav_grid.py",
     "preview": "vite preview",
@@ -35,6 +38,7 @@
     "build:tab-firmware-fixed": "uvx --from platformio platformio run -d firmware/tab"
   },
   "dependencies": {
+    "@cf-wasm/resvg": "0.4.0",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",

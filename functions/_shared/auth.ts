@@ -8,6 +8,7 @@ interface D1Statement {
   bind(...values: unknown[]): D1Statement;
   first<T>(): Promise<T | null>;
   all<T>(): Promise<D1Result<T>>;
+  run(): Promise<{ success: boolean; meta?: { changes?: number } }>;
 }
 export interface AuthDatabase { prepare(sql: string): D1Statement }
 export interface AuthEnvironment { DB?: AuthDatabase }

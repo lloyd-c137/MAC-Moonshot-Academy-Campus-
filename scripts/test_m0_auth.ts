@@ -32,11 +32,13 @@ const db: AuthDatabase = {
             return null;
           },
           async all<T>() { return { results: [] as T[] }; },
+          async run() { return { success: true, meta: { changes: 1 } }; },
         };
         return bound;
       },
       async first<T>() { return null as T | null; },
       async all<T>() { return { results: [] as T[] }; },
+      async run() { return { success: true, meta: { changes: 1 } }; },
     };
   },
 };

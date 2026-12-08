@@ -1,0 +1,45 @@
+import { authenticateRequest, type AuthEnvironment, type Actor } from './auth';
+
+export type DeviceActor = Extract<Actor, { type: 'device' }>;
+export type BoundDeviceActor = Omit<DeviceActor, 'spaceId'> & { spaceId: string };
+
+export interface DeviceApiEnvironment extends AuthEnvironment {
+  FRAMES?: {
+    get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer>; httpMetadata?: { contentType?: string } } | null>;
+  };
+}
+
+export function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store, max-age=0', 'x-content-type-options': 'nosniff' },
+  });
+}
+
+export async function boundDevice(request: Request, env: DeviceApiEnvironment): Promise<BoundDeviceActor | null> {
+  const actor = await authenticateRequest(request, env);
+  return actor?.type === 'device' && actor.spaceId && actor.bindingRevision !== null
+    ? { ...actor, spaceId: actor.spaceId, bindingRevision: actor.bindingRevision }
+    : null;
+}
+
+export function shanghaiDate(now = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+export function nextDate(date: string): string {
+  const day = new Date(`${date}T00:00:00Z`);
+  day.setUTCDate(day.getUTCDate() + 1);
+  return day.toISOString().slice(0, 10);
+}
+
+export const toEffectiveTime = (date: string, value: string) => value === '24:00'
+  ? `${nextDate(date)}T00:00:00+08:00`
+  : `${date}T${value}:00+08:00`;
+
+export async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map((value) => value.toString(16).padStart(2, '0')).join('');
+}

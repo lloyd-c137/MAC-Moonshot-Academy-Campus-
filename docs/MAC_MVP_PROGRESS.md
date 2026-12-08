@@ -15,11 +15,11 @@
 |---|---|---|
 | M0 Foundation | IN_PROGRESS / PARTIAL | Local D1 schema, 165-ID seed, fail-closed auth primitives implemented. Awaiting Cloudflare environment bindings and school identity decision; see audit. |
 | M1 Schedule | IN_PROGRESS / PARTIAL | Fixed weekly/odd-even/exception expansion and normalized SEIUE contract share `DailySchedule`/`displayViewModel`; Week 12 room detail reuses same projection. `npm run test:space-calendar`, `npm run validate:m0`, `npm run lint`, `npm run build` PASS. D1 persistence/import API and authoritative current fixed schedule are not available; live SEIUE remains unverified. See [`MAC_MVP_M1_SCHEDULE.md`](MAC_MVP_M1_SCHEDULE.md). |
-| M2 TAB Online | TODO | Rendering spike and firmware build; hardware not tested |
+| M2 TAB Online | IN_PROGRESS / PARTIAL | Added bound-device config/manifest/frame/heartbeat/display-result handlers, private frame metadata schema, and explicit-font SVG→mono1 renderer. Device handler mock tests, local CJK render, firmware host tests and ESP32 compile pass. No frame producer, Cloudflare D1/R2 binding, live Workerd test, network firmware, or physical refresh yet; see [`MAC_MVP_M2_DEVICE.md`](MAC_MVP_M2_DEVICE.md). |
 | M3 Events | TODO | Real data and publication |
 | M4 Booking | TODO | Atomic conflict protection and authenticated flow |
 | M5 Ops/OTA | TODO | Bootloader/slot validation, signed update |
 | M6 Pilot | TODO | School authorization, installation, real acceptance |
 
-Latest pushed implementation commit: `33886a7d00cdc2d90dcaf778c4f4456b8b942bed` (M1 schedule foundation; PR #13 remains Draft).
+Latest pushed implementation commit: `33886a7d00cdc2d90dcaf778c4f4456b8b942bed` (M1 schedule foundation; M2 checkpoint is being prepared). PR #13 remains Draft.
 Production deployment and physical device write remain unauthorized and not performed. Final pilot thresholds TBD.
