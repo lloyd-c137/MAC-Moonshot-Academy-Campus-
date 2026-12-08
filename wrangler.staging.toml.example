@@ -15,8 +15,8 @@ SEIUE_TYPE_MAP_JSON = "{}"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "mac-mvp-staging"
-database_id = "REPLACE_WITH_DEDICATED_STAGING_D1_ID"
+database_name = "general"
+database_id = "REPLACE_WITH_GENERAL_D1_ID"
 migrations_dir = "./migrations"
 
 [[r2_buckets]]

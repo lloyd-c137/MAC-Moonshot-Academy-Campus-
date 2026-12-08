@@ -1,35 +1,36 @@
 # MAC Cloudflare Staging Runbook
 
-Status: PREPARATION COMPLETE / REMOTE D1 BLOCKED
+Status: ISOLATED STAGING DEPLOYED / READ-ONLY SMOKE PASSED
 Production: untouched. Runbook commands target a new, isolated `mac-mvp-staging` Pages project and D1 only.
 
 ## Resource inventory and blocker
 
-- Wrangler is authenticated to the MAC Cloudflare account. Current read-only D1 inventory returns exactly 10 databases; none is MAC-owned. Existing names belong to other applications and are not candidates for reuse/deletion.
-- A read-only `wrangler d1 create mac-mvp-staging` attempt returned the account error **“maximum number of D1 databases for your account”**. No D1 was created, removed or repurposed.
-- [Cloudflare's D1 limits](https://developers.cloudflare.com/d1/platform/limits/) document a Free tier maximum of 10 databases; a paid Workers account has a higher database quota. The account plan could not be read conclusively because the current Wrangler OAuth token lacks the billing scope. Inventory count + rejection are consistent with the Free 10-database limit; the exact billing plan remains unverified.
-- Existing private R2 bucket `mac-mvp-staging` is present. It is not currently bound to a deployed MAC application. It can hold private `FRAMES` and `FIRMWARE` objects under separate prefixes/bindings.
-- No Pages staging project, D1 binding, remote migrations, application secrets, Cron deployment or remote smoke test was created in this task. Production Pages configuration was not changed.
+- Wrangler is authenticated to the MAC Cloudflare account. After the owner explicitly authorized a D1 named `general`, `wrangler d1 create general` succeeded in APAC. All 12 checked-in application migrations are now applied, including the seed of 165 stable source space identities. It is reserved by this deployment for MAC Staging and will not be attached to Production.
+- The earlier `mac-mvp-staging` D1 creation attempt had been rejected at the account limit. The current D1 inventory now includes the newly created `general`; the account's exact billing plan remains unverified because the Wrangler OAuth token lacks billing-read scope. [Cloudflare's D1 limits](https://developers.cloudflare.com/d1/platform/limits/) document Free at 10 databases and Workers Paid at a higher quota.
+- Existing private R2 bucket `mac-mvp-staging` is present. It is intended for private `FRAMES` and `FIRMWARE` objects under separate bindings.
+- The existing production Pages project is `mac-github` and owns the live MAC domains. A separate `mac-mvp-staging` Pages project was created with branch `staging` as its production branch; the project is isolated and does not own the live MAC domains. Do not modify `mac-github` or its domains.
+- The first Staging deployment is available at `https://mac-mvp-staging.pages.dev` (deployment `134295e6-870a-4e62-82b5-a050ca8a9803`). The explicitly authorized deployment applied all 12 migrations to `general`; remote D1 has 165 seeded source space identities and no schedule imports.
 
 ## Prepared files
 
-- `wrangler.staging.toml.example`: separate Pages project name, `MAC_ENV=staging`, placeholder dedicated D1 ID, private R2 bindings, safe non-secret variables. No secret values.
-- `wrangler.schedule-cron.toml.example`: Cron Worker on a separately named staging D1 with the five-minute trigger; no Production D1 ID.
-- `scripts/deploy_staging.sh`: fails closed unless explicitly targeted as Staging, config uses only `mac-mvp-staging`, no placeholder ID remains, private R2 exists, and the dedicated staging D1 is discoverable. It applies migrations, builds, then deploys only the isolated staging Pages project.
+- `wrangler.staging.toml.example`: separate Pages project name, `MAC_ENV=staging`, placeholder `general` D1 ID, private R2 bindings, safe non-secret variables. No secret values.
+- `wrangler.schedule-cron.toml.example`: Cron Worker on the Staging `general` D1 with the five-minute trigger; no Production D1 ID.
+- `scripts/deploy_staging.sh`: fails closed unless explicitly targeted as Staging, config uses only the `mac-mvp-staging` Pages project, no placeholder ID remains, private R2 exists, and the `general` D1 is discoverable. It applies migrations, builds, temporarily stages the ignored root `wrangler.toml` required by Pages, then deploys only the isolated Staging Pages project.
 - `scripts/staging_smoke.ts`: read-only HTTPS smoke for the page, auth introspection, unauthenticated Admin API and unauthenticated device API. It does not create users, bookings, events, objects, or secrets.
 - `npm run audit:public-data`: tracked-source credential/private-firmware check.
 
-## After the owner provides isolated D1 capacity
+## Staging deployment steps
 
-1. Create a dedicated D1 named `mac-mvp-staging`; do not bind an unrelated application database. Save its ID in a local ignored `wrangler.staging.toml` copied from the example.
+1. The owner-authorized `general` D1 is already created for this MAC Staging deployment. Copy the example to the ignored local `wrangler.staging.toml` and insert the verified `general` D1 ID; never commit that environment file. The deploy script stages a temporary ignored root `wrangler.toml` because Pages does not accept a custom config path.
 2. Verify the `mac-mvp-staging` private bucket and create/authorize only the required staging font object. Keep the bucket private; no public bucket URL.
 3. Configure the Pages Staging secrets interactively with `npx wrangler pages secret put NAME --project-name mac-mvp-staging`. Minimum Staging auth secrets: `STAGING_ADMIN_LOGIN_SECRET`, `STAGING_MEMBER_LOGIN_SECRET`, `STAGING_MEMBER2_LOGIN_SECRET` (three distinct random values, each >=32 chars). Never put them in the TOML or command-line arguments.
 4. Configure corresponding secrets on the Cron Worker (`npx wrangler secret put NAME --config wrangler.schedule-cron.toml`) only when authorized SEIUE credentials exist. `SEIUE_CLIENT_ID`, `SEIUE_CLIENT_SECRET`, `SEIUE_SCHOOL_ID`, `SEIUE_PERMISSION_SCOPE`, and confirmed `SEIUE_TYPE_MAP_JSON` remain absent until granted. Missing or unknown type mapping intentionally leaves SEIUE sync unavailable/stale.
 5. Configure the approved OTA public key/key ID for Staging; the private signing key belongs in a protected secret provider, never the repository.
-6. Run `MAC_DEPLOY_TARGET=staging npm run deploy:staging`. This is not a Production deployment path.
-7. Review the remote migration list, then run `MAC_STAGING_URL=https://<isolated-preview-host> npm run test:staging-smoke`.
-8. Use dedicated synthetic Admin/member test accounts to verify import/read/policy/event/booking/remote D1 conflict behavior and private frame/R2 auth. Do not import the public-repository school schedule files.
-9. Deploy the Cron Worker from its staging-only config and verify fixed refresh plus SEIUE stale behavior in Worker logs; logs should contain safe result counts/codes only.
+6. The isolated `mac-mvp-staging` Pages project has been created with production branch `staging`. Never target the existing production `mac-github` project or its custom domains.
+7. The first isolated deployment was made with `MAC_DEPLOY_TARGET=staging npm run deploy:staging`; do not point this command at Production.
+8. Smoke test: `MAC_STAGING_URL=https://mac-mvp-staging.pages.dev npm run test:staging-smoke` passed. The exact immutable deployment URL is `https://134295e6.mac-mvp-staging.pages.dev`.
+9. Use dedicated synthetic Admin/member test accounts to verify import/read/policy/event/booking/remote D1 conflict behavior and private frame/R2 auth. Do not import the public-repository school schedule files.
+10. Deploy the Cron Worker from its staging-only config and verify fixed refresh plus SEIUE stale behavior in Worker logs; logs should contain safe result counts/codes only.
 
 ## Rollback
 
@@ -40,4 +41,4 @@ Production: untouched. Runbook commands target a new, isolated `mac-mvp-staging`
 
 ## Smoke results
 
-Remote smoke: **NOT_RUN** — there is no dedicated remote Staging D1 or bound Pages runtime. Local API/module tests do not count as Cloudflare Staging acceptance.
+Remote smoke: **PASS (read-only only)** — HTTPS page, auth introspection (`authenticated=false`), and fail-closed unauthenticated Admin and Device APIs passed against `https://mac-mvp-staging.pages.dev`. All 12 migrations are applied. The synthetic Staging login secrets are not configured, so authenticated Admin/Booking workflows, writes, R2 object access, Cron and OTA remain untested. No real timetable data was imported. Production is untouched.

@@ -11,10 +11,10 @@ Evidence is classified as `IMPLEMENTED`, `TESTED`, `VERIFIED_ON_HARDWARE`, `VERI
 | G1-04 | Current authoritative schedule | BLOCKED | Week 12 is historical/inferred; source course data not imported. |
 | G1-05 | Public repository does not expose data classified private | BLOCKED | Source files are tracked in a public Git repository. They are not client/public static bundle inputs. Owner must decide repo visibility/history remedy before further sharing. |
 | G1-06 | Per-space SEIUE source sync into the Shared Space Calendar | IMPLEMENTED + CONTRACT TESTED (local); live BLOCKED | `test:seiue`, `test:seiue-sync`, `validate:seiue-sql`, and `test:admin-workflows` pass against synthetic official-shape fixtures, a service fake, and the exact extracted upsert on SQLite. No authorized tenant credentials, mapping or live API call. |
-| G2-01 | Isolated remote Cloudflare D1 | BLOCKED | Read-only Wrangler inventory reports 10 existing DBs and no MAC D1; creation returned account database-limit error. No unrelated DB was altered. |
-| G2-02 | Private Staging R2 | IMPLEMENTED | Bucket `mac-mvp-staging` exists; no app binding/upload test until D1 and Pages Preview config are ready. |
-| G2-03 | Pages Preview environment with DB/R2 bindings, runtime auth, schedule imports, events, bookings, device frames and OTA | NOT_TESTED | Existing PR preview is Git-backed, but has no staging D1 binding; Pages project production settings were downloaded read-only and show only build config/skip-install var. |
-| G2-04 | Reproducible isolated Staging deployment preparation | IMPLEMENTED (local validation) | Template/config validator, fail-closed deploy script, R2/D1 preflight, read-only smoke script and rollback runbook. Actual remote deployment awaits dedicated D1 capacity. |
+| G2-01 | Isolated remote Cloudflare D1 | VERIFIED_IN_STAGING | Owner-authorized `general` D1 created in APAC; all 12 migrations applied and a remote read-only query confirms 165 seeded space identities. UUID is stored only in ignored local config. |
+| G2-02 | Private Staging R2 | IMPLEMENTED | Private bucket `mac-mvp-staging` exists and is bound in the isolated Pages config; object-level runtime access remains untested. |
+| G2-03 | Pages Preview environment with DB/R2 bindings, runtime auth, schedule imports, events, bookings, device frames and OTA | PARTIAL (read-only remote smoke) | Isolated `mac-mvp-staging` deployment responds over HTTPS; anonymous auth introspection and fail-closed Admin/Device APIs pass. All 12 migrations applied to `general`; authenticated flows, writes, R2 objects, Cron and OTA are not tested because Staging secrets/fixtures are not configured. |
+| G2-04 | Reproducible isolated Staging deployment preparation | VERIFIED_IN_STAGING (deployment path) | Guarded deploy script migrated D1 `general`, built the app and deployed project `mac-mvp-staging`; read-only smoke passed. Production `mac-github` remains untouched. |
 | G3-01 | Physical TAB online connection and display refresh | NOT_TESTED | Serial chip query only; no flash, credentials, display refresh, heartbeat, QR scan or reconnect proof in this acceptance run. |
 | G3-02 | Signed OTA on device including boot confirmation and rollback | NOT_TESTED | Release publish/download works in local runtime; physical bootloader/rollback not proven. |
 | G4-01 | Approved school pilot space/data/identity/installation | BLOCKED | See `docs/MAC_MVP_BLOCKERS.md` `PILOT-01`. |
@@ -27,7 +27,7 @@ Passed on the implementation branch: `test:staging-auth`, `test:m0-auth`, `valid
 ## Current gate summary
 
 - Gate 1 Local Engineering Ready: **PARTIAL**. Locally auditable P0/P1 security/data/firmware review is closed; new source/Admin workflows have contract tests. Production IdP, public timetable governance, remote DB integration and current approved timetable remain open.
-- Gate 2 Staging Ready: **BLOCKED** by Cloudflare D1 quota. R2 exists but is not an application binding.
+- Gate 2 Staging Ready: **PARTIAL**. Dedicated Pages deployment and read-only smoke pass; authenticated Admin/Booking/device/R2/Cron/OTA acceptance awaits Staging secrets and test fixtures.
 - Gate 3 Hardware Ready: **NOT_TESTED**.
 - Gate 4 Campus Pilot Ready: **BLOCKED** by school approvals and prerequisites.
 - Gate 5 Production Ready: **NOT_TESTED / NOT_AUTHORIZED**.

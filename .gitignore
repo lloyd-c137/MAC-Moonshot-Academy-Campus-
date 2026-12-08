@@ -10,6 +10,7 @@ coverage/
 .dev.vars*
 !.dev.vars.example
 wrangler.staging.toml
+wrangler.toml
 /firmware/tab/include/tab/device_config.local.h
 .playwright-cli/
 __pycache__/

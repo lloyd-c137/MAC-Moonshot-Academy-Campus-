@@ -4,7 +4,7 @@ Updated: 2026-12-08 (Asia/Singapore)
 Branch: `codex/mac-mvp-v1`
 Audit baseline: `a42e47235cc530d36ae4450c55dd204215e3402c`
 
-This closes the locally auditable portion of AUD-02. It does not assert remote Staging, school identity, live SEIUE, physical TAB, pilot, or Production acceptance.
+This closes the locally auditable portion of AUD-02 and records partial remote Staging evidence. It does not assert full authenticated Staging, school identity, live SEIUE, physical TAB, pilot, or Production acceptance.
 
 ## Severity disposition
 
@@ -52,6 +52,6 @@ This closes the locally auditable portion of AUD-02. It does not assert remote S
 | Security audit | PASS for local P0/P1 controls; Production identity BLOCKED | Local regression only; bearer-session replay residual documented. |
 | Data integrity audit | PASS for local schema/contracts; school-data distribution BLOCKED | Migrations and source data boundaries reviewed; no current timetable imported. |
 | Firmware audit | PARTIAL | Source, build, archive, partition layout reviewed; physical runtime/OTA not verified. |
-| Remote Cloudflare Staging | BLOCKED | Dedicated D1 cannot be created at current account database limit; no remote migration/deploy. |
+| Remote Cloudflare Staging | PARTIAL | `general` has 12 migrations and 165 seeded space identities; isolated Pages deployment and read-only smoke pass. Authenticated write-path acceptance remains pending. Production untouched. |
 | Live SEIUE | BLOCKED on school grant | Code and contract fixtures implemented; no live credentials/request. |
 | Production / campus pilot | NOT_TESTED / BLOCKED | No production authorization or school approvals. |
