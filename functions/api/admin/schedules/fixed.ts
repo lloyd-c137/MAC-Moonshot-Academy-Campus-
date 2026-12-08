@@ -70,11 +70,14 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 
   const now = new Date().toISOString();
   const source = env.DB.prepare(`
-    INSERT INTO schedule_sources (id,space_id,type,mode,coverage_start,coverage_end,data_state,last_success_at,updated_at)
-    VALUES (?,?,'fixed',?,?,?,?,?,?)
+    INSERT INTO schedule_sources (id,space_id,type,mode,coverage_start,coverage_end,data_state,last_success_at,updated_at,valid_from,valid_through,week_anchor,anchor_week_pattern)
+    VALUES (?,?,'fixed',?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(space_id) DO UPDATE SET type='fixed',mode=excluded.mode,coverage_start=excluded.coverage_start,
-      coverage_end=excluded.coverage_end,data_state=excluded.data_state,last_success_at=excluded.last_success_at,updated_at=excluded.updated_at
-  `).bind(plan.sourceId, plan.roomId, plan.mode, plan.from, plan.through, plan.dataState, now, now);
+      coverage_end=excluded.coverage_end,data_state=excluded.data_state,last_success_at=excluded.last_success_at,updated_at=excluded.updated_at,
+      valid_from=excluded.valid_from,valid_through=excluded.valid_through,week_anchor=excluded.week_anchor,anchor_week_pattern=excluded.anchor_week_pattern
+  `).bind(plan.sourceId, plan.roomId, plan.mode, plan.from, plan.through, plan.dataState, now, now,
+    (body.document as FixedScheduleDocument).validFrom, (body.document as FixedScheduleDocument).validThrough,
+    (body.document as FixedScheduleDocument).weekAnchor, (body.document as FixedScheduleDocument).anchorWeekPattern);
   const clearExceptions = env.DB.prepare('DELETE FROM schedule_exceptions WHERE source_id=? AND space_id=?').bind(plan.sourceId, plan.roomId);
   const clearRules = env.DB.prepare('DELETE FROM schedule_rules WHERE source_id=? AND space_id=?').bind(plan.sourceId, plan.roomId);
   const rules = env.DB.prepare(`

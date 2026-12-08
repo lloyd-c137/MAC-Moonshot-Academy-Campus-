@@ -89,7 +89,7 @@ except Exception as exc:
     print(str(exc), file=sys.stderr)
     sys.exit(1)
 counts={name:db.execute('SELECT COUNT(*) FROM '+name).fetchone()[0] for name in ('schedule_sources','schedule_rules','schedule_exceptions','calendar_entries','audit_logs')}
-counts['source']=db.execute('SELECT type,mode,coverage_start,coverage_end,data_state FROM schedule_sources WHERE space_id=?',('M104',)).fetchone()
+counts['source']=db.execute('SELECT type,mode,coverage_start,coverage_end,data_state,valid_from,valid_through,week_anchor,anchor_week_pattern FROM schedule_sources WHERE space_id=?',('M104',)).fetchone()
 counts['booking_status']=db.execute("SELECT b.status,ce.status FROM bookings b JOIN calendar_entries ce ON ce.id=b.calendar_entry_id WHERE b.id='booking-1'").fetchone()
 print(json.dumps(counts))`;
     const result = spawnSync('python3', ['-c', python], { input: payload, encoding: 'utf8' });
@@ -102,7 +102,7 @@ print(json.dumps(counts))`;
     assert.equal(counts.schedule_exceptions, 2);
     assert.equal(counts.calendar_entries, 5);
     assert.equal(counts.audit_logs, 3); // One source conflict audit, one explicit audit per import; replay adds no duplicate calendar conflict.
-    assert.deepEqual(counts.source, ['fixed', 'demo', '2026-12-08', '2026-12-14', 'valid']);
+    assert.deepEqual(counts.source, ['fixed', 'demo', '2026-12-08', '2026-12-14', 'valid', '2026-12-07', '2026-12-14', '2026-12-07', 'odd']);
     assert.deepEqual(counts.booking_status, ['conflict', 'conflict']);
     this.sqlError = '';
     return statements.map(() => ({ success: true }));
