@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, Clock3 } from 'lucide-react';
+import { createDailySchedule, displayViewModel } from './display/model';
 
 type Week12Entry = {
   date: string;
@@ -83,8 +84,28 @@ export const RoomScheduleSection: React.FC<{ roomId: string }> = ({ roomId }) =>
   const currentTime = useMemo(() => new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).format(now), [now]);
-  const currentRows = date === today ? rows.filter((row) => row.start_time <= currentTime && currentTime < row.end_time) : [];
-  const nextRow = date === today ? rows.find((row) => row.start_time > currentTime) : undefined;
+  const schedule = useMemo(() => state.kind !== 'ready' ? null : createDailySchedule({
+    roomId,
+    date,
+    timezone: 'Asia/Shanghai',
+    source: { type: 'fixed', mode: 'demo' },
+    dataState: state.schedule.data_state,
+    lessons: rows.map((row, index) => ({
+      id: `${row.date}:${row.start_time}:${row.end_time}:${row.course_code || 'course'}:${index}`,
+      roomId,
+      date: row.date,
+      start: row.start_time,
+      end: row.end_time,
+      title: row.course_name,
+      status: 'scheduled' as const,
+    })),
+    scopeStatus: 'in_scope',
+    unavailableReason: state.schedule.data_state === 'stale' ? '该日不在第 12 周数据覆盖范围内。' : undefined,
+  }), [state, roomId, date, rows]);
+  const view = useMemo(() => schedule ? displayViewModel(schedule, currentTime) : null, [schedule, currentTime]);
+  const emphases = useMemo(() => new Map(view?.rows.map((row) => [row.id, row.emphasis]) ?? []), [view]);
+  const currentRows = date === today ? rows.filter((row, index) => emphases.get(`${row.date}:${row.start_time}:${row.end_time}:${row.course_code || 'course'}:${index}`) === 'current') : [];
+  const nextRow = date === today ? rows.find((row, index) => emphases.get(`${row.date}:${row.start_time}:${row.end_time}:${row.course_code || 'course'}:${index}`) === 'next') : undefined;
   const dayIndex = WEEK_DATES.indexOf(date);
   const selectedDay = dayIndex >= 0 ? WEEKDAY[dayIndex] : '所选日期';
 
@@ -128,10 +149,12 @@ export const RoomScheduleSection: React.FC<{ roomId: string }> = ({ roomId }) =>
             </div>
           </div>
 
+          {view?.state === 'conflict' && <p role="alert" className="mt-4 text-[12px] font-medium text-ember">{view.message}</p>}
           {rows.length === 0 ? <p className="mt-4 text-[12px] text-crater">该日没有匹配到这间教室的课表记录；实际占用状态未知。</p> : (
             <ol className="mt-4 divide-y divide-ink/[0.07]">
               {rows.map((row, index) => {
-                const active = date === today && row.start_time <= currentTime && currentTime < row.end_time;
+                const emphasis = date === today ? emphases.get(`${row.date}:${row.start_time}:${row.end_time}:${row.course_code || 'course'}:${index}`) : 'none';
+                const active = emphasis === 'current';
                 return <li key={`${row.date}-${row.start_time}-${row.course_code}-${index}`} className={`flex items-start gap-3 py-2.5 ${active ? 'rounded-lg bg-white px-2' : ''}`}>
                   <span className="w-[5.1rem] shrink-0 pt-0.5 text-[11px] tabular-nums text-crater">{row.start_time}–{row.end_time}</span>
                   <span className="min-w-0 flex-1">

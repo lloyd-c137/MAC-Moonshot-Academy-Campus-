@@ -76,6 +76,6 @@ export function canBook(actor: Actor | null): actor is { type: 'user'; id: strin
 }
 
 export async function hashCredentialForStorage(token: string): Promise<string> {
-  if (token.length < 32) throw new Error('Credentials must contain at least 256 bits of entropy');
+  if (token.length < 32) throw new Error('Credentials must be at least 32 characters long');
   return digestToken(token);
 }

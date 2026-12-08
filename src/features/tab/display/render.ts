@@ -4,7 +4,7 @@ import type { DisplayProfile } from './profiles';
 const esc = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const stateText: Record<DisplayViewModel['state'], string> = {
   before: '课前', in_class: '正在上课', between: '课间', finished: '今日课程结束', no_classes: '今日无模拟排课',
-  out_of_scope: '不在模拟范围', unavailable: '数据不可用', stale: '数据已过期',
+  conflict: '课表冲突', out_of_scope: '不在范围', unavailable: '数据不可用', stale: '数据已过期',
 };
 
 function wrap(text: string, maxChars: number): string[] {
@@ -30,7 +30,7 @@ export function renderDisplaySvg(view: DisplayViewModel, profile: DisplayProfile
   const pad = Math.round(w * 0.035);
   const headerBottom = Math.round(h * 0.19);
   const footerTop = h - Math.round(h * 0.075);
-  const warning = view.dataState !== 'valid';
+  const warning = view.dataState !== 'valid' || view.state === 'conflict';
   const multi = view.rows.length > 8;
   const columnCount = multi ? 2 : 1;
   const colGap = Math.round(w * 0.035);
@@ -53,7 +53,7 @@ export function renderDisplaySvg(view: DisplayViewModel, profile: DisplayProfile
   children.push(`<path d="M${pad} ${headerBottom}H${w - pad}" stroke="#000" stroke-width="2"/>`);
 
   if (!view.rows.length) {
-    const label = view.state === 'no_classes' ? '今日无 AP 模拟排课' : stateText[view.state];
+    const label = view.state === 'no_classes' ? '今日无课程安排' : stateText[view.state];
     children.push(`<text x="${w / 2}" y="${(headerBottom + footerTop) / 2}" text-anchor="middle" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="26" font-weight="600" fill="#000">${esc(label)}</text>`);
   } else {
     view.rows.forEach((row, index) => {
@@ -83,7 +83,10 @@ export function renderDisplaySvg(view: DisplayViewModel, profile: DisplayProfile
     });
   }
   children.push(`<path d="M${pad} ${footerTop}H${w - pad}" stroke="#000" stroke-width="2"/>`);
-  const footer = view.dataState === 'valid' ? `FIXED DEMO · ${view.lastSuccessfulSync ? `同步 ${view.lastSuccessfulSync}` : '模拟课表 · 非实时占用'}` : `DATA ${view.dataState.toUpperCase()} · ${view.message ?? '未验证数据不作为实时课表'}`;
+  const sourceLabel = view.sourceMode === 'demo'
+    ? `${view.sourceType === 'seiue' ? 'SEIUE TEST' : 'FIXED DEMO'} · 非实时占用`
+    : `${view.sourceType === 'seiue' ? 'SEIUE' : 'FIXED SCHEDULE'} · 非实时占用`;
+  const footer = view.dataState === 'valid' ? `${sourceLabel}${view.lastSuccessfulSync ? ` · 同步 ${view.lastSuccessfulSync}` : ''}` : `DATA ${view.dataState.toUpperCase()} · ${view.message ?? '未验证数据不作为实时课表'}`;
   children.push(`<text x="${pad}" y="${h - Math.round(h * .028)}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="${Math.round(h * .025)}" fill="#000">${esc(footer)}</text>`);
   children.push(`<text x="${w - pad}" y="${h - Math.round(h * .028)}" text-anchor="end" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="${Math.round(h * .025)}" fill="#000">不代表实际占用</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${children.join('')}</svg>`;

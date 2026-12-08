@@ -1,0 +1,22 @@
+# MAC MVP M1 — Schedule Path Status
+
+Date: 2026-12-08  
+State: `IN_PROGRESS / PARTIAL`
+
+## Implemented locally
+
+- `src/features/tab/calendar.ts` expands one normalized fixed recurring-rule contract into a `DailySchedule`, including an explicit teaching-week anchor, every/odd/even patterns, effective dates, and cancel/move/replace/add exceptions.
+- A normalized SEIUE response adapter maps to the same `DailySchedule` shape. It is a contract adapter only; no official endpoint, OAuth, or live request is claimed.
+- Both sources use the existing `displayViewModel` for current/next emphasis. Overlapping active courses now produce a visible `conflict` state and suppress arbitrary current/next selection.
+- The room detail's historical Week 12 preview now uses `displayViewModel` instead of its own second current/next selection algorithm. The page and endpoint remain explicitly historical; no historical date is presented as a current school timetable.
+- Added `npm run test:space-calendar` for source-normalized display parity, half-open time boundaries, weekly parity, exceptions, freshness/coverage, and overlapping schedule reporting.
+
+## Data and production boundary
+
+`data/tab/source/2026-27-block-schedule-source.csv` is a course offering catalog, not a complete date/weekday/period assignment. The Week 12 reconstruction covers only 2026-11-02 through 2026-11-06, contains inferred slots, and its own source documentation says it is historical and not approved as a live production/device source. It is not imported into D1 or republished by this milestone. No real SEIUE credential exists in fnox configuration, and no real SEIUE API call was made.
+
+There is not yet a D1 binding or configured remote database. The current public Week 12 endpoint is legacy and must be replaced by a D1-backed calendar snapshot before treating class data as current service state. The fixed-rule schema and in-memory expander are implemented, but an authenticated/admin import flow and persistence/API integration remain incomplete.
+
+## Checks
+
+Validation (2026-12-08): `npm run test:space-calendar` PASS; `npm run lint` PASS; `npm run build` PASS. Build retains the pre-existing Vite `__dirname` and >500 kB bundle warnings. The M0 validations also pass on this branch. No browser/production or real-device test was run for this data-contract milestone.

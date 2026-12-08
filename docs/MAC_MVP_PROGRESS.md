@@ -13,7 +13,7 @@
 | Milestone | State | Evidence / next step |
 |---|---|---|
 | M0 Foundation | IN_PROGRESS / PARTIAL | Local D1 schema, 165-ID seed, fail-closed auth primitives implemented. Awaiting Cloudflare environment bindings and school identity decision; see audit. |
-| M1 Schedule | TODO | Fixed-first, SEIUE actual authorization unverified |
+| M1 Schedule | IN_PROGRESS / PARTIAL | Fixed weekly/odd-even/exception expansion and normalized SEIUE contract share `DailySchedule`/`displayViewModel`; Week 12 room detail reuses same projection. `npm run test:space-calendar`, `npm run validate:m0`, `npm run lint`, `npm run build` PASS. D1 persistence/import API and authoritative current fixed schedule are not available; live SEIUE remains unverified. See [`MAC_MVP_M1_SCHEDULE.md`](MAC_MVP_M1_SCHEDULE.md). |
 | M2 TAB Online | TODO | Rendering spike and firmware build; hardware not tested |
 | M3 Events | TODO | Real data and publication |
 | M4 Booking | TODO | Atomic conflict protection and authenticated flow |

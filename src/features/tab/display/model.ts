@@ -1,6 +1,6 @@
 import { selectCoursesAtTime, type ScheduleAdapter, type TabCourse } from '../schedule';
 
-export type ScheduleSource = { type: 'fixed' | 'seiue'; mode: 'demo' | 'production' };
+export type ScheduleSource = { type: 'fixed'; mode: 'demo' | 'production' } | { type: 'seiue'; mode: 'demo' | 'production' };
 export type ScheduleDataState = 'valid' | 'stale' | 'unavailable';
 export type LessonStatus = 'scheduled' | 'cancelled' | 'moved_out';
 
@@ -31,7 +31,7 @@ export interface DailySchedule {
   unavailableReason?: string;
 }
 
-export type DisplayState = 'before' | 'in_class' | 'between' | 'finished' | 'no_classes' | 'out_of_scope' | 'unavailable' | 'stale';
+export type DisplayState = 'before' | 'in_class' | 'between' | 'finished' | 'no_classes' | 'conflict' | 'out_of_scope' | 'unavailable' | 'stale';
 
 export interface DisplayViewModel {
   schemaVersion: 1;
@@ -114,10 +114,20 @@ export function dailyScheduleFromFixed(adapter: ScheduleAdapter, roomId: string,
 }
 
 export function displayViewModel(schedule: DailySchedule, time: string): DisplayViewModel {
-  const { activeCourses, current, next } = selectCoursesAtTime(schedule.lessons, time, (lesson) => lesson.start, (lesson) => lesson.end);
+  const { activeCourses, current: selectedCurrent, next: selectedNext } = selectCoursesAtTime(schedule.lessons, time, (lesson) => lesson.start, (lesson) => lesson.end);
+  const scheduled = schedule.lessons.filter((lesson) => lesson.status === 'scheduled').sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+  let furthestEnd = '';
+  let overlaps = false;
+  for (const lesson of scheduled) {
+    if (lesson.start < furthestEnd) overlaps = true;
+    if (lesson.end > furthestEnd) furthestEnd = lesson.end;
+  }
+  const current = overlaps ? null : selectedCurrent;
+  const next = overlaps ? null : selectedNext;
   const state: DisplayState = schedule.dataState === 'stale' ? 'stale'
     : schedule.dataState === 'unavailable' ? (schedule.scopeStatus === 'out_of_scope' ? 'out_of_scope' : 'unavailable')
-      : activeCourses.length === 0 ? 'no_classes'
+      : overlaps ? 'conflict'
+        : activeCourses.length === 0 ? 'no_classes'
         : current ? 'in_class'
           : next ? (time < next.start ? 'before' : 'between') : 'finished';
   const rows = schedule.lessons.map((lesson) => ({
@@ -145,7 +155,7 @@ export function displayViewModel(schedule: DailySchedule, time: string): Display
     state,
     rows,
     lastSuccessfulSync: schedule.fetchedAt,
-    message: schedule.dataState === 'valid' ? undefined : schedule.unavailableReason,
+    message: overlaps ? '课表存在时间重叠，当前状态需核验。' : schedule.dataState === 'valid' ? undefined : schedule.unavailableReason,
   };
 }
 

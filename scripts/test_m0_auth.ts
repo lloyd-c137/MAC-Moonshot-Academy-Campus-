@@ -63,7 +63,7 @@ assert.equal(canReadSpace(null, 'M104', false), false);
 assert.equal(canReadSpace(null, 'M104', true), true);
 assert.equal(canReadSpace(admin, 'M104', false, false), false);
 assert.match(await hashCredentialForStorage('a'.repeat(32)), /^[0-9a-f]{64}$/);
-await assert.rejects(() => hashCredentialForStorage('too-short'), /256 bits/);
+await assert.rejects(() => hashCredentialForStorage('too-short'), /32 characters/);
 assert.equal(await authenticateRequest(new Request('https://mac.example/api/private', { headers: { authorization: 'Bearer invalid-token-value-long-enough-to-be-hashed' } }), { DB: db }, time), null);
 
 console.log('M0 auth PASS: opaque hashed credentials, anonymous fail-closed, device binding isolation, and role policy.');
