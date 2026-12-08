@@ -23,7 +23,7 @@ class MockDb implements AuthDatabase {
     if (sql.includes('staging_auth_attempts')) return { attempt_count: ++this.attempts } as T;
     if (sql.includes('FROM user_sessions')) {
       const row = this.sessions.get(String(values[0]));
-      return (row && !this.revoked.has(row.token_hash) ? { id: row.user_id, role: row.user_id === 'staging-admin' ? 'admin' : 'member' } : null) as T | null;
+      return (row && !this.revoked.has(row.token_hash) && Date.parse(row.expires_at) > Date.now() ? { id: row.user_id, role: row.user_id === 'staging-admin' ? 'admin' : 'member' } : null) as T | null;
     }
     return null;
   }
@@ -46,12 +46,15 @@ const env = {
   MAC_ENV: 'staging',
   STAGING_ADMIN_LOGIN_SECRET: 'admin-access-secret-with-at-least-32-chars',
   STAGING_MEMBER_LOGIN_SECRET: 'member-access-secret-with-at-least-32-chars',
+  STAGING_MEMBER2_LOGIN_SECRET: 'second-member-secret-with-at-least-32-chars',
 };
 const post = (body: unknown, origin: string | null = 'https://mac-preview.pages.dev') => new Request('https://mac-preview.pages.dev/api/auth/staging-session', {
   method: 'POST', headers: { ...(origin ? { origin } : {}), 'content-type': 'application/json' }, body: JSON.stringify(body),
 });
 
 assert.equal((await stagingLogin({ request: post({ accessCode: env.STAGING_ADMIN_LOGIN_SECRET }), env: { ...env, MAC_ENV: 'production' } })).status, 404);
+assert.equal((await stagingLogin({ request: post({ accessCode: env.STAGING_ADMIN_LOGIN_SECRET }), env: { ...env, STAGING_MEMBER2_LOGIN_SECRET: env.STAGING_MEMBER_LOGIN_SECRET } })).status, 404);
+assert.equal((await stagingLogin({ request: post({ accessCode: env.STAGING_ADMIN_LOGIN_SECRET }), env: { ...env, STAGING_MEMBER2_LOGIN_SECRET: 'short' } })).status, 404);
 assert.equal((await stagingLogin({ request: post({ accessCode: env.STAGING_ADMIN_LOGIN_SECRET }, 'https://attacker.test'), env })).status, 403);
 assert.equal((await stagingLogin({ request: post({ accessCode: env.STAGING_ADMIN_LOGIN_SECRET }, null), env })).status, 403);
 
@@ -69,6 +72,20 @@ assert.equal(adminLogin.status, 200);
 assert.deepEqual((await adminLogin.json() as { user: unknown }).user, { id: 'staging-admin', role: 'admin' });
 assert.equal(db.runs.filter((item) => item.sql.includes('INSERT INTO user_sessions')).length, 2);
 assert.ok(db.runs.every((item) => !item.values.some((value) => value === env.STAGING_ADMIN_LOGIN_SECRET || value === env.STAGING_MEMBER_LOGIN_SECRET)));
+const secondMember = await stagingLogin({ request: post({ accessCode: env.STAGING_MEMBER2_LOGIN_SECRET }), env });
+assert.equal(secondMember.status, 200);
+assert.deepEqual((await secondMember.json() as { user: unknown }).user, { id: 'staging-member-2', role: 'member' });
+const secondMemberCookie = secondMember.headers.get('set-cookie')!.split(';')[0];
+const secondMemberSession = [...db.sessions.values()].find((row) => row.user_id === 'staging-member-2')!;
+secondMemberSession.expires_at = '2000-01-01T00:00:00.000Z';
+const expired = await authMe({ request: new Request('https://mac-preview.pages.dev/api/auth/me', { headers: { cookie: secondMemberCookie } }), env });
+assert.equal((await expired.json() as { authenticated: boolean }).authenticated, false);
+const revokedMember = await stagingLogin({ request: post({ accessCode: env.STAGING_MEMBER2_LOGIN_SECRET }), env });
+const revokedMemberCookie = revokedMember.headers.get('set-cookie')!.split(';')[0];
+const revokedMemberSession = [...db.sessions.values()].find((row) => row.user_id === 'staging-member-2' && Date.parse(row.expires_at) > Date.now())!;
+db.revoked.add(revokedMemberSession.token_hash);
+const revoked = await authMe({ request: new Request('https://mac-preview.pages.dev/api/auth/me', { headers: { cookie: revokedMemberCookie } }), env });
+assert.equal((await revoked.json() as { authenticated: boolean }).authenticated, false);
 
 const denied = await stagingLogin({ request: post({ accessCode: 'incorrect-access-code' }), env });
 assert.equal(denied.status, 401);

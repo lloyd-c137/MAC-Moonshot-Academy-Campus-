@@ -11,11 +11,12 @@ import type { FixedScheduleDocument } from '../features/tab/calendar';
 import { parseFixedScheduleCsv, parseFixedScheduleXlsx } from '../features/tab/fixedScheduleCsv';
 import { FixedScheduleWeeklyEditor } from './FixedScheduleWeeklyEditor';
 
-type Section = 'schedules' | 'events' | 'sensors' | 'devices' | 'rooms' | 'site' | 'publish';
+type Section = 'schedules' | 'events' | 'bookings' | 'sensors' | 'devices' | 'rooms' | 'site' | 'publish';
 
 const SECTIONS: Array<{ id: Section; label: string; hint: string; icon: typeof Cpu }> = [
   { id: 'schedules', label: '空间课表', hint: '导入固定课表到共享日历', icon: CalendarDays },
   { id: 'events', label: '活动日历', hint: '发布、查看和取消空间活动', icon: CalendarDays },
+  { id: 'bookings', label: '预约运营', hint: '空间政策与预约处理', icon: CalendarDays },
   { id: 'sensors', label: '传感器接入', hint: '房间与传感器的对应关系', icon: Cpu },
   { id: 'devices', label: 'TAB 终端', hint: '绑定、凭证轮换与停用', icon: Wifi },
   { id: 'rooms', label: '房间资料', hint: '名称、介绍、开放状态', icon: Building2 },
@@ -131,6 +132,8 @@ export const AdminPage: React.FC = () => {
             <ScheduleImportSection />
           ) : section === 'events' ? (
             <EventsSection />
+          ) : section === 'bookings' ? (
+            <BookingOperationsSection />
           ) : section === 'sensors' ? (
             <SensorsSection draft={draft} update={update} />
           ) : section === 'devices' ? (
@@ -174,6 +177,7 @@ type SchedulePreview = {
 const shanghaiDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
 
 const ScheduleImportSection: React.FC = () => {
+  const campusSpaces = useMemo(() => [...CAMPUS_SPACES].sort((a, b) => a.id.localeCompare(b.id)), []);
   const [document, setDocument] = useState<FixedScheduleDocument | null>(null);
   const [roomId, setRoomId] = useState('');
   const [from, setFrom] = useState(shanghaiDate());
@@ -182,6 +186,61 @@ const ScheduleImportSection: React.FC = () => {
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [sources, setSources] = useState<ScheduleSourceRecord[]>([]);
+  const [sourceRoom, setSourceRoom] = useState('');
+  const [sourceType, setSourceType] = useState<'fixed' | 'seiue'>('fixed');
+  const [sourceMode, setSourceMode] = useState<'demo' | 'production'>('production');
+  const [placeId, setPlaceId] = useState('');
+  const [sourceBusy, setSourceBusy] = useState(false);
+  const [sourceError, setSourceError] = useState('');
+  const [sourceNotice, setSourceNotice] = useState('');
+
+  const loadSources = async () => {
+    try {
+      const response = await fetch('/api/admin/schedule-sources', { credentials: 'same-origin', cache: 'no-store' });
+      if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('管理 API 不可用：当前运行环境没有 Pages Functions。');
+      const payload = await response.json().catch(() => ({})) as { sources?: ScheduleSourceRecord[]; error?: string };
+      if (!response.ok) throw new Error(payload.error ?? `读取数据源失败（${response.status}）。`);
+      const next = Array.isArray(payload.sources) ? payload.sources : [];
+      setSources(next);
+      if (!sourceRoom && (next[0]?.space_id || campusSpaces[0]?.id)) setSourceRoom(next[0]?.space_id ?? campusSpaces[0].id);
+    } catch (cause) { setSourceError(cause instanceof Error ? cause.message : '读取课表数据源失败。'); }
+  };
+  useEffect(() => { void loadSources(); }, []);
+  const selectedSource = sources.find((source) => source.space_id === sourceRoom);
+  useEffect(() => {
+    setSourceType(selectedSource?.type ?? 'fixed');
+    setSourceMode(selectedSource?.mode ?? 'production');
+    setPlaceId(selectedSource?.external_place_id ?? '');
+  }, [selectedSource?.space_id, selectedSource?.type, selectedSource?.mode, selectedSource?.external_place_id]);
+  const saveSource = async () => {
+    if (!sourceRoom || sourceBusy) return;
+    const mappingChanged = !!selectedSource && (selectedSource.type !== sourceType || selectedSource.mode !== sourceMode || (selectedSource.external_place_id ?? '') !== (sourceType === 'seiue' ? placeId : ''));
+    if (mappingChanged && !window.confirm(`确认更换 ${sourceRoom} 的课表来源/空间映射？旧来源的未来日历占用将标记为已替代。`)) return;
+    setSourceBusy(true); setSourceError(''); setSourceNotice('');
+    try {
+      const response = await fetch('/api/admin/schedule-sources', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ spaceId: sourceRoom, type: sourceType, mode: sourceMode, ...(sourceType === 'seiue' ? { externalPlaceId: placeId } : {}), ...(mappingChanged ? { confirmSourceSwitch: true } : {}) }) });
+      if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('管理 API 不可用：没有数据源配置被保存。');
+      const payload = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(payload.error ?? `保存数据源失败（${response.status}）。`);
+      setSourceNotice('数据源配置已保存；配置仅建立映射，不会启用预约。');
+      await loadSources();
+    } catch (cause) { setSourceError(cause instanceof Error ? cause.message : '保存数据源失败。'); }
+    finally { setSourceBusy(false); }
+  };
+  const syncSource = async () => {
+    setSourceBusy(true); setSourceError(''); setSourceNotice('');
+    try {
+      const response = await fetch(`/api/admin/schedule-sources/${encodeURIComponent(sourceRoom)}/sync`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' });
+      if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('同步 API 不可用：当前运行环境没有 Pages Functions。');
+      const payload = await response.json().catch(() => ({})) as { errorCode?: string; entryCount?: number; state?: string };
+      if (!response.ok) throw new Error(payload.errorCode ?? `同步失败（${response.status}）。`);
+      setSourceNotice(`已同步 ${payload.entryCount ?? 0} 条日历记录。`);
+      await loadSources();
+    } catch (cause) { setSourceError(cause instanceof Error ? cause.message : '手动同步失败。'); await loadSources(); }
+    finally { setSourceBusy(false); }
+  };
 
   const importFile = async (file?: File) => {
     setPreview(null); setResult(null); setError(null);
@@ -275,6 +334,21 @@ const ScheduleImportSection: React.FC = () => {
         <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-crater">导入固定周期课表，先检查覆盖范围和日历冲突，再原子写入 MAC 共享日历。此入口不会把历史 Week 12 数据当成现行课表。</p>
       </header>
 
+      <section className={card} aria-label="空间课表来源配置">
+        <h2 className="text-[17px] font-semibold">空间数据源</h2>
+        <p className="mt-1 text-[13px] leading-relaxed text-crater">每个空间只使用一个课表来源。SEIUE 凭证只配置在服务端；这里仅保存 place_id 映射和运行状态。</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <label><span className={label}>空间</span><select className={`${input} mt-1.5`} value={sourceRoom} onChange={(event) => setSourceRoom(event.target.value)}><option value="">选择空间</option>{campusSpaces.map((space) => <option key={space.id} value={space.id}>{space.id} · {displayName(space)}</option>)}</select></label>
+          <label><span className={label}>来源</span><select className={`${input} mt-1.5`} value={sourceType} onChange={(event) => { const type = event.target.value as 'fixed' | 'seiue'; setSourceType(type); if (type === 'seiue') setSourceMode('production'); }}><option value="fixed">Fixed Schedule</option><option value="seiue">SEIUE API</option></select></label>
+          <label><span className={label}>运行模式</span><select className={`${input} mt-1.5`} value={sourceMode} disabled={sourceType === 'seiue'} onChange={(event) => setSourceMode(event.target.value as 'demo' | 'production')}><option value="production">Production</option>{sourceType === 'fixed' && <option value="demo">Demo</option>}</select></label>
+          {sourceType === 'seiue' && <label><span className={label}>SEIUE place_id</span><input inputMode="numeric" className={`${input} mt-1.5`} value={placeId} onChange={(event) => setPlaceId(event.target.value.replace(/\D/g, '').slice(0, 20))} placeholder="官方地点 ID" />
+            <span className="mt-1 block text-[11px] text-crater">远程同步仅接受 production；请求类型映射与 OAuth scope 由服务端配置。</span></label>}
+        </div>
+        {selectedSource && <dl className="mt-4 grid gap-2 rounded-xl bg-regolith/70 p-3 text-[12px] sm:grid-cols-3"><div><dt className="text-crater">状态</dt><dd className="font-medium">{selectedSource.data_state ?? 'unavailable'}{selectedSource.last_error_code ? ` · ${selectedSource.last_error_code}` : ''}</dd></div><div><dt className="text-crater">最近成功同步</dt><dd className="font-medium">{selectedSource.last_success_at ?? '从未'}</dd></div><div><dt className="text-crater">覆盖范围</dt><dd className="font-medium">{selectedSource.coverage_start ?? '—'} 至 {selectedSource.coverage_end ?? '—'}</dd></div></dl>}
+        <div className="mt-4 flex flex-wrap gap-2"><button type="button" disabled={!sourceRoom || sourceBusy} onClick={() => void saveSource()} className="h-9 rounded-full bg-ink px-4 text-[13px] font-medium text-white disabled:opacity-40">{sourceBusy ? '处理中…' : '保存来源配置'}</button>{selectedSource?.type === 'seiue' && selectedSource.mode === 'production' && <button type="button" disabled={sourceBusy} onClick={() => void syncSource()} className="h-9 rounded-full border border-ink/15 px-4 text-[13px] font-medium disabled:opacity-40"><RefreshCw className="mr-1.5 inline h-3.5 w-3.5" />手动同步</button>}</div>
+        {sourceError && <p role="alert" className="mt-3 text-[13px] text-alert">{sourceError}</p>}{sourceNotice && <p role="status" className="mt-3 text-[13px] text-calm">{sourceNotice}</p>}
+      </section>
+
       <section className={card}>
         <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-ink/20 bg-white/70 px-4 text-center hover:border-ink/40">
           <FileUp className="h-5 w-5 text-ink-soft" />
@@ -319,6 +393,86 @@ const ScheduleImportSection: React.FC = () => {
       )}
     </div>
   );
+};
+
+interface ScheduleSourceRecord {
+  id: string; space_id: string; type: 'fixed' | 'seiue'; mode: 'demo' | 'production'; external_place_id: string | null;
+  data_state: string; last_success_at: string | null; coverage_start: string | null; coverage_end: string | null; last_error_code: string | null;
+}
+
+interface BookingAdminRecord { id: string; user_id: string; display_name: string | null; space_id: string; title: string; starts_at: string; ends_at: string; status: string; purpose: string | null }
+const BookingOperationsSection: React.FC = () => {
+  const spaces = useMemo(() => [...CAMPUS_SPACES].sort((a, b) => a.id.localeCompare(b.id)), []);
+  const [spaceId, setSpaceId] = useState(spaces[0]?.id ?? '');
+  const [bookable, setBookable] = useState(false);
+  const [hoursJson, setHoursJson] = useState('');
+  const [rulesJson, setRulesJson] = useState('');
+  const [bookings, setBookings] = useState<BookingAdminRecord[]>([]);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false);
+  const loadPolicy = async (id: string) => {
+    if (!id) return;
+    try {
+      const response = await fetch(`/api/admin/spaces/${encodeURIComponent(id)}/policy`, { credentials: 'same-origin', cache: 'no-store' });
+      if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('管理 API 不可用：当前运行环境没有 Pages Functions。');
+      const body = await response.json() as { bookable?: number; opening_hours?: unknown; booking_rules?: unknown; error?: string };
+      if (!response.ok) throw new Error(body.error ?? `读取空间政策失败（${response.status}）。`);
+      setBookable(body.bookable === 1);
+      setHoursJson(body.opening_hours ? JSON.stringify(body.opening_hours, null, 2) : '{\n  "mon": [{ "start": "08:00", "end": "18:00" }]\n}');
+      setRulesJson(body.booking_rules ? JSON.stringify(body.booking_rules, null, 2) : JSON.stringify({ slot_minutes: 30, min_duration_minutes: 30, max_duration_minutes: 120, max_advance_days: 7, freshness_minutes: 30 }, null, 2));
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '读取空间政策失败。'); }
+  };
+  const loadBookings = async () => {
+    try {
+      const response = await fetch('/api/admin/bookings', { credentials: 'same-origin', cache: 'no-store' });
+      if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('预约运营 API 不可用：当前运行环境没有 Pages Functions。');
+      const body = await response.json() as { bookings?: BookingAdminRecord[]; error?: string };
+      if (!response.ok) throw new Error(body.error ?? `读取预约失败（${response.status}）。`);
+      setBookings(Array.isArray(body.bookings) ? body.bookings : []);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '读取预约失败。'); }
+  };
+  useEffect(() => { void loadPolicy(spaceId); void loadBookings(); }, []);
+  const savePolicy = async () => {
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const response = await fetch(`/api/admin/spaces/${encodeURIComponent(spaceId)}/policy`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ bookable, openingHours: JSON.parse(hoursJson), bookingRules: JSON.parse(rulesJson) }) });
+      if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('管理 API 不可用：没有预约政策被保存。');
+      const body = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(body.error === 'SCHOOL_POLICY_APPROVAL_REQUIRED' ? '该空间仍未登记校方预约政策批准；服务端拒绝启用预约。' : body.error ?? `保存政策失败（${response.status}）。`);
+      setNotice(bookable ? '预约规则已保存。' : '规则已保存，空间仍保持不可预约。');
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '保存预约政策失败。'); }
+    finally { setBusy(false); }
+  };
+  const cancelBooking = async (booking: BookingAdminRecord) => {
+    if (!window.confirm(`取消 ${booking.space_id} 的预约 ${booking.id}？`)) return;
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const response = await fetch(`/api/bookings/${encodeURIComponent(booking.id)}/cancel`, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' });
+      if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('预约 API 不可用：当前运行环境没有 Pages Functions。');
+      const body = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) throw new Error(body.error ?? `取消预约失败（${response.status}）。`);
+      setNotice(`已取消预约 ${booking.id}。`); await loadBookings();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '取消预约失败。'); }
+    finally { setBusy(false); }
+  };
+  return <div className="space-y-6">
+    <header><h1 className="text-[28px] font-semibold tracking-tight">预约运营</h1><p className="mt-2 text-[14px] leading-relaxed text-crater">所有空间默认不可预约。启用操作还要求服务端登记校方批准的空间 ID；未获批准时，后端会拒绝打开预约。</p></header>
+    <section className={card}>
+      <h2 className="text-[17px] font-semibold">空间预约规则</h2>
+      <label className="mt-4 block"><span className={label}>空间</span><select className={`${input} mt-1.5`} value={spaceId} onChange={(event) => { setSpaceId(event.target.value); setError(''); void loadPolicy(event.target.value); }}>
+        {spaces.map((space) => <option key={space.id} value={space.id}>{space.id} · {displayName(space)}</option>)}
+      </select></label>
+      <div className="mt-4 flex items-center gap-3"><Switch checked={bookable} onChange={setBookable} label="允许预约" /><span className="text-[13px]">{bookable ? '请求启用预约' : '不可预约（默认）'}</span></div>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2"><label><span className={label}>开放时间（Asia/Shanghai JSON）</span><textarea className={`${input} mt-1.5 min-h-36 font-mono text-[12px]`} value={hoursJson} onChange={(event) => setHoursJson(event.target.value)} /></label><label><span className={label}>预约规则 JSON</span><textarea className={`${input} mt-1.5 min-h-36 font-mono text-[12px]`} value={rulesJson} onChange={(event) => setRulesJson(event.target.value)} /></label></div>
+      <p className="mt-2 text-[11px] text-crater">规则键：slot_minutes、min_duration_minutes、max_duration_minutes、max_advance_days、freshness_minutes。开放日使用 mon–sun，区间格式 HH:mm。</p>
+      <button type="button" disabled={busy || !spaceId} onClick={() => void savePolicy()} className="mt-4 h-10 rounded-full bg-ink px-5 text-[13px] font-medium text-white disabled:opacity-40">保存空间规则</button>
+    </section>
+    <section className={card}><div className="flex items-center justify-between"><h2 className="text-[17px] font-semibold">预约记录</h2><button type="button" onClick={() => void loadBookings()} className="text-[13px] text-ink-soft">刷新</button></div>
+      {bookings.length === 0 ? <p className="mt-4 text-[13px] text-crater">当前没有预约记录。</p> : <ul className="mt-4 divide-y divide-ink/10">{bookings.map((booking) => <li key={booking.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-[13px]"><div><strong>{booking.space_id}</strong><span className="ml-2">{booking.title}</span><p className="mt-1 text-[11px] text-crater">{formatAdminTimestamp(booking.starts_at)} – {formatAdminTimestamp(booking.ends_at)} · {booking.display_name ?? booking.user_id} · {booking.status}</p></div>{booking.status !== 'cancelled' && <button type="button" disabled={busy} onClick={() => void cancelBooking(booking)} className="rounded-full border border-alert/30 px-3 py-1.5 text-alert disabled:opacity-40">取消预约</button>}</li>)}</ul>}
+    </section>
+    {error && <p role="alert" className="rounded-xl bg-alert/10 p-3 text-[13px] text-alert">{error}</p>}{notice && <p role="status" className="rounded-xl bg-calm/10 p-3 text-[13px] text-calm">{notice}</p>}
+  </div>;
 };
 
 interface AdminEvent {

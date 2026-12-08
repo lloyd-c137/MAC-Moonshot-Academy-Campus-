@@ -51,3 +51,10 @@ Audited source: remote `main` at `d033e7ddc4e96e11b891e9a89b386336946220a3`
 - Cloudflare account inventory found no MAC D1 or R2 before this run. The isolated private R2 `mac-mvp-staging` was created. Remote D1 creation was rejected by the account database quota, so no remote migrations, bindings, or authenticated API writes were run.
 - Read-only serial probe returned `ESP32-D0WD revision v1.1`; it does not verify board wiring, e-paper model, running image, or OTA rollback. No device write occurred.
 - Focused regression: `npm run test:staging-auth` PASS; local Pages Functions + local D1 with 0001–0011 and Playwright Admin login flow PASS. These are local evidence only.
+
+## Engineering closure follow-up (2026-12-08)
+
+- Auth review verified production fail-closed behavior for the staging issuer, distinct high-entropy role secrets, stable user IDs for two member fixtures, secure session cookies, expiry/revocation through the existing validator, request-size limits, same-origin mutations and D1-backed hashed-IP throttling. An optional third member fixture is also required to be distinct. `npm run test:staging-auth` covers the new negative cases. This is not a school identity provider.
+- Data review: current tracked-file and reachable Git-object scans found no high-confidence API/cloud/device/Wi-Fi secret patterns. These bounded patterns do not prove that all sensitive data is absent. Public timetable exports remain an owner/school governance issue; no visibility or history mutation was made.
+- Firmware review confirmed source/archive compatibility boundaries and re-ran a read-only partition check plus online firmware compilation. No current serial target was detected, so panel, live partitions, TLS runtime, physical OTA and rollback remain unverified. No flash/readback/eFuse operation was performed.
+- See `docs/MAC_MVP_ENGINEERING_CLOSURE.md` for findings and evidence boundaries, and `docs/MAC_MVP_BLOCKERS.md` for actions only an account owner or school can take.

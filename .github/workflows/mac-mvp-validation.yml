@@ -21,6 +21,12 @@ jobs:
         run: |
           bun run test:tab-schedule
           bun run test:fixed-schedule-import
+          bun run test:seiue
+          bun run test:seiue-sync
+          bun run validate:seiue-sql
+          bun run test:admin-workflows
+          bun run audit:public-data
+          bun run validate:staging-config
           bun run test:space-snapshot
       - name: Events, bookings, devices and OTA
         run: |

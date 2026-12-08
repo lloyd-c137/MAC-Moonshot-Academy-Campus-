@@ -9,6 +9,7 @@ coverage/
 !.env.example
 .dev.vars*
 !.dev.vars.example
+wrangler.staging.toml
 /firmware/tab/include/tab/device_config.local.h
 .playwright-cli/
 __pycache__/

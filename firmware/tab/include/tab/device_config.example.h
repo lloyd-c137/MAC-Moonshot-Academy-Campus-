@@ -12,7 +12,7 @@
 #define TAB_DEVICE_TOKEN ""
 #endif
 #ifndef TAB_DEVICE_API_BASE
-#define TAB_DEVICE_API_BASE "https://mac.moonshotacademy.space"
+#define TAB_DEVICE_API_BASE ""
 #endif
 
 // Supply the PEM root CA that validates the configured API host.

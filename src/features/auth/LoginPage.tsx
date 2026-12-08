@@ -60,7 +60,7 @@ export const LoginPage: React.FC = () => {
       <section className="w-full max-w-md rounded-3xl border border-white bg-white/90 p-8 shadow-xl">
         <a href="/" className="text-sm text-slate-500">← 返回校园地图</a>
         <h1 className="mt-8 text-3xl font-semibold">登录 MAC</h1>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Staging 测试身份仅用于隔离验收。输入由项目负责人分别配置的成员或管理员访问密钥；身份角色由服务端密钥决定。</p>
+        <p className="mt-2 text-sm leading-6 text-slate-600">Staging 测试身份仅用于隔离验收。输入由项目负责人分别配置的管理员或成员测试密钥；身份角色和测试账号由服务端密钥决定。</p>
         {enabled === false ? (
           <div className="mt-6 rounded-2xl bg-slate-100 p-4 text-sm leading-6 text-slate-700">{roleMismatch ? '当前会话是成员身份，此页面需要管理员权限。请先退出后使用管理员密钥登录。' : '学校身份登录尚未配置。测试身份只会在单独启用的 Staging 环境可用。'}</div>
         ) : (

@@ -1,0 +1,28 @@
+name = "mac-mvp-staging"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-08"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+MAC_ENV = "staging"
+DISPLAY_FONT_FAMILY = "Noto Sans CJK SC"
+DISPLAY_FONT_OBJECT_KEY = "fonts/NotoSansSC-Regular.otf"
+BOOKING_POLICY_APPROVED_SPACE_IDS = ""
+# Do not commit OAuth values. Configure only after school issues a read-only grant.
+SEIUE_SCHOOL_ID = ""
+SEIUE_PERMISSION_SCOPE = ""
+SEIUE_TYPE_MAP_JSON = "{}"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mac-mvp-staging"
+database_id = "REPLACE_WITH_DEDICATED_STAGING_D1_ID"
+migrations_dir = "./migrations"
+
+[[r2_buckets]]
+binding = "FRAMES"
+bucket_name = "mac-mvp-staging"
+
+[[r2_buckets]]
+binding = "FIRMWARE"
+bucket_name = "mac-mvp-staging"

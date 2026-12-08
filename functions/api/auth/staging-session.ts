@@ -8,6 +8,7 @@ interface Context {
     MAC_ENV?: string;
     STAGING_ADMIN_LOGIN_SECRET?: string;
     STAGING_MEMBER_LOGIN_SECRET?: string;
+    STAGING_MEMBER2_LOGIN_SECRET?: string;
   };
 }
 
@@ -54,8 +55,23 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   if (!isSameOriginMutation(request)) return jsonResponse({ error: 'SAME_ORIGIN_REQUIRED' }, 403);
   const contentType = request.headers.get('content-type') ?? '';
   if (!contentType.toLowerCase().includes('application/json')) return jsonResponse({ error: 'JSON_REQUIRED' }, 415);
-  const raw = await request.text();
-  if (raw.length > 1024) return jsonResponse({ error: 'PAYLOAD_TOO_LARGE' }, 413);
+  const contentLength = Number(request.headers.get('content-length') ?? 0);
+  if (Number.isFinite(contentLength) && contentLength > 1024) return jsonResponse({ error: 'PAYLOAD_TOO_LARGE' }, 413);
+  const reader = request.body?.getReader();
+  if (!reader) return jsonResponse({ error: 'INVALID_JSON' }, 400);
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > 1024) {
+      await reader.cancel();
+      return jsonResponse({ error: 'PAYLOAD_TOO_LARGE' }, 413);
+    }
+    chunks.push(part.value);
+  }
+  const raw = new TextDecoder().decode(chunks.length === 1 ? chunks[0] : concatenate(chunks, total));
   let body: { accessCode?: unknown };
   try { body = JSON.parse(raw) as typeof body; }
   catch { return jsonResponse({ error: 'INVALID_JSON' }, 400); }
@@ -67,6 +83,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   const candidates = [
     { role: 'admin' as const, subject: 'admin', name: 'MAC Staging Admin', secret: env.STAGING_ADMIN_LOGIN_SECRET! },
     { role: 'member' as const, subject: 'member', name: 'MAC Staging Member', secret: env.STAGING_MEMBER_LOGIN_SECRET! },
+    ...(env.STAGING_MEMBER2_LOGIN_SECRET ? [{ role: 'member' as const, subject: 'member-2', name: 'MAC Staging Member 2', secret: env.STAGING_MEMBER2_LOGIN_SECRET }] : []),
   ];
   const submittedDigest = await digest(accessCode);
   let matched: (typeof candidates)[number] | undefined;
@@ -102,4 +119,11 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
       'cache-control': 'no-store',
       'set-cookie': `mac_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_SECONDS}`,
   });
+}
+
+function concatenate(chunks: Uint8Array[], length: number): Uint8Array {
+  const output = new Uint8Array(length);
+  let offset = 0;
+  for (const chunk of chunks) { output.set(chunk, offset); offset += chunk.byteLength; }
+  return output;
 }

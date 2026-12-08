@@ -1,6 +1,19 @@
 # MAC MVP V1 — Progress
 2026-12-08: Implementation branch `codex/mac-mvp-v1`, based on latest fetched `main` `d033e7ddc4e96e11b891e9a89b386336946220a3`. Authority: `docs/MAC_MVP_V1.md`. TAB migration: 17/18 archived, one private firmware dump excluded (see migration status).
 
+## 2026-12-08 — Engineering closure continuation
+
+- Latest fetched branch baseline before this work was `a42e47235cc530d36ae4450c55dd204215e3402c`; `origin/main` is `d033e7ddc4e96e11b891e9a89b386336946220a3`. PR #13 was OPEN, Draft, CLEAN. Validated changes will be committed and pushed to the same branch; no merge or Production deployment is authorized.
+- Completed the locally auditable Architecture, Security, Data Integrity and Firmware review. Added a second distinct staging-member fixture so booking isolation can use stable identities; staging login is size-bounded and fail-closed on environment/secret configuration. Production IdP remains a school decision.
+- Implemented the SEIUE server client, per-space provider/place mapping, shared-calendar sync service, five-minute Cron and manual Admin sync. Contract fixtures and focused failure/idempotency/concurrency tests pass. No real SEIUE credential, tenant request, or remote D1 test was used.
+- Completed local Admin workflows for schedule source configuration/status/manual sync, closed-by-default booking policy configuration, and booking operations. Existing event/device/OTA workflows were reused. Spaces remain non-bookable unless specifically approved by an environment allowlist.
+- Added isolated Staging templates, deployment guard, config validator and smoke script, plus a runbook. Existing private R2 is recorded. Dedicated D1 creation remains blocked by account quota; the billing plan could not be independently confirmed because the account token lacks billing-read scope. No unrelated database, Production resource, or paid plan was changed.
+- Added public-data pattern scanning and governance documentation. No high-confidence credential pattern was found in the bounded current/reachable Git scan, but timetable exports classified private/internal remain in public repository/history. No visibility, file or history change was made; school/owner decision is required before further distribution/import.
+- Added read-only hardware preflight and private serial log capture tools. Archived hardware/partition evidence is documented; online firmware compiled and partition checks passed. No current serial target was detected, so physical wiring, panel refresh, OTA and rollback remain NOT_TESTED.
+- Focused checks and the full applicable local regression are recorded in the acceptance ledger. None implies remote Staging, device, campus or Production acceptance.
+- Regression evidence: all SEIUE/auth/Admin/schedule/event/booking/device/OTA/spatial/review/config/data-scan checks in `docs/MAC_MVP_ACCEPTANCE.md` passed. `npm run lint`, `npm run build`, `bun audit`, and `npx wrangler pages functions build functions --outdir /tmp/mac-pages-functions-build-v1-closure` passed. The e-paper/frame tests passed when called with the documented quoted CJK font path. Existing Vite `__dirname` and >500 kB chunk warnings remain.
+- Added `npm run validate:seiue-sql` after reviewing the sync service's actual SQL: it applies all migrations to ephemeral SQLite, executes the implementation's extracted JSON1 upsert, and proves idempotence plus stale-lock fencing. This supplements the service-fake contract test; it is not a remote D1 acceptance.
+
 ## 2026-12-08 — Security and staging continuation
 
 - Re-fetched `origin/main` and `origin/codex/mac-mvp-v1`. Branch HEAD remains `0117748ed328a0d23f657b03a21f2403c7aad06b`; PR #13 remains open Draft and clean. Working tree was clean before this work. No user geometry-review overrides or M102 revision 5 files were modified.
