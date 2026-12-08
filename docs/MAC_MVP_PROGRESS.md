@@ -120,3 +120,8 @@ Production deployment and physical device write remain unauthorized and not perf
 - Exercised the existing release packager, admin publish endpoint, device firmware manifest, and private firmware download together in a local Wrangler Pages/Workers runtime backed by local D1/R2. Used an ephemeral Ed25519 key and the unprovisioned online firmware image; local-only credentials, key material, database, and objects remained under `/tmp` and were not committed.
 - The release was signed and catalogued, the compatible bound-device fixture received the update metadata, and its authenticated download matched the complete artifact byte-for-byte, including length and SHA-256. The anonymous firmware URL returned `401`.
 - Runtime E2E: PASS, local-only. Production D1/R2, approved key custody, Cloudflare deployment, device flash, OTA boot/health/fallback, and physical recovery remain NOT_TESTED / HARDWARE_UNVERIFIED.
+
+## 2026-12-08 — PR validation workflow
+
+- Added a single GitHub Actions workflow for the existing schedule, shared-calendar, event, booking, device, OTA, M0 authorization/schema, web typecheck/build, and online firmware compile commands. It uses the checked-in Bun lockfile and read-only repository permissions; it does not deploy or access secrets.
+- The workflow is attached to the existing implementation branch and PR. Its first hosted run is pending after push; local results remain separately recorded above.
