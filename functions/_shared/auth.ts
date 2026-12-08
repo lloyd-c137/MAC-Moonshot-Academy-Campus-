@@ -10,7 +10,10 @@ interface D1Statement {
   all<T>(): Promise<D1Result<T>>;
   run(): Promise<{ success: boolean; meta?: { changes?: number } }>;
 }
-export interface AuthDatabase { prepare(sql: string): D1Statement }
+export interface AuthDatabase {
+  prepare(sql: string): D1Statement;
+  batch?(statements: D1Statement[]): Promise<Array<{ success: boolean; meta?: { changes?: number } }>>;
+}
 export interface AuthEnvironment { DB?: AuthDatabase }
 
 const encoder = new TextEncoder();
@@ -74,6 +77,14 @@ export function canManage(actor: Actor | null): actor is { type: 'user'; id: str
 
 export function canBook(actor: Actor | null): actor is { type: 'user'; id: string; role: 'member' | 'admin' } {
   return actor?.type === 'user' && (actor.role === 'member' || actor.role === 'admin');
+}
+
+/** Cookie-authenticated mutations require an exact same-origin Origin header to prevent CSRF. */
+export function isSameOriginMutation(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (!origin) return false;
+  try { return new URL(origin).origin === new URL(request.url).origin; }
+  catch { return false; }
 }
 
 export async function hashCredentialForStorage(token: string): Promise<string> {
