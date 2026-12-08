@@ -51,7 +51,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "build:tab-firmware-fixed": "uvx --from platformio platformio run -d firmware/tab"
+    "build:tab-firmware-fixed": "uvx --from platformio platformio run -d firmware/tab -e esp32l_f53_demo",
+    "build:tab-firmware-demo": "npm run build:tab-firmware-fixed"
   },
   "dependencies": {
     "@cf-wasm/resvg": "0.4.0",

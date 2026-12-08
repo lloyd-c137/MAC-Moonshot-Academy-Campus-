@@ -35,7 +35,7 @@ Production deployment and physical device write remain unauthorized and not perf
 
 - Room detail now reads the current-day shared Space Snapshot, with server-selected course emphasis, privacy-filtered activity, plan availability, and explicit unknown state when the calendar backend is unavailable. The historical Week 12 API now returns 410; source files stay archived.
 - TAB mono1 rendering now consumes the same activity and availability projection, and the visible frame revision changes when those values change. Local 800×480 rendering and frame determinism passed.
-- Added a separately selectable continuous-online ESP32 target. It compiles and its host polling/retry/version contract tests pass; the fixed-frame target remains the default. No flash, live network request, D1/R2 binding, or physical refresh occurred.
+- Added a continuous-online ESP32 target with host polling/retry/version contract tests. The fixed-frame target was the default at this checkpoint; see the 2026-12-08 follow-up below for the corrected default. No flash, live network request, D1/R2 binding, or physical refresh occurred.
 - TAB manifest now calls a shared-calendar frame producer that materializes a complete day timeline to private D1/R2, keyed by display-affecting input hash and frame revision; new migration `0007` adds that cache key. It does not imply remote bindings, font upload or current schedule data are configured.
 - Checks run: `test:device-api`, `test:device-frame-producer`, `test:epaper-render`, `test:space-snapshot`, `test:tab-firmware-core`, `validate:spatial`, `test:week12-retired`, `test:space-calendar`, `test:events-api`, `test:bookings-api`, `test:ota-api`, `test:device-admin-api`, `validate:calendar-conflicts`, `validate:m0`, `lint`, `build`, and `git diff --check` — PASS. Existing Vite native `__dirname` and large-chunk warnings remain.
 - Browser check: local room detail route rendered the shared-snapshot unavailable state with zero console errors; this is expected while local Pages D1 bindings are absent.
@@ -95,3 +95,9 @@ Production deployment and physical device write remain unauthorized and not perf
 - End-to-end device manifest returned six contiguous full-day frames. All six were downloaded through the authenticated frame route and independently checked for the expected 48,000-byte payload and SHA-256; heartbeat succeeded.
 - Fixed frame URL construction so `sha256:<digest>` retains its literal colon and matches the authenticated route. Producer/API regression tests now assert this contract.
 - Focused runtime scope only: firmware execution, physical refresh, real school schedule, Cloudflare production bindings, and hardware/network recovery remain NOT_TESTED. M2 remains PARTIAL.
+
+## 2026-12-08 — M2 online firmware build is now the default
+
+- Changed `platformio.ini` so an unqualified PlatformIO build selects `esp32l_f53_online`. The fixed-frame build command now selects `esp32l_f53_demo` explicitly; `build:tab-firmware-demo` is the documented name while the previous command remains a compatibility entry point.
+- Validation: `npm run validate:tab-partitions` and `npm run build:tab-firmware-demo` passed; an unqualified `uvx --from platformio platformio run -d firmware/tab` selected and built `esp32l_f53_online` successfully (312,193 / 1,310,720 app-slot bytes). `npm run lint`, `npm run build`, and `git diff --check` passed.
+- This prevents the routine/default firmware build from silently producing the frozen demo frame. Online firmware still requires local provisioning and remains unflashed; no device or production configuration was changed.

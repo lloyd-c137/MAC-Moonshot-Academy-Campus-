@@ -12,7 +12,7 @@ State: `IN_PROGRESS / PARTIAL`
 - Extended the shared display view model with the currently visible planned activity and server-derived availability. The same renderer now shows the activity/plan status on TAB, and those changes participate in `frameRevision`; Web room detail and device frames therefore consume the same server projection rather than separate activity selection logic.
 - Connected the device manifest to a server frame producer. It reads the bound space's current-day `calendar_entries` and `schedule_sources`, builds all time-boundary frames through the shared `buildSpaceSnapshot`/`displayViewModel`, rasterizes them with the existing Cloudflare-compatible Resvg adapter, and stores bytes privately in R2 plus metadata in D1. An SHA-256 projection revision includes display-affecting schedule/event/availability input; a matching complete timeline reuses its private frames without re-rendering or refetching the font.
 - Added `migrations/0007_device_frame_projection_revision.sql` so course, event, booking, source freshness, and availability changes invalidate the rendered day. The F53 profile is serialized from the actual firmware-supported mono1 wire shape.
-- Added a separate `esp32l_f53_online` firmware target. It uses TLS-verified HTTPS, bound-device manifest/frame routes, validates the 800×480 mono1 contract, full-day timeline, byte count and SHA-256, refreshes only when frame/date/binding revision changes, reports heartbeat/display acknowledgement, and retries without deep sleep. Credentials and CA are local-only configuration; absent config fails closed. The old fixed-frame target remains the default build and regression fixture.
+- The `esp32l_f53_online` target is the default PlatformIO firmware. It uses TLS-verified HTTPS, bound-device manifest/frame routes, validates the 800×480 mono1 contract, full-day timeline, byte count and SHA-256, refreshes only when frame/date/binding revision changes, reports heartbeat/display acknowledgement, and retries without deep sleep. Credentials and CA are local-only configuration; absent config fails closed. The fixed-frame target is an explicitly selected demo/regression fixture.
 - Online target compile: 306,341 bytes / 1,310,720-byte app slot. Host core poll/retry/version tests pass. No board write was performed.
 
 ## Checks
@@ -22,7 +22,7 @@ State: `IN_PROGRESS / PARTIAL`
 - `npm run test:epaper-render -- '/System/Library/Fonts/Hiragino Sans GB.ttc'` — PASS under local Node runtime; Cloudflare Workers/Workerd rendering is not verified.
 - `npm run test:space-snapshot` — PASS for common schedule projection, event privacy, stale/unknown availability, and public-space read policy.
 - `npm run test:tab-firmware-core` — PASS (host C++ contract test).
-- `npm run build:tab-firmware-fixed` — PASS, ESP32 image 292,845 bytes of 1,310,720-byte app slot; this is compile evidence only, not a flash or panel refresh.
+- `npm run build:tab-firmware-demo` — PASS, ESP32 image 292,845 bytes of 1,310,720-byte app slot; this is compile evidence only, not a flash or panel refresh.
 - `npm run build:tab-firmware-online` — PASS, ESP32 online image 306,341 bytes of 1,310,720-byte app slot; compile evidence only, not a live request or panel refresh.
 - `npm run validate:m0`, `npm run test:tab-schedule`, `npm run lint`, `npm run build`, `git diff --check` — PASS. Build retains existing Vite `__dirname` and large-chunk warnings.
 
@@ -33,8 +33,14 @@ State: `IN_PROGRESS / PARTIAL`
 - The frame producer was tested locally under Node with the repository's Cloudflare-targeted Resvg WASM package, not in a deployed Pages/Workers runtime. No live R2/D1 writes were performed.
 - No live Workers runtime test, production request, device registration/credential provisioning, or physical write was performed.
 - The online firmware has not been provisioned with Wi-Fi/device credentials or a verified API CA. It has not been run against live Pages/D1/R2, and no authoritative schedule has populated the shared calendar, so a real daily course timeline is not yet available.
-- No physical refresh, offline/recovery, date-transition or current-course boundary has been tested on the panel. The fixed-frame demo remains the default PlatformIO environment; online is a separate build target.
+- No physical refresh, offline/recovery, date-transition or current-course boundary has been tested on the panel. The continuous-online environment is now the default PlatformIO target; fixed-frame is explicit demo-only.
 - Hardware remains `NOT_TESTED` for this milestone. Firmware compilation does not prove refresh, networking, or recovery on the attached panel.
+
+## 2026-12-08 — Make the online target the default build
+
+- Set PlatformIO's default environment to `esp32l_f53_online`, matching the V1 continuous-online device path. Kept the fixed-frame binary only behind an explicit demo environment/script, so a routine build no longer silently selects a frozen schedule image.
+- Validation: `npm run validate:tab-partitions`, `npm run build:tab-firmware-demo`, and an unqualified `uvx --from platformio platformio run -d firmware/tab` all passed. The default invocation selected `esp32l_f53_online` (312,193 / 1,310,720 app-slot bytes); the explicit demo is 292,845 / 1,310,720 bytes. `npm run lint`, `npm run build`, and `git diff --check` passed.
+- The online target still fails closed with empty credentials and has not been flashed or run on a device. This changes build selection only; it does not provision credentials or perform a hardware write.
 
 ## 2026-12-08 — Isolated Pages/Workers runtime integration
 
