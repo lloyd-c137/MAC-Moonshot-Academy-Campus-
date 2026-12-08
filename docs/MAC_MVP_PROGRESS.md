@@ -82,3 +82,9 @@ Production deployment and physical device write remain unauthorized and not perf
 - Added admin-only same-origin multipart publish API and a release upload form within the existing TAB admin section. The server verifies the exact firmware hash and signed metadata, requires matching `OTA_SIGNING_KEY_ID`, stages the artifact in private R2, then atomically inserts the release and audit row into D1. Monotonic per-hardware versions prevent publishing a downgrade; failed DB writes attempt object cleanup.
 - Device and server now verify the same canonical signed metadata fields (`version`, `hardware_model`, `sha256`, `byte_length`, `minimum_version`, `signing_key_id`), preventing those release fields from being changed independently of the signed binary.
 - Tests run: `test:tab-firmware-release`, `test:admin-firmware-release`, `test:ota-api`, `test:tab-firmware-core`, `build:tab-firmware-online`, `lint`, `build`, and `git diff --check`. No real release key, live D1/R2 publish, device flash, production deployment, or hardware OTA was exercised.
+
+## 2026-12-08 — M5 preserve the TAB OTA partition layout
+
+- Added an explicit `firmware/tab/partitions_mac_tab.csv` derived from the archived device partition table and applied it to both PlatformIO environments. This keeps the two 1,310,720-byte OTA slots at `0x10000` and `0x150000` and avoids silently adding a different SPIFFS/coredump layout in a later USB build.
+- `npm run validate:tab-partitions` compares the CSV to the archived binary and any generated demo/online partition binaries; all entries match. `npm run build:tab-firmware-fixed`, `npm run build:tab-firmware-online`, `npm run lint`, and `git diff --check` PASS. Online image remains 312,193 bytes.
+- This validates the source/archive/build layout only. The currently attached USB serial adapter was not queried or flashed; live device layout, OTA, and rollback remain NOT_TESTED.

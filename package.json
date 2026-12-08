@@ -23,6 +23,7 @@
     "validate:campus-3d": "python3 scripts/validate_campus_3d.py",
     "test:tab-firmware-core": "sh scripts/test_tab_firmware_core.sh",
     "build:tab-firmware-online": "uvx --from platformio platformio run -d firmware/tab -e esp32l_f53_online",
+    "validate:tab-partitions": "python3 scripts/validate_tab_partitions.py",
     "test:week12-retired": "tsx scripts/test_public_week12.ts",
     "seed:mvp-spaces": "tsx scripts/seed_mvp_spaces.ts",
     "test:m0-auth": "tsx scripts/test_m0_auth.ts",

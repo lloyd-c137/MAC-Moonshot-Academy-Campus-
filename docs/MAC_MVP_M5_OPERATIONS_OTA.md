@@ -25,7 +25,8 @@ State: `IN_PROGRESS / PARTIAL`
 - `npm run test:tab-firmware-release` — PASS using an ephemeral test key: package signature self-check, cross-checkable public key, artifact digest, slot-size rejection and no private-key export.
 - `npm run test:admin-firmware-release` — PASS for admin/same-origin enforcement, server signature/hash verification, private R2 write, atomic D1/audit publish, downgrade rejection and signed-metadata tamper rejection.
 - `npx wrangler pages functions build functions --outdir /tmp/mac-pages-functions-build` — PASS: the new Pages Function compiles with the repository routes.
-- `npm run build:tab-firmware-online` — compile-checks the online OTA target. The current build image is approximately 312 kB against the local 4 MB ESP32 default partition table's 1.31 MB OTA slot; this is a local build result, not a hardware flash.
+- `npm run validate:tab-partitions` — PASS: the explicit PlatformIO partition table matches the archived device layout, including `app0` at `0x10000` and `app1` at `0x150000`, each `0x140000` bytes.
+- `npm run build:tab-firmware-fixed` and `npm run build:tab-firmware-online` — PASS with the preserved table; online image is 312,193 bytes of the 1,310,720-byte app slot. Both generated partition binaries match the archived table. This is local compile evidence, not a hardware flash.
 - `npm run validate:m0` — PASS after migrations 0001–0006 are applied to the local SQLite validation database.
 - `npm run lint` — PASS.
 - Browser smoke at `/admin` — PASS for navigation to the terminal panel, registration fields, space catalog, and fail-closed runtime error. Pure Vite has no Pages Functions, so the inventory request returned unavailable and no registration/mutation occurred. Screenshot: `output/playwright/mac-m5-tab-device-admin.png`.
@@ -39,3 +40,4 @@ State: `IN_PROGRESS / PARTIAL`
 - The admin UI has not been verified with a real administrator session or live D1; no device was registered from the browser.
 - Device-side download, hash/signature verification, dual-slot staging, health confirmation, fallback and reporting are implemented and compile-checked only. They have not run on an ESP32. The app-level fallback does not prove bootloader rollback behavior, power-loss recovery or panel/network operation.
 - The online image was not flashed. Physical hardware, live OTA, release signing, and recovery remain `NOT_TESTED` / `HARDWARE_UNVERIFIED`.
+- The PlatformIO-generated table differs from the archive only if the explicit project table is removed; the preserved table intentionally has no coredump partition. No live partition table was read from the currently attached serial adapter in this session.
