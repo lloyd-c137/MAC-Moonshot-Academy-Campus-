@@ -125,3 +125,4 @@ Production deployment and physical device write remain unauthorized and not perf
 
 - Added a single GitHub Actions workflow for the existing schedule, shared-calendar, event, booking, device, OTA, M0 authorization/schema, web typecheck/build, and online firmware compile commands. It uses the checked-in Bun lockfile and read-only repository permissions; it does not deploy or access secrets.
 - Hosted GitHub Actions runs for both the branch push and PR passed: lockfile install, schedule/calendar, events/bookings/devices/OTA, M0 schema/auth invariants, TypeScript, web build, and online firmware compile. No deployment or secrets were used.
+- Follow-up regression checks also passed: `validate:spatial`, `validate:review` (M102 revision 5 preserved), `test:week12-retired`, `test:schedule-cron`, and `test:booking-client`. Wrangler authentication was checked read-only; no MAC environment bindings were configured or changed.
