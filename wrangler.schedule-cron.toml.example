@@ -1,0 +1,12 @@
+name = "mac-schedule-cron"
+main = "workers/schedule-cron.ts"
+compatibility_date = "2026-12-08"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mac"
+database_id = "REPLACE_WITH_EXISTING_MAC_D1_DATABASE_ID"
+migrations_dir = "migrations"

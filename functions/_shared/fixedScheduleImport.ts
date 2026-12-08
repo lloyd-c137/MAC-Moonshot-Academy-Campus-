@@ -210,6 +210,7 @@ const dayAfterUtc = (date: string) => new Date(Date.parse(`${date}T00:00:00+08:0
 export function fixedScheduleWriteStatements(db: AuthDatabase, plan: FixedScheduleImportPlan, actorId: string, now: string, options: {
   replaceDefinitions?: boolean;
   action?: 'schedule.fixed_import' | 'schedule.fixed_refresh';
+  actorType?: 'user' | 'system';
 } = {}) {
   const source = db.prepare(`
     INSERT INTO schedule_sources (id,space_id,type,mode,coverage_start,coverage_end,data_state,last_success_at,updated_at,valid_from,valid_through,week_anchor,anchor_week_pattern)
@@ -254,8 +255,8 @@ export function fixedScheduleWriteStatements(db: AuthDatabase, plan: FixedSchedu
   `).bind(now, JSON.stringify(plan.entries));
   const audit = db.prepare(`
     INSERT INTO audit_logs (id,actor_type,actor_id,action,resource_type,resource_id,metadata_json)
-    VALUES (?,'user',?,?,'schedule_source',?,?)
-  `).bind(`audit_${crypto.randomUUID()}`, actorId, options.action ?? 'schedule.fixed_import', plan.sourceId,
+    VALUES (?,?,?,?,'schedule_source',?,?)
+  `).bind(`audit_${crypto.randomUUID()}`, options.actorType ?? 'user', actorId, options.action ?? 'schedule.fixed_import', plan.sourceId,
     JSON.stringify({ revision: plan.sourceRevision, from: plan.from, through: plan.through, entries: plan.entries.length }));
   const statements = [source];
   if (options.replaceDefinitions !== false) statements.push(clearExceptions, clearRules, rules, exceptions);

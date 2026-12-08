@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { hashCredentialForStorage } from '../functions/_shared/auth';
-import { buildFixedScheduleImportPlan, fixedScheduleDocumentFromDatabase } from '../functions/_shared/fixedScheduleImport';
+import { buildFixedScheduleImportPlan, fixedScheduleDocumentFromDatabase, fixedScheduleWriteStatements } from '../functions/_shared/fixedScheduleImport';
 import { onRequestGet as loadFixedSchedule, onRequestPost } from '../functions/api/admin/schedules/fixed';
 import { onRequestPost as refreshSchedule } from '../functions/api/admin/schedules/refresh';
 import { fixedScheduleForDay } from '../src/features/tab/calendar';
@@ -225,10 +225,14 @@ assert.equal(refreshDb.batches.length, 1);
 assert.equal(refreshDb.batches[0].length, 4, 'Refresh updates source coverage, supersedes stale rows, upserts entries, and audits atomically without replacing rules.');
 assert.match(refreshDb.batches[0][0].sql, /valid_from/);
 assert.equal((await refreshSchedule({ request: new Request('https://mac.test/api/admin/schedules/refresh', { method: 'POST', body: '{}' }), env: { DB: refreshDb } })).status, 401);
+const cronBatch = fixedScheduleWriteStatements(refreshDb, plan, 'mac-schedule-cron', '2026-12-08T12:00:00.000Z', {
+  replaceDefinitions: false, action: 'schedule.fixed_refresh', actorType: 'system',
+}) as unknown as Statement[];
+assert.equal(cronBatch.at(-1)?.values[1], 'system');
 const migrations = (await readdir(resolve('migrations'))).filter((name) => name.endsWith('.sql')).sort();
 const refreshSqlInput = JSON.stringify({
   migrations: await Promise.all(migrations.map(async (name) => ({ name, sql: await readFile(resolve('migrations', name), 'utf8') }))),
-  batches: [db.batches[0], refreshDb.batches[0]].map((batch) => batch.map((statement) => ({ sql: statement.sql, values: statement.values }))),
+  batches: [db.batches[0], refreshDb.batches[0], cronBatch].map((batch) => batch.map((statement) => ({ sql: statement.sql, values: statement.values }))),
 });
 const refreshSql = String.raw`import json, sqlite3, sys
 payload=json.load(sys.stdin)
@@ -243,12 +247,14 @@ counts={name:db.execute('SELECT COUNT(*) FROM '+name).fetchone()[0] for name in 
 rule_ref=db.execute("SELECT rule_source_record_id FROM schedule_exceptions WHERE source_record_id='math-move'").fetchone()[0]
 coverage=db.execute("SELECT coverage_start,coverage_end FROM schedule_sources WHERE space_id='M104'").fetchone()
 calendar=db.execute("SELECT COUNT(*) FROM calendar_entries WHERE source='fixed'").fetchone()[0]
-print(json.dumps({'counts':counts,'rule_ref':rule_ref,'coverage':coverage,'calendar':calendar}))`;
+actors=db.execute("SELECT actor_type,COUNT(*) FROM audit_logs GROUP BY actor_type ORDER BY actor_type").fetchall()
+print(json.dumps({'counts':counts,'rule_ref':rule_ref,'coverage':coverage,'calendar':calendar,'actors':actors}))`;
 const refreshSqlResult = spawnSync('python3', ['-c', refreshSql], { input: refreshSqlInput, encoding: 'utf8' });
 assert.equal(refreshSqlResult.status, 0, refreshSqlResult.stderr);
-const refreshSqlState = JSON.parse(refreshSqlResult.stdout) as { counts: Record<string, number>; rule_ref: string; coverage: string[]; calendar: number };
-assert.deepEqual(refreshSqlState.counts, { schedule_sources: 1, schedule_rules: 2, schedule_exceptions: 2, audit_logs: 2 });
+const refreshSqlState = JSON.parse(refreshSqlResult.stdout) as { counts: Record<string, number>; rule_ref: string; coverage: string[]; calendar: number; actors: Array<[string, number]> };
+assert.deepEqual(refreshSqlState.counts, { schedule_sources: 1, schedule_rules: 2, schedule_exceptions: 2, audit_logs: 3 });
 assert.equal(refreshSqlState.rule_ref, 'math');
 assert.deepEqual(refreshSqlState.coverage, ['2026-12-08', '2026-12-14']);
 assert.equal(refreshSqlState.calendar, 4, 'Replaying the same seven-day window must not duplicate calendar entries.');
+assert.deepEqual(refreshSqlState.actors, [['system', 1], ['user', 2]], 'Scheduled refresh is audited as a system actor.');
 console.log('M1 fixed schedule import/refresh PASS: recurrence persistence round-trip, odd/even anchor, moved-room projection, China timezone, deterministic revision, bounded coverage, admin/CSRF, and idempotent SQLite import/refresh batches.');

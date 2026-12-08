@@ -29,6 +29,7 @@
     "validate:m0": "npm run seed:mvp-spaces && python3 scripts/validate_m0.py && npm run test:m0-auth",
     "test:space-calendar": "tsx scripts/test_space_calendar.ts",
     "test:fixed-schedule-import": "tsx scripts/test_fixed_schedule_import.ts",
+    "test:schedule-cron": "tsx scripts/test_schedule_cron.ts",
     "test:space-snapshot": "tsx scripts/test_space_snapshot.ts",
     "test:tab-schedule": "npm run test:space-calendar",
     "test:epaper-render": "tsx scripts/test_epaper_render.ts",
