@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Building2, CalendarDays, Cpu, Download, FileUp, KeyRound, Plus, RefreshCw, RotateCcw, Save, Search, Settings2, ShieldOff, Trash2, Upload, Wifi } from 'lucide-react';
+import { ArrowLeft, Building2, CalendarDays, Cpu, Download, FileUp, KeyRound, LogOut, Plus, RefreshCw, RotateCcw, Save, Search, Settings2, ShieldOff, Trash2, Upload, Wifi } from 'lucide-react';
 import { CAMPUS_SPACES } from '../data/floorplanData';
 import { useToast } from '../components/ui/Toast';
 import { dismissBootSplash } from '../bootSplash';
@@ -73,6 +73,11 @@ export const AdminPage: React.FC = () => {
     toast('已保存到本机，打开的地图页会立即使用新配置');
   };
 
+  const signOut = async () => {
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    window.location.assign('/');
+  };
+
   return (
     <div className="flex h-dvh w-screen overflow-hidden bg-[radial-gradient(ellipse_80%_70%_at_60%_30%,#f3f5f8_0%,#e3e7eb_60%,#d4dae1_100%)] text-ink">
       <aside className="flex w-64 shrink-0 flex-col gap-6 border-r hairline bg-white/40 p-5 max-md:hidden">
@@ -104,6 +109,7 @@ export const AdminPage: React.FC = () => {
             <span className={`h-2 w-2 rounded-full ${hasLocalChanges ? 'bg-flare' : 'bg-calm'}`} />
             {hasLocalChanges ? '本机有尚未发布的修改' : '与已发布配置一致'}
           </p>
+          <button type="button" onClick={() => { void signOut(); }} className="flex items-center gap-1.5 font-medium text-ink-soft hover:text-ink"><LogOut className="h-3.5 w-3.5" />退出登录</button>
           <a href="/" className="flex items-center gap-1.5 font-medium text-ink-soft hover:text-ink"><ArrowLeft className="h-3.5 w-3.5" />返回地图</a>
         </div>
       </aside>
@@ -112,6 +118,7 @@ export const AdminPage: React.FC = () => {
         {/* Phone: section tabs */}
         <div className="sticky top-0 z-10 flex gap-1 overflow-x-auto border-b hairline bg-lunar/90 p-2 backdrop-blur md:hidden">
           <a href="/" className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-soft" aria-label="返回地图"><ArrowLeft className="h-4 w-4" /></a>
+          <button type="button" onClick={() => { void signOut(); }} className="shrink-0 rounded-full px-3 py-1.5 text-[13px] font-medium text-ink-soft">退出</button>
           {SECTIONS.map(({ id, label: text }) => (
             <button key={id} onClick={() => setSection(id)} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium ${section === id ? 'bg-ink text-white' : 'text-ink-soft'}`}>{text}</button>
           ))}

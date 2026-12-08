@@ -27,6 +27,7 @@
     "test:week12-retired": "tsx scripts/test_public_week12.ts",
     "seed:mvp-spaces": "tsx scripts/seed_mvp_spaces.ts",
     "test:m0-auth": "tsx scripts/test_m0_auth.ts",
+    "test:staging-auth": "tsx scripts/test_staging_auth.ts",
     "validate:m0": "npm run seed:mvp-spaces && python3 scripts/validate_m0.py && npm run test:m0-auth",
     "test:space-calendar": "tsx scripts/test_space_calendar.ts",
     "test:fixed-schedule-import": "tsx scripts/test_fixed_schedule_import.ts",

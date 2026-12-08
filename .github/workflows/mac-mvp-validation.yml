@@ -35,6 +35,7 @@ jobs:
         run: |
           bun run validate:calendar-conflicts
           bun run validate:m0
+          bun run test:staging-auth
       - name: Typecheck and web build
         run: |
           bun run lint

@@ -7,10 +7,10 @@ This runbook describes the remaining controlled steps. It is not evidence that a
 
 ## Current implementation boundary
 
-- The repository contains D1 migrations through 0009 and Pages Function handlers; apply the full ordered migration set only to an explicitly configured preview database.
+- The repository contains D1 migrations through 0011 and Pages Function handlers; apply the full ordered migration set only to an explicitly configured preview database.
 - Required runtime bindings are named `DB` (D1), `FRAMES` (private R2), `FIRMWARE` (private R2), `OTA_PUBLIC_KEY` (Ed25519 public key material), and `OTA_SIGNING_KEY_ID` (the permitted release-key ID).
 - The checked-out repository has no `wrangler.toml`/`wrangler.jsonc` with environment-specific resource IDs and no verified live bindings. Do not guess or reuse another project’s IDs or credentials.
-- Current session authentication has no school identity/OIDC issuer or session creation route. Admin and member writes fail closed until an approved issuer is configured.
+- Production session authentication still has no school identity/OIDC issuer. An isolated Staging-only test login exists behind `MAC_ENV=staging` and separate 32+ character admin/member secrets; it is not enabled in Production. Admin and member writes remain blocked remotely until a preview D1 and those staging secrets are configured.
 - No current authoritative dated schedule has been imported into D1. The Week 12 reconstruction remains historical/inferred.
 - Booking is disabled by seeded policy. No space opening hours, freshness thresholds, or booking windows have school approval/configuration.
 - The shared-calendar full-day frame producer and continuous-online firmware target are implemented and locally tested; no live D1/R2 bindings, uploaded CJK font, approved current schedule, or physical device refresh is verified.
@@ -18,8 +18,8 @@ This runbook describes the remaining controlled steps. It is not evidence that a
 
 ## Authorized preview setup sequence
 
-1. Create separate Cloudflare preview D1 and private R2 resources in the correct account; record their IDs and bindings in the project’s approved Cloudflare configuration. Keep production resources separate.
-2. Review and apply every repository migration in order to the preview D1 only. Use the project’s environment-specific migration command after the D1 name is configured; do not target a production database from a developer checkout.
+1. Resolve the Cloudflare D1 quota blocker recorded in `docs/MAC_MVP_BLOCKERS.md`. The private R2 bucket `mac-mvp-staging` already exists in the MAC account. Create a MAC-only preview D1 after the account owner expands the quota or identifies an approved MAC database for replacement; do not reuse/delete an unrelated project database.
+2. Record the verified D1 ID and bind DB/R2 in Pages Preview only. Review and apply every repository migration in order to that preview D1; do not target Production from a developer checkout.
 3. Apply `migrations/0002_seed_source_spaces.sql`. It seeds source identity metadata only; booking/public access remains disabled and no geometry is certified.
 4. Configure an approved school identity provider and session issuer. Verify CSRF, role mapping, expiry, revocation, and audit behavior before enabling any write route.
 5. Load a current, school-authorized dated schedule into the shared calendar. Record source, coverage, freshness, sync time, idempotency scope, and unresolved conflicts. Do not use the historical Week 12 reconstruction as current truth.

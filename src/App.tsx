@@ -20,6 +20,8 @@ const NotAvailable: React.FC = () => null;
 const CampusCanvas = lazy(() => import('./components/canvas/CampusCanvas').then((m) => ({ default: m.CampusCanvas })));
 const AdminPage = lazy(() => import('./admin/AdminPage').then((m) => ({ default: m.AdminPage })));
 const BookingPage = lazy(() => import('./features/booking/BookingPage').then((m) => ({ default: m.BookingPage })));
+const LoginPage = lazy(() => import('./features/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
+const SessionGate = lazy(() => import('./features/auth/SessionGate').then((m) => ({ default: m.SessionGate })));
 const GeometryReviewEditor = import.meta.env.DEV ? lazy(() => import('./components/dev/GeometryReviewEditor').then((m) => ({ default: m.GeometryReviewEditor }))) : NotAvailable;
 const GeometryReviewSession = import.meta.env.DEV ? lazy(() => import('./components/dev/GeometryReviewSession').then((m) => ({ default: m.GeometryReviewSession }))) : NotAvailable;
 const BuildingPreviewV6 = import.meta.env.DEV ? lazy(() => import('./components/dev/BuildingPreviewV6').then((m) => ({ default: m.BuildingPreviewV6 }))) : NotAvailable;
@@ -374,8 +376,9 @@ export default function App() {
   if (path === '/tab/demo' || path.startsWith('/tab/demo/')) return <RetiredTabDemoRoute />;
   return (
     <ToastProvider>
-      {path === '/admin' ? <Suspense fallback={null}><AdminPage /></Suspense>
-        : path === '/booking' ? <Suspense fallback={<DismissSplash />}><BookingPage /></Suspense>
+      {path === '/admin' ? <Suspense fallback={null}><SessionGate requiredRole="admin"><AdminPage /></SessionGate></Suspense>
+        : path === '/booking' ? <Suspense fallback={<DismissSplash />}><SessionGate><BookingPage /></SessionGate></Suspense>
+          : path === '/login' ? <Suspense fallback={<DismissSplash />}><LoginPage /></Suspense>
           : <CampusApp />}
     </ToastProvider>
   );

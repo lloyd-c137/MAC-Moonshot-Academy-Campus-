@@ -18,10 +18,12 @@ export interface DeviceApiEnvironment extends AuthEnvironment {
   OTA_SIGNING_KEY_ID?: string;
 }
 
-export function jsonResponse(body: unknown, status = 200): Response {
+export function jsonResponse(body: unknown, status = 200, extraHeaders?: HeadersInit): Response {
+  const headers = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store, max-age=0', 'x-content-type-options': 'nosniff' });
+  new Headers(extraHeaders).forEach((value, key) => headers.set(key, value));
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store, max-age=0', 'x-content-type-options': 'nosniff' },
+    headers,
   });
 }
 

@@ -42,3 +42,12 @@ Audited source: remote `main` at `d033e7ddc4e96e11b891e9a89b386336946220a3`
 2. Separate Cloudflare D1 resources and Pages bindings for preview and production; no remote database was created or changed.
 3. Cloudflare compatibility/quotas and migration execution path must be confirmed before remote rollout.
 4. Space visibility, booking eligibility, capacity, and access policies require school approval; therefore all seeded policies are closed.
+
+## Follow-up independent audit (2026-12-08)
+
+- Session issuance is now implemented only for isolated Staging with two independently configured high-entropy secrets; Production identity remains blocked on an approved school IdP. `functions/api/auth/me.ts`, `functions/api/auth/staging-session.ts`, and `functions/api/auth/logout.ts` use the existing `user_sessions` schema and new migration `0011_staging_auth_rate_limit.sql`.
+- Admin and Booking route gates now require a valid session. Admin APIs remain independently protected server-side. Staging secrets are never bundled; no test identity can be issued unless `MAC_ENV=staging`, both distinct secrets are at least 32 characters, and the D1 binding is available.
+- New public-repository privacy finding: tracked timetable-related files exist under `data/tab/` in a public repository. Current source/build inspection found no application import from those datasets into `public/`; they were not loaded into Staging. Their source documentation calls them private or historical, so repository visibility/history remediation is owner-controlled and recorded in `docs/MAC_MVP_BLOCKERS.md`.
+- Cloudflare account inventory found no MAC D1 or R2 before this run. The isolated private R2 `mac-mvp-staging` was created. Remote D1 creation was rejected by the account database quota, so no remote migrations, bindings, or authenticated API writes were run.
+- Read-only serial probe returned `ESP32-D0WD revision v1.1`; it does not verify board wiring, e-paper model, running image, or OTA rollback. No device write occurred.
+- Focused regression: `npm run test:staging-auth` PASS; local Pages Functions + local D1 with 0001–0011 and Playwright Admin login flow PASS. These are local evidence only.
