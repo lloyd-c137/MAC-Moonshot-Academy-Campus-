@@ -9,6 +9,7 @@ import { type DeviceInfo, type LiveRoomReading, fetchDevices, fetchRoomReadings,
 import type { AccessStatus } from '../types/campus';
 import type { FixedScheduleDocument } from '../features/tab/calendar';
 import { parseFixedScheduleCsv, parseFixedScheduleXlsx } from '../features/tab/fixedScheduleCsv';
+import { FixedScheduleWeeklyEditor } from './FixedScheduleWeeklyEditor';
 
 type Section = 'schedules' | 'sensors' | 'rooms' | 'site' | 'publish';
 
@@ -249,10 +250,11 @@ const ScheduleImportSection: React.FC = () => {
         {document && <p className="mt-3 text-[13px] text-ink-soft">已载入 {document.rules.length} 条周期规则、{document.exceptions.length} 条日期例外；来源 fixed · {document.source.mode}。</p>}
 
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          <label><span className={label}>空间 ID</span><input className={`${input} mt-1.5`} value={roomId} onChange={(event) => { setRoomId(event.target.value.trim().toUpperCase()); invalidatePreview(); }} /></label>
+          <label><span className={label}>空间 ID</span><input className={`${input} mt-1.5`} value={roomId} readOnly={!!document} onChange={(event) => { setRoomId(event.target.value.trim().toUpperCase()); invalidatePreview(); }} /></label>
           <label><span className={label}>物化起始日</span><input type="date" className={`${input} mt-1.5`} value={from} onChange={(event) => { setFrom(event.target.value); invalidatePreview(); }} /></label>
           <label><span className={label}>覆盖天数（最多 31 天）</span><input type="number" min={1} max={31} className={`${input} mt-1.5`} value={days} onChange={(event) => { setDays(Number(event.target.value)); invalidatePreview(); }} /></label>
         </div>
+        {document && <FixedScheduleWeeklyEditor key={`${roomId}-${document.validFrom}-${document.validThrough}`} document={document} roomId={roomId} onChange={(next) => { setDocument(next); invalidatePreview(); }} />}
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button disabled={!document || !roomId || !from || days < 1 || days > 31 || busy} onClick={() => void getPreview()} className="flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"><Search className="h-4 w-4" />{busy ? '处理中…' : '生成导入预览'}</button>
           <button disabled={!roomId || !from || days < 1 || days > 31 || busy} onClick={() => void refreshStored()} className="h-10 rounded-full border border-ink/15 px-4 text-[14px] font-medium text-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-40">刷新已保存课表</button>
