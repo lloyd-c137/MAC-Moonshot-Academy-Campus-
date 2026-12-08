@@ -11,6 +11,7 @@ struct OtaReleaseMetadata {
   std::string sha256;
   std::string signatureAlgorithm;
   std::string signingKeyId;
+  std::string minimumVersion;
   std::string path;
   size_t byteLength = 0;
 };
@@ -50,6 +51,25 @@ inline bool firmwareVersionAtLeast(const std::string& current, const std::string
     if (currentParts[i] < minimumParts[i]) return false;
   }
   return true;
+}
+
+inline bool firmwareVersionIsNewer(const std::string& current, const std::string& candidate) {
+  uint32_t currentParts[3] = {}, candidateParts[3] = {};
+  if (!parseNumericVersion(current, currentParts) || !parseNumericVersion(candidate, candidateParts)) return false;
+  for (size_t i = 0; i < 3; ++i) {
+    if (candidateParts[i] > currentParts[i]) return true;
+    if (candidateParts[i] < currentParts[i]) return false;
+  }
+  return false;
+}
+
+inline std::string firmwareReleaseSigningPayload(const OtaReleaseMetadata& release) {
+  return "MAC-FIRMWARE-RELEASE-V1\nversion=" + release.version +
+         "\nhardware_model=" + release.hardwareModel +
+         "\nsha256=" + release.sha256 +
+         "\nbyte_length=" + std::to_string(release.byteLength) +
+         "\nminimum_version=" + release.minimumVersion +
+         "\nsigning_key_id=" + release.signingKeyId + "\n";
 }
 
 inline bool validOtaRelease(const OtaReleaseMetadata& release,

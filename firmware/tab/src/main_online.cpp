@@ -375,8 +375,10 @@ bool installFirmwareUpdate() {
   release.signingKeyId = manifest["signing_key_id"] | "";
   release.path = manifest["path"] | "";
   release.byteLength = manifest["byte_length"] | 0;
+  release.minimumVersion = manifest["minimum_version"] | "";
   const String blockedVersion = preferences.getString("ota_blocked_v", "");
-  if (release.version == TAB_FIRMWARE_VERSION || release.version == blockedVersion.c_str()) return false;
+  if (release.version == TAB_FIRMWARE_VERSION || release.version == blockedVersion.c_str() ||
+      !tab::firmwareVersionIsNewer(TAB_FIRMWARE_VERSION, release.version)) return false;
   const char* minimumVersion = manifest["minimum_version"] | "";
   if (minimumVersion[0] != '\0' && !tab::firmwareVersionAtLeast(TAB_FIRMWARE_VERSION, minimumVersion)) {
     rejectOtaRelease(String(release.version.c_str()), "OTA_MINIMUM_VERSION_NOT_MET");
@@ -459,7 +461,9 @@ bool installFirmwareUpdate() {
   }
   const String actualHash = sha256Hex(static_cast<const uint8_t*>(mapped), release.byteLength);
   const bool hashMatches = actualHash == release.sha256.c_str();
-  const bool signatureMatches = hashMatches && Ed25519::verify(signature, publicKey, mapped, release.byteLength);
+  const std::string signedMetadata = tab::firmwareReleaseSigningPayload(release);
+  const bool signatureMatches = hashMatches && Ed25519::verify(signature, publicKey,
+      reinterpret_cast<const uint8_t*>(signedMetadata.data()), signedMetadata.size());
   spi_flash_munmap(mapHandle);
   if (!hashMatches || !signatureMatches) {
     rejectOtaRelease(String(release.version.c_str()), hashMatches ? "OTA_SIGNATURE_INVALID" : "OTA_SHA256_MISMATCH");

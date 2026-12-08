@@ -1,4 +1,5 @@
 import { authenticateRequest, type AuthEnvironment, type Actor } from './auth';
+import { firmwareReleaseSigningPayload, type SignedFirmwareMetadata } from './firmwareRelease';
 
 export type DeviceActor = Extract<Actor, { type: 'device' }>;
 export type BoundDeviceActor = Omit<DeviceActor, 'spaceId'> & { spaceId: string };
@@ -14,6 +15,7 @@ export interface DeviceApiEnvironment extends AuthEnvironment {
     get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null>;
   };
   OTA_PUBLIC_KEY?: string;
+  OTA_SIGNING_KEY_ID?: string;
 }
 
 export function jsonResponse(body: unknown, status = 200): Response {
@@ -63,4 +65,8 @@ export async function verifyFirmwareSignature(bytes: ArrayBuffer, signatureBase6
     const key = await crypto.subtle.importKey('raw', decodeBase64(publicKeyBase64), { name: 'Ed25519' }, false, ['verify']);
     return await crypto.subtle.verify({ name: 'Ed25519' }, key, decodeBase64(signatureBase64), bytes);
   } catch { return false; }
+}
+
+export async function verifyFirmwareReleaseSignature(release: SignedFirmwareMetadata, signatureBase64: string, publicKeyBase64: string): Promise<boolean> {
+  return verifyFirmwareSignature(new TextEncoder().encode(firmwareReleaseSigningPayload(release)).buffer as ArrayBuffer, signatureBase64, publicKeyBase64);
 }

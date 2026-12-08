@@ -7,19 +7,19 @@ This runbook describes the remaining controlled steps. It is not evidence that a
 
 ## Current implementation boundary
 
-- The repository contains D1 migrations 0001–0006 and Pages Function handlers.
-- Required runtime bindings are named `DB` (D1), `FRAMES` (private R2), `FIRMWARE` (private R2), and `OTA_PUBLIC_KEY` (Ed25519 public key material).
+- The repository contains D1 migrations through 0009 and Pages Function handlers; apply the full ordered migration set only to an explicitly configured preview database.
+- Required runtime bindings are named `DB` (D1), `FRAMES` (private R2), `FIRMWARE` (private R2), `OTA_PUBLIC_KEY` (Ed25519 public key material), and `OTA_SIGNING_KEY_ID` (the permitted release-key ID).
 - The checked-out repository has no `wrangler.toml`/`wrangler.jsonc` with environment-specific resource IDs and no verified live bindings. Do not guess or reuse another project’s IDs or credentials.
 - Current session authentication has no school identity/OIDC issuer or session creation route. Admin and member writes fail closed until an approved issuer is configured.
 - No current authoritative dated schedule has been imported into D1. The Week 12 reconstruction remains historical/inferred.
 - Booking is disabled by seeded policy. No space opening hours, freshness thresholds, or booking windows have school approval/configuration.
-- Device APIs can consume private frame metadata/objects, but a schedule-to-Space-Snapshot-to-frame producer is not complete. Existing firmware remains an offline fixed-frame build.
-- OTA server code can verify a published artifact against the configured Ed25519 public key; no release signing/publishing workflow or on-device dual-slot updater exists.
+- The shared-calendar full-day frame producer and continuous-online firmware target are implemented and locally tested; no live D1/R2 bindings, uploaded CJK font, approved current schedule, or physical device refresh is verified.
+- Device OTA now has a signed-release package command, an admin same-origin publishing endpoint, a private-R2 download path, and a compile-checked device updater with metadata-bound Ed25519 validation and app-level fallback. No release key, live publishing, device-pinned key, actual dual-slot boot, or rollback has been tested on hardware.
 
 ## Authorized preview setup sequence
 
 1. Create separate Cloudflare preview D1 and private R2 resources in the correct account; record their IDs and bindings in the project’s approved Cloudflare configuration. Keep production resources separate.
-2. Review and apply migrations 0001–0006 to the preview D1 only. Use the project’s environment-specific migration command after the D1 name is configured; do not target a production database from a developer checkout.
+2. Review and apply every repository migration in order to the preview D1 only. Use the project’s environment-specific migration command after the D1 name is configured; do not target a production database from a developer checkout.
 3. Apply `migrations/0002_seed_source_spaces.sql`. It seeds source identity metadata only; booking/public access remains disabled and no geometry is certified.
 4. Configure an approved school identity provider and session issuer. Verify CSRF, role mapping, expiry, revocation, and audit behavior before enabling any write route.
 5. Load a current, school-authorized dated schedule into the shared calendar. Record source, coverage, freshness, sync time, idempotency scope, and unresolved conflicts. Do not use the historical Week 12 reconstruction as current truth.
@@ -28,7 +28,7 @@ This runbook describes the remaining controlled steps. It is not evidence that a
 8. Register a device through the admin API. Store the returned bearer token directly in the approved device provisioning flow; it is shown once and must not be pasted into chat, logs, or Git. Bind exactly one approved space.
 9. Use a non-production device/profile to validate config, manifest, private frame download, hash checks, heartbeat, physical refresh result, offline cache, recovery, and schedule/event/booking changes.
 10. Test the complete QR booking/cancel path with approved test identities and a non-production room. Verify that course/event conflicts fail safely and are visible to operators.
-11. Complete firmware signing, device-pinned signature verification, dual-slot boot confirmation, failed-update rollback, compatibility checks, and measured physical refresh before any OTA pilot.
+11. Provision an approved Ed25519 release key and matching server/device public keys through the approved secret/configuration channels. Build the online firmware with a numeric version, package it with `TAB_OTA_SIGNING_KEY_PEM` injected from fnox, publish the `.bin` and `release.json` through the TAB admin form, then verify physical dual-slot boot confirmation, failed-update rollback, compatibility checks, and measured refresh before any OTA pilot. The local build and handler tests are not this acceptance.
 
 ## Production and physical installation gate
 

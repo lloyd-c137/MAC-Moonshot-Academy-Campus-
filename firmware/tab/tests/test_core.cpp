@@ -16,6 +16,7 @@ int main() {
   release.sha256 = std::string(64, 'a');
   release.signatureAlgorithm = "ed25519";
   release.signingKeyId = "mac-ota-2026";
+  release.minimumVersion = "1.0.0";
   release.path = "/api/devices/me/firmware/2.0.0";
   release.byteLength = 300000;
   assert(tab::validOtaRelease(release, "esp32l-f53", "mac-ota-2026", 0x140000));
@@ -33,6 +34,13 @@ int main() {
   assert(tab::firmwareVersionAtLeast("1.4.0", "1.2.3"));
   assert(!tab::firmwareVersionAtLeast("1.2.2", "1.2.3"));
   assert(!tab::firmwareVersionAtLeast("mvp-online-v1", "1.2.3"));
+  assert(tab::firmwareVersionIsNewer("1.2.3", "1.2.4"));
+  assert(!tab::firmwareVersionIsNewer("1.2.3", "1.2.3"));
+  assert(!tab::firmwareVersionIsNewer("1.2.3", "1.2.2"));
+  release.byteLength = 300000;
+  assert(tab::firmwareReleaseSigningPayload(release) ==
+      "MAC-FIRMWARE-RELEASE-V1\nversion=2.0.0\nhardware_model=esp32l-f53\nsha256=" +
+      std::string(64, 'a') + "\nbyte_length=300000\nminimum_version=1.0.0\nsigning_key_id=mac-ota-2026\n");
 
   tab::Manifest manifest{"M123", "2026-11-10", 1, "schedule-v1", 48000, 900, {
     {100, 200, "frame-a", "/a.bin", 48000, "a"},

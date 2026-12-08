@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Building2, CalendarDays, Cpu, Download, FileUp, KeyRound, Plus, RefreshCw, RotateCcw, Save, Search, Settings2, ShieldOff, Trash2, Upload, Wifi } from 'lucide-react';
 import { CAMPUS_SPACES } from '../data/floorplanData';
 import { useToast } from '../components/ui/Toast';
@@ -372,6 +372,10 @@ const TabDevicesSection: React.FC = () => {
   const [busy, setBusy] = useState('');
   const [spaceId, setSpaceId] = useState('');
   const [hardwareModel, setHardwareModel] = useState('');
+  const [firmwareArtifact, setFirmwareArtifact] = useState<File | null>(null);
+  const [firmwareReleaseMetadata, setFirmwareReleaseMetadata] = useState<File | null>(null);
+  const [releaseNotice, setReleaseNotice] = useState('');
+  const releaseFormRef = useRef<HTMLFormElement>(null);
   const [rebindSpaces, setRebindSpaces] = useState<Record<string, string>>({});
   const [oneTimeToken, setOneTimeToken] = useState<{ deviceId: string; token: string; reason: string } | null>(null);
   const spaces = useMemo(() => [...CAMPUS_SPACES].sort((a, b) => a.id.localeCompare(b.id)), []);
@@ -432,6 +436,31 @@ const TabDevicesSection: React.FC = () => {
     finally { setBusy(''); }
   };
 
+  const publishRelease = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!firmwareArtifact || !firmwareReleaseMetadata || busy) return;
+    setError(''); setReleaseNotice('');
+    let metadata: Record<string, unknown>;
+    try { metadata = JSON.parse(await firmwareReleaseMetadata.text()) as Record<string, unknown>; }
+    catch { setError('发布清单不是有效 JSON。'); return; }
+    const version = typeof metadata.version === 'string' ? metadata.version : '未知版本';
+    const model = typeof metadata.hardware_model === 'string' ? metadata.hardware_model : '未知型号';
+    if (!window.confirm(`发布固件 ${version}（${model}）？所有该型号且启用 OTA 的终端都可能收到更新。`)) return;
+    const form = new FormData();
+    form.set('metadata', JSON.stringify(metadata));
+    form.set('firmware', firmwareArtifact, firmwareArtifact.name);
+    setBusy('release');
+    try {
+      const result = await tabAdminJson(await fetch('/api/admin/firmware/releases', {
+        method: 'POST', credentials: 'same-origin', cache: 'no-store', body: form,
+      }));
+      setReleaseNotice(`已发布 ${String(result.version)} · ${String(result.hardware_model)} · ${String(result.sha256)}`);
+      setFirmwareArtifact(null); setFirmwareReleaseMetadata(null);
+      releaseFormRef.current?.reset();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '固件发布失败。'); }
+    finally { setBusy(''); }
+  };
+
   return <div className="space-y-6">
     <header>
       <h1 className="text-[28px] font-semibold tracking-tight">TAB 终端</h1>
@@ -472,6 +501,18 @@ const TabDevicesSection: React.FC = () => {
           </div>}
         </li>)}
       </ul>}
+    </section>
+
+    <section className={card}>
+      <h2 className="text-[17px] font-semibold">发布已签名固件</h2>
+      <p className="mt-1 max-w-[70ch] text-[13px] leading-5 text-crater">先在受控环境生成 `release.json` 与固件文件。服务端会重新校验签名和摘要，并发布到私有存储；发布后，同型号且启用 OTA 的终端可以获取。这里不接收或保存签名私钥。</p>
+      <form ref={releaseFormRef} onSubmit={publishRelease} className="mt-4 grid gap-3 md:grid-cols-[1fr_1fr_auto] md:items-end">
+        <label><span className={label}>固件文件（.bin）</span><input required type="file" accept=".bin,application/octet-stream" onChange={(event) => setFirmwareArtifact(event.target.files?.[0] ?? null)} className={`${input} mt-1.5`} /></label>
+        <label><span className={label}>签名发布清单（release.json）</span><input required type="file" accept=".json,application/json" onChange={(event) => setFirmwareReleaseMetadata(event.target.files?.[0] ?? null)} className={`${input} mt-1.5`} /></label>
+        <button disabled={!firmwareArtifact || !firmwareReleaseMetadata || Boolean(busy)} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-flare px-4 text-[13px] font-medium text-white disabled:opacity-50">{busy === 'release' ? '校验并发布中…' : '发布 OTA 固件'}</button>
+      </form>
+      {releaseNotice && <p role="status" className="mt-3 break-all rounded-xl bg-calm/10 p-3 text-[12px] text-calm">{releaseNotice}</p>}
+      <p className="mt-3 text-[11px] text-ember">发布是管理员写操作，会立即进入该硬件型号的 OTA 通道。生产环境尚未配置签名密钥与设备信任根。</p>
     </section>
 
     {oneTimeToken && <div role="dialog" aria-modal="true" aria-labelledby="tab-token-title" className="fixed inset-0 z-50 grid place-items-center bg-ink/45 p-4" onClick={() => setOneTimeToken(null)}>

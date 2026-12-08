@@ -24,7 +24,7 @@ The attached setup is an ESP32-L / ESP32-D0WD with a Good Display GDEM075F53 800
 
 ## Continuous online firmware target
 
-`src/main_online.cpp` and the `esp32l_f53_online` PlatformIO environment implement the MAC device contract: TLS-verified HTTPS, a bound-device manifest, complete-day mono1 frame timeline validation, frame byte-length and SHA-256 checks, refresh only when frame/date/binding revision changes, a 3-second content poll, 30-second heartbeat/display acknowledgement, and reconnect/error backoff. It uses the same F53 panel adapter and does not use deep sleep. Time is accepted only after network time synchronization. A failed poll leaves the last e-paper image untouched.
+`src/main_online.cpp` and the `esp32l_f53_online` PlatformIO environment implement the MAC device contract: TLS-verified HTTPS, a bound-device manifest, complete-day mono1 frame timeline validation, frame byte-length and SHA-256 checks, refresh only when frame/date/binding revision changes, a 3-second content poll, 30-second heartbeat/display acknowledgement, and reconnect/error backoff. It uses the same F53 panel adapter and does not use deep sleep. Time is accepted only after network time synchronization. A failed poll leaves the last e-paper image untouched. The target also polls signed OTA releases, verifies release metadata and image hash before staging to the inactive slot, and requires a successful calendar cycle before marking the new version installed.
 
 Build only (does not flash the board):
 
@@ -32,19 +32,19 @@ Build only (does not flash the board):
 npm run build:tab-firmware-online
 ```
 
-The online target compiles with safe empty configuration defaults and will refuse to connect or refresh until `include/tab/device_config.local.h` is created from `device_config.example.h`. That local file is Git-ignored. It requires Wi-Fi credentials, a unique device bearer credential, and a PEM CA root that validates the configured HTTPS API host; certificate verification is mandatory and there is no insecure TLS fallback. **The compiled image contains these provisioning values and must be treated as secret; do not commit or publicly distribute a provisioned binary.** The API host, D1/R2 bindings, current-day frame producer, and device credential are not configured by this repository change.
+The online target compiles with safe empty configuration defaults and will refuse to connect or refresh until `include/tab/device_config.local.h` is created from `device_config.example.h`. OTA remains disabled unless that file also supplies the actual hardware model, numeric firmware version, trusted signing-key ID and Ed25519 public-key hex. That local file is Git-ignored. It requires Wi-Fi credentials, a unique device bearer credential, and a PEM CA root that validates the configured HTTPS API host; certificate verification is mandatory and there is no insecure TLS fallback. **The compiled image contains these provisioning values and must be treated as secret; do not commit or publicly distribute a provisioned binary.**
 
 The online firmware has been compile-checked for the existing 1.31 MB app slot. It has not been flashed or exercised against a live API or physical panel. Compile success is not hardware or service acceptance. The default PlatformIO target remains the existing fixed-frame demo so no regular build unexpectedly changes the device mode.
 
-The web `mono1` image is a grayscale software contract. The four-color panel adapter must map black/white into the panel's native plane format and retain full-refresh behavior. Do not wire a battery or claim low-power behavior until the power circuit and actual current are measured. Firmware compilation and a fresh screen refresh are not claimed by the host-side core test.
+The web `mono1` image is a grayscale software contract. The four-color panel adapter must map black/white into the panel's native plane format and retain full-refresh behavior. Do not wire a battery or claim low-power behavior until the power circuit and actual current are measured. Firmware compilation and a fresh screen refresh are not claimed by the host-side core test. Device OTA is not hardware-verified; the app-level fallback code does not prove bootloader rollback or power-loss recovery.
 
-Future board integration should provide:
+The online target uses:
 
 - `ClockProvider`: `DemoClock` with an explicit accelerated 2026-11-10 date, or NTP/RTC-backed `RealClock`.
-- `ManifestClient`: fixed public demo path or separately authenticated production endpoint.
+- `ManifestClient`: separately authenticated production endpoint.
 - `FrameClient`: HTTPS certificate validation, complete download, SHA-256 verification.
 - `DisplayDriverAdapter`: F53 full-refresh panel adapter is vendored under `src/panel`; partial refresh remains disabled.
 - `DeviceStateStore`: persist displayed frame revision and date across deep sleep/reboot.
-- `SleepScheduler`: wake at the next frame boundary or sync deadline.
+- Continuous-online polling; long deep sleep is intentionally not used for the MVP.
 
 `tests/test_core.cpp` covers deterministic frame selection and wake/retry calculations without pretending to test GPIO, Wi-Fi, panel refresh, or battery life.
