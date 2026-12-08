@@ -3,8 +3,10 @@ import { spawnSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { hashCredentialForStorage } from '../functions/_shared/auth';
-import { buildFixedScheduleImportPlan } from '../functions/_shared/fixedScheduleImport';
+import { buildFixedScheduleImportPlan, fixedScheduleDocumentFromDatabase } from '../functions/_shared/fixedScheduleImport';
 import { onRequestPost } from '../functions/api/admin/schedules/fixed';
+import { onRequestPost as refreshSchedule } from '../functions/api/admin/schedules/refresh';
+import { fixedScheduleForDay } from '../src/features/tab/calendar';
 import type { FixedScheduleDocument } from '../src/features/tab/calendar';
 
 const document: FixedScheduleDocument = {
@@ -38,6 +40,14 @@ assert.equal(movedIn.status, 'active');
 assert.equal(movedIn.starts_at, movedOut.starts_at);
 assert.equal(plan.rules[0].weekday, 1); // DB schema uses Monday=0.
 assert.equal(plan.entries.filter((entry) => entry.source_revision === plan.sourceRevision).length, plan.entries.length);
+const restoredDocument = fixedScheduleDocumentFromDatabase({
+  source: { id: plan.sourceId, space_id: plan.roomId, mode: plan.mode, data_state: plan.dataState, valid_from: plan.validFrom, valid_through: plan.validThrough, week_anchor: plan.weekAnchor, anchor_week_pattern: plan.anchorWeekPattern },
+  rules: plan.rules.map((rule) => ({ id: String(rule.id), source_record_id: String(rule.source_record_id), weekday: Number(rule.weekday), week_pattern: rule.week_pattern as 'every' | 'odd' | 'even', starts_on: String(rule.starts_on), ends_on: String(rule.ends_on), starts_at: String(rule.starts_at), ends_at: String(rule.ends_at), title: String(rule.title) })),
+  exceptions: plan.exceptions.map((item) => ({ id: String(item.id), source_record_id: String(item.source_record_id), rule_source_record_id: item.rule_source_record_id ? String(item.rule_source_record_id) : null, original_date: String(item.original_date), exception_type: item.exception_type as 'cancel' | 'move' | 'replace' | 'add', starts_at: item.starts_at ? String(item.starts_at) : null, ends_at: item.ends_at ? String(item.ends_at) : null, title: item.title ? String(item.title) : null, destination_space_id: item.destination_space_id ? String(item.destination_space_id) : null })),
+});
+assert.equal((await buildFixedScheduleImportPlan({ document: restoredDocument, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision, plan.sourceRevision, 'Stored rules, exceptions, and parity anchor must round-trip to the same revision.');
+assert.deepEqual(fixedScheduleForDay(restoredDocument, 'M104', '2026-12-08').lessons.map((lesson) => lesson.status).sort(), ['moved_out', 'scheduled']);
+assert.deepEqual(fixedScheduleForDay(restoredDocument, 'M105', '2026-12-08').lessons.map((lesson) => lesson.status), ['scheduled']);
 assert.equal((await buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision, plan.sourceRevision);
 assert.equal((await buildFixedScheduleImportPlan({ document: { ...document, fetchedAt: '2026-12-08T00:00:00Z' }, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision, plan.sourceRevision);
 await assert.rejects(() => buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 8 }), /IMPORT_WINDOW_OUTSIDE_SOURCE_COVERAGE/);
@@ -50,7 +60,7 @@ class Statement {
   constructor(readonly sql: string, private readonly db: MockDb) {}
   bind(...values: unknown[]) { this.values = values; return this; }
   first<T>() { return this.db.first<T>(this.sql, this.values); }
-  all<T>() { return Promise.resolve({ results: [{ id: 'existing-booking', space_id: 'M104', type: 'booking', title: 'Existing booking', starts_at: '2026-12-08T02:10:00Z', ends_at: '2026-12-08T02:40:00Z' } as T] }); }
+  all<T>() { return this.db.all<T>(this.sql, this.values); }
   run() { return Promise.resolve({ success: true, meta: { changes: 1 } }); }
 }
 class MockDb {
@@ -63,6 +73,7 @@ class MockDb {
     if (sql.includes('FROM schedule_sources')) return null;
     return null;
   }
+  async all<T>(sql: string, _values: unknown[]) { return sql.includes('calendar_entries ce') ? { results: [{ id: 'existing-booking', space_id: 'M104', type: 'booking', title: 'Existing booking', starts_at: '2026-12-08T02:10:00Z', ends_at: '2026-12-08T02:40:00Z' } as T] } : { results: [] as T[] }; }
   async batch(statements: Statement[]) {
     this.batches.push(statements);
     const migrationNames = (await readdir(resolve('migrations'))).filter((name) => name.endsWith('.sql')).sort();
@@ -131,4 +142,60 @@ assert.equal(db.batches[0].length, 8); // One atomic source/rules/exceptions/pro
 assert.match(db.batches[0][6].sql, /ON CONFLICT\(space_id,source,source_id\) DO UPDATE/);
 assert.equal((await onRequestPost({ request: request({ roomId: 'M104', from: '2026-12-08', days: 7, document }, false), env })).status, 403);
 assert.equal((await onRequestPost({ request: new Request('https://mac.test/api/admin/schedules/fixed', { method: 'POST', body: '{}' }), env })).status, 401);
-console.log('M1 fixed schedule import PASS: recurrence materialization, China timezone conversion, moved-room projection, deterministic revision, bounded coverage, admin/CSRF, and atomic D1 batch contract.');
+
+class RefreshDb extends MockDb {
+  override async first<T>(sql: string, values: unknown[]): Promise<T | null> {
+    if (sql.includes('FROM user_sessions')) return values[0] === adminHash ? ({ id: 'review-admin', role: 'admin' } as T) : null;
+    if (sql.includes('FROM schedule_sources')) return ({ id: plan.sourceId, space_id: plan.roomId, mode: plan.mode, data_state: plan.dataState, valid_from: plan.validFrom, valid_through: plan.validThrough, week_anchor: plan.weekAnchor, anchor_week_pattern: plan.anchorWeekPattern } as T);
+    return null;
+  }
+  override async all<T>(sql: string, _values: unknown[]) {
+    if (sql.includes('FROM schedule_rules')) return { results: plan.rules as unknown as T[] };
+    if (sql.includes('FROM schedule_exceptions')) return { results: plan.exceptions as unknown as T[] };
+    return { results: [] as T[] };
+  }
+  override async batch(statements: Statement[]) {
+    this.batches.push(statements);
+    return statements.map(() => ({ success: true }));
+  }
+}
+const refreshDb = new RefreshDb();
+const refreshResponse = await refreshSchedule({ request: new Request('https://mac.test/api/admin/schedules/refresh', {
+  method: 'POST', headers: { cookie: `mac_session=${adminToken}`, origin: 'https://mac.test', 'content-type': 'application/json' },
+  body: JSON.stringify({ roomId: 'M104', from: '2026-12-08', days: 7 }),
+}), env: { DB: refreshDb } });
+assert.equal(refreshResponse.status, 200, await refreshResponse.clone().text());
+const refreshPayload = await refreshResponse.json() as { materialized_entry_count: number; source_revision: string };
+assert.equal(refreshPayload.materialized_entry_count, plan.entries.length);
+assert.equal(refreshPayload.source_revision, plan.sourceRevision);
+assert.equal(refreshDb.batches.length, 1);
+assert.equal(refreshDb.batches[0].length, 4, 'Refresh updates source coverage, supersedes stale rows, upserts entries, and audits atomically without replacing rules.');
+assert.match(refreshDb.batches[0][0].sql, /valid_from/);
+assert.equal((await refreshSchedule({ request: new Request('https://mac.test/api/admin/schedules/refresh', { method: 'POST', body: '{}' }), env: { DB: refreshDb } })).status, 401);
+const migrations = (await readdir(resolve('migrations'))).filter((name) => name.endsWith('.sql')).sort();
+const refreshSqlInput = JSON.stringify({
+  migrations: await Promise.all(migrations.map(async (name) => ({ name, sql: await readFile(resolve('migrations', name), 'utf8') }))),
+  batches: [db.batches[0], refreshDb.batches[0]].map((batch) => batch.map((statement) => ({ sql: statement.sql, values: statement.values }))),
+});
+const refreshSql = String.raw`import json, sqlite3, sys
+payload=json.load(sys.stdin)
+db=sqlite3.connect(':memory:')
+db.execute('PRAGMA foreign_keys=ON')
+for migration in payload['migrations']: db.executescript(migration['sql'])
+db.execute("INSERT INTO users (id,identity_provider,provider_subject,role,verified_at) VALUES ('u1','test','sub1','member','2026-01-01T00:00:00Z')")
+with db:
+  for batch in payload['batches']:
+    for item in batch: db.execute(item['sql'], item['values'])
+counts={name:db.execute('SELECT COUNT(*) FROM '+name).fetchone()[0] for name in ('schedule_sources','schedule_rules','schedule_exceptions','audit_logs')}
+rule_ref=db.execute("SELECT rule_source_record_id FROM schedule_exceptions WHERE source_record_id='math-move'").fetchone()[0]
+coverage=db.execute("SELECT coverage_start,coverage_end FROM schedule_sources WHERE space_id='M104'").fetchone()
+calendar=db.execute("SELECT COUNT(*) FROM calendar_entries WHERE source='fixed'").fetchone()[0]
+print(json.dumps({'counts':counts,'rule_ref':rule_ref,'coverage':coverage,'calendar':calendar}))`;
+const refreshSqlResult = spawnSync('python3', ['-c', refreshSql], { input: refreshSqlInput, encoding: 'utf8' });
+assert.equal(refreshSqlResult.status, 0, refreshSqlResult.stderr);
+const refreshSqlState = JSON.parse(refreshSqlResult.stdout) as { counts: Record<string, number>; rule_ref: string; coverage: string[]; calendar: number };
+assert.deepEqual(refreshSqlState.counts, { schedule_sources: 1, schedule_rules: 2, schedule_exceptions: 2, audit_logs: 2 });
+assert.equal(refreshSqlState.rule_ref, 'math');
+assert.deepEqual(refreshSqlState.coverage, ['2026-12-08', '2026-12-14']);
+assert.equal(refreshSqlState.calendar, 4, 'Replaying the same seven-day window must not duplicate calendar entries.');
+console.log('M1 fixed schedule import/refresh PASS: recurrence persistence round-trip, odd/even anchor, moved-room projection, China timezone, deterministic revision, bounded coverage, admin/CSRF, and idempotent SQLite import/refresh batches.');

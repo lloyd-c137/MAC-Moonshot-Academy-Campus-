@@ -187,23 +187,23 @@ const ScheduleImportSection: React.FC = () => {
     }
   };
 
-  const request = async (body: Record<string, unknown>, expected: number) => {
-    const response = await fetch('/api/admin/schedules/fixed', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const request = async (path: string, body: Record<string, unknown>, expected: number) => {
+    const response = await fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     const payload = await response.json().catch(() => ({})) as Record<string, unknown>;
     if (!response.ok) {
       if (response.status === 401) throw new Error('需要有效的校园管理员会话；当前环境没有配置身份签发。');
       if (response.status === 403) throw new Error('请求未通过同源安全校验。');
-      if (response.status === 404) throw new Error('课表导入 API 不可用：纯 Vite 开发模式不托管 Pages Functions；请使用 Pages 本地运行器并绑定测试 D1。没有数据写入。');
-      throw new Error(typeof payload.error === 'string' ? payload.error : `导入服务返回 ${response.status}。`);
+      if (response.status === 404) throw new Error('课表 API 不可用：纯 Vite 开发模式不托管 Pages Functions；请使用 Pages 本地运行器并绑定测试 D1。没有数据写入。');
+      throw new Error(typeof payload.error === 'string' ? payload.error : `课表服务返回 ${response.status}。`);
     }
-    if (response.status !== expected) throw new Error(`导入服务返回了意外状态 ${response.status}。`);
+    if (response.status !== expected) throw new Error(`课表服务返回了意外状态 ${response.status}。`);
     return payload;
   };
 
   const baseRequest = { roomId, from, days, document };
   const getPreview = async () => {
     setBusy(true); setError(null); setResult(null); setPreview(null);
-    try { setPreview(await request({ ...baseRequest, preview: true }, 200) as unknown as SchedulePreview); }
+    try { setPreview(await request('/api/admin/schedules/fixed', { ...baseRequest, preview: true }, 200) as unknown as SchedulePreview); }
     catch (cause) { setError(cause instanceof Error ? cause.message : '预览失败。'); }
     finally { setBusy(false); }
   };
@@ -211,10 +211,18 @@ const ScheduleImportSection: React.FC = () => {
     if (!preview) return;
     setBusy(true); setError(null);
     try {
-      const saved = await request({ ...baseRequest, confirmRevision: preview.import_revision }, 201);
+      const saved = await request('/api/admin/schedules/fixed', { ...baseRequest, confirmRevision: preview.import_revision }, 201);
       setResult(`已写入 ${String(saved.materialized_entry_count)} 条共享日历课程记录。`);
       setPreview(null);
     } catch (cause) { setError(cause instanceof Error ? cause.message : '提交失败。'); }
+    finally { setBusy(false); }
+  };
+  const refreshStored = async () => {
+    setBusy(true); setError(null); setResult(null); setPreview(null);
+    try {
+      const refreshed = await request('/api/admin/schedules/refresh', { roomId, from, days }, 200);
+      setResult(`已从已保存的周期规则刷新 ${String(refreshed.materialized_entry_count)} 条课程记录（${(refreshed.coverage as { start: string; end: string }).start} 至 ${(refreshed.coverage as { start: string; end: string }).end}）。`);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '刷新失败。'); }
     finally { setBusy(false); }
   };
   const invalidatePreview = () => { setPreview(null); setResult(null); };
@@ -242,8 +250,10 @@ const ScheduleImportSection: React.FC = () => {
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button disabled={!document || !roomId || !from || days < 1 || days > 31 || busy} onClick={() => void getPreview()} className="flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"><Search className="h-4 w-4" />{busy ? '处理中…' : '生成导入预览'}</button>
+          <button disabled={!roomId || !from || days < 1 || days > 31 || busy} onClick={() => void refreshStored()} className="h-10 rounded-full border border-ink/15 px-4 text-[14px] font-medium text-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-40">刷新已保存课表</button>
           <span className="text-[12px] text-crater">管理员会话必需；没有本地假登录或公开写接口。</span>
         </div>
+        <p className="mt-2 text-[12px] text-crater">刷新会按已保存的单双周锚点、周期规则和日期例外重新物化所选窗口；不会覆盖规则，也不会调用 SEIUE。</p>
         {error && <p role="alert" className="mt-4 rounded-[10px] bg-alert/10 px-3 py-2 text-[13px] text-alert">{error}</p>}
         {result && <p role="status" className="mt-4 rounded-[10px] bg-calm/10 px-3 py-2 text-[13px] text-calm">{result}</p>}
       </section>
