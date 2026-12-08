@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2
       - uses: astral-sh/setup-uv@v5
       - run: bun install --frozen-lockfile
@@ -46,5 +48,7 @@ jobs:
         run: |
           bun run lint
           bun run build
+      - name: Release candidate preflight
+        run: bun run validate:release
       - name: Compile online TAB firmware
         run: bun run build:tab-firmware-online

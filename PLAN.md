@@ -7,7 +7,7 @@ This is the live task ledger. Status means implementation evidence, not a promis
 
 | ID | Goal | Dependencies | State | Acceptance evidence | Blockers |
 |---|---|---|---|---|---|
-| AUD-01 | Re-audit latest main, branch, workflows, migrations, local/remote configuration | GitHub access | PASS | Fetched current `origin/main` (`d033e7d`) and implementation branch (`a42e472`); PR #13 open Draft/CLEAN before this work | — |
+| AUD-01 | Re-audit latest main, branch, workflows, migrations, local/remote configuration | GitHub/Cloudflare read access | PASS | Fetched `main`=`d033e7d`, PR #13 HEAD=`68d7b98`, Production Pages source=`85a1e86`; remote D1 query confirms migrations 0001–0012 and 165 spaces | Production and PR SHAs intentionally differ; see `docs/MAC_PRODUCTION_RELEASE.md` |
 | AUD-02 | Security/data/firmware findings and severity register | Read-only repo and device access | PASS (local audit; external findings tracked) | `docs/MAC_MVP_M0_AUDIT.md`, `docs/MAC_MVP_ENGINEERING_CLOSURE.md`, `docs/MAC_DATA_GOVERNANCE.md`; auth, secret scan and read-only firmware checks recorded | Owner/school decisions remain in blockers |
 | M0-01 | Schema, stable space identities, fail-closed authorization | Source IDs and migrations | PASS (local + production schema) | `npm run validate:m0`; migrations 0001–0012 applied locally and to Production `general`; 165 source space identities seeded; M102 revision 5/history untouched | Production identity remains undecided |
 | M0-02 | Staging-only identity test path and protected Admin/Booking routes | Isolated Staging D1 + secrets | PARTIAL (local tested) | Distinct admin/member/member-2 identities, hashed 8h sessions, Secure/HttpOnly/SameSite cookie, same-origin writes, D1-backed per-IP hash rate limit, logout/revocation; `npm run test:staging-auth` | Staging D1 quota and secrets; Production school IdP remains undecided |
@@ -21,12 +21,14 @@ This is the live task ledger. Status means implementation evidence, not a promis
 | DATA-GOV-01 | Public repository data classification and secret scan | Read-only Git history and owner policy | PARTIAL (scan complete; policy decision blocked) | `npm run audit:public-data` scans tracked source; zero high-confidence credential matches in bounded scans. Timetable exports remain in public Git/history; no visibility/files/history changed | School/owner distribution decision; see `docs/MAC_DATA_GOVERNANCE.md` |
 | ADMIN-01 | Per-space source, booking policy and operations UI workflows | Admin session and server bindings | IMPLEMENTED (local API contracts tested) | Source select/map/manual sync, booking-policy approval guard, and booking operations use existing Admin surface | Authenticated browser flow awaits Staging-only secrets; booking remains closed |
 | E2E-01 | Real remote schedule/event/booking/device/OTA acceptance | Production/staging authorization and fixtures | PARTIAL | Production release `85a1e86`, 12 migrations, 165 space IDs and read-only API smoke pass; no authenticated mutation performed | Current authorized timetable, identity, isolated staging fixtures and per-module prerequisites |
+| REL-01 | CI-backed release candidate gate and rollback record | Candidate validation and Cloudflare evidence | PASS (repository gate) | `npm run validate:release` passed on the implementation; GitHub `main` now requires PR, one approval, strict `validate` check, resolved conversations, and disables admin bypass/force push/deletion. Cloudflare resources remain release-time checks | Production release still needs explicit authorization; this task does not deploy |
 | HW-01 | Identify, provision and validate physical TAB online path | Device configuration, safe recovery and authorized write | NOT_TESTED | Read-only serial probe reports ESP32-D0WD revision 1.1; no flash/readback write | Board/panel confirmation and device config |
 | M6-01 | Campus pilot and delivery | School authorization, source data, installation and ops owner | BLOCKED | Runbook exists; no pilot config or installation | School decisions in `docs/MAC_MVP_BLOCKERS.md` |
 
 ## Working rules
 
-- Keep PR #13 in Draft and do not merge it. Production release is allowed only when the user explicitly requests it; this release was explicitly requested.
+- Keep PR #13 in Draft and do not merge it. Do not modify Cloudflare Production settings or deploy without explicit per-action authorization.
+- GitHub `main` is protected; only PR changes with required `validate` and one approval may merge. The check protects Git changes but is not itself Production authorization.
 - Commit and push each validated logical milestone to `codex/mac-mvp-v1`.
 - Test with synthetic data unless explicit school authorization is recorded.
 - Keep local, remote staging, hardware, pilot and Production evidence separate.

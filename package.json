@@ -37,6 +37,7 @@
     "audit:public-data": "python3 scripts/audit_public_data.py",
     "deploy:staging": "bash scripts/deploy_staging.sh",
     "validate:staging-config": "python3 scripts/validate_staging_config.py",
+    "validate:release": "python3 scripts/validate_release_gate.py",
     "validate:m0": "npm run seed:mvp-spaces && python3 scripts/validate_m0.py && npm run test:m0-auth",
     "test:space-calendar": "tsx scripts/test_space_calendar.ts",
     "test:fixed-schedule-import": "tsx scripts/test_fixed_schedule_import.ts",

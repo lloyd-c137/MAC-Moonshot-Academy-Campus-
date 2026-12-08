@@ -28,13 +28,17 @@ State: `IN_PROGRESS / PARTIAL`
 
 ## Blockers / not verified
 
-- No Pages D1 or private R2 binding is configured, migration `0007` has not been applied remotely, and no private CJK font has been uploaded. Configure `DB`, private `FRAMES`, `DISPLAY_FONT_OBJECT_KEY`, and `DISPLAY_FONT_FAMILY` before the producer can run. These configuration values are not present in the repository.
+- Production Pages `mac-github` now has D1 `general` and private R2 `mac-production` bound as `FRAMES`/`FIRMWARE`; migrations `0001`–`0012` are recorded remotely. Staging remains parked without a D1. No private CJK font object, approved current schedule, device credential/config, or production render is verified, so the real frame producer is not yet ready for a device.
 - No current authoritative schedule has been imported into the shared calendar, so generated frames cannot yet be claimed to contain today's real course schedule. The code path fails closed when the bound space/source or frame rendering inputs are unavailable.
 - The frame producer was tested locally under Node with the repository's Cloudflare-targeted Resvg WASM package, not in a deployed Pages/Workers runtime. No live R2/D1 writes were performed.
 - No deployed Workers runtime test, production request, device registration/credential provisioning, or physical write was performed. Local Wrangler Pages/Workers integration is recorded below.
 - The online firmware has not been provisioned with Wi-Fi/device credentials or a verified API CA. It has not been run against live Pages/D1/R2, and no authoritative schedule has populated the shared calendar, so a real daily course timeline is not yet available.
 - No physical refresh, offline/recovery, date-transition or current-course boundary has been tested on the panel. The continuous-online environment is now the default PlatformIO target; fixed-frame is explicit demo-only.
 - Hardware remains `NOT_TESTED` for this milestone. Firmware compilation does not prove refresh, networking, or recovery on the attached panel.
+
+## Production binding update (2026-12-08)
+
+A read-only query to `general` confirms 12 migration records and 165 spaces, with no `calendar_entries`, events, bookings or devices at audit time. Production `/api/auth/me` returns unauthenticated with Staging login disabled; unauthenticated Admin returns 401. No schedule import, R2 object upload, Cron deployment, authenticated write or physical device request was performed. This is binding/API smoke evidence, not device acceptance.
 
 ## 2026-12-08 — Make the online target the default build
 

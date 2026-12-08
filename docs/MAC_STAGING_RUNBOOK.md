@@ -7,9 +7,9 @@ Production Pages project: `mac-github` (`mac.moonshotacademy.space`, `mac.lloyde
 
 - Production publish was explicitly requested. `mac-github` now serves the MAC MVP release at the existing custom domain; latest deployment is `https://0135685c.mac-github.pages.dev` (source commit `85a1e86`).
 - Production binds D1 `general` (APAC), with all 12 migrations applied and 165 stable source space identities. No course timetable, event, booking, user, or device credentials were imported.
-- Production binds a separate private R2 bucket `mac-production` for `FRAMES` and `FIRMWARE`. It is empty; no font object or OTA release key is configured, so device frame generation and firmware publishing remain unavailable.
+- Production binds private R2 bucket `mac-production` for `FRAMES` and `FIRMWARE`. Object inventory was not available through the Wrangler R2 CLI in this audit; no verified font object or OTA release key is configured, so device frame generation and firmware publishing remain unavailable.
 - The isolated Pages project `mac-mvp-staging` remains at `https://mac-mvp-staging.pages.dev`, but its D1 binding was removed before publishing Production to prevent shared writes. It is parked and does not pass the database-backed smoke test.
-- The earlier account error indicated the D1 quota was reached. `general` was created only after owner authorization. A second dedicated `mac-mvp-staging` D1 is not available at the current quota; account plan remains unverified because the Wrangler OAuth token lacks billing-read scope. [Cloudflare's D1 limits](https://developers.cloudflare.com/d1/platform/limits/) document plan-dependent quotas.
+- Current account inventory lists 10 D1 databases and no separate MAC Staging D1, matching Cloudflare's Free-plan quota of 10. The account plan could not be confirmed because billing-read scope is unavailable. Do not delete/reuse unrelated databases; options are owner-approved plan/quota expansion, a quota request, or an owner-verified unused MAC-owned Staging database. [Cloudflare's D1 limits](https://developers.cloudflare.com/d1/platform/limits/).
 
 ## Prepared files
 
@@ -24,7 +24,7 @@ Production Pages project: `mac-github` (`mac.moonshotacademy.space`, `mac.lloyde
 1. Production Pages uses `mac-github`; no DNS/custom-domain reassignment was performed.
 2. D1 `general` has the existing 12 migrations and 165 space identities; the production Pages runtime returns the expected `200` auth state and `401` unauthenticated Admin/Device responses, proving its database binding is active.
 3. `https://mac.moonshotacademy.space` returns HTTP 200. The read-only app smoke passed; public room snapshot for M104 is `404` because the seeded space catalog defaults to non-public. No current timetable was imported.
-4. `MAC_ENV=production`; Staging login is disabled. No production identity issuer exists yet, so Admin, bookings, schedule writes and device administration remain closed.
+4. The Production `/api/auth/me` response reports `stagingLoginEnabled=false`, and staging login is guarded by exact `MAC_ENV=staging` in code and regression tests. No Production identity issuer exists yet, so Admin, bookings, schedule writes and device administration remain closed.
 5. D1 binding and private R2 bindings are persisted in the `mac-github` Pages project settings.
 
 ## Re-enable isolated Staging

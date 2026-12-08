@@ -18,7 +18,7 @@ The room schedule data is not a student roster, but it reveals where/when classe
 
 ## Secret and sensitive-file checks
 
-- `npm run audit:public-data`: checks tracked source for high-confidence private key blocks, common GitHub/Cloudflare/AWS credentials, bearer tokens and private firmware-dump filenames. Current run: PASS, 597 tracked files, zero matches.
+- `npm run audit:public-data`: checks tracked source for high-confidence private key blocks, common GitHub/Cloudflare/AWS credentials, bearer tokens and private firmware-dump filenames. Current stabilization run: PASS, 620 tracked files, zero matches.
 - Reachable object scan: 1,705 Git objects, zero matches for those high-confidence secret patterns.
 - `data/tab` is outside `public/`; source/build inspection found no import into the static client bundle. Static separation does **not** make files private on a public GitHub repository.
 - These checks do not detect every secret format, encoded credential, personal datum, or credential that has already been rotated. GitHub Secret Scanning / Push Protection status was not available in the current CLI/API context.
@@ -36,9 +36,10 @@ The room schedule data is not a student roster, but it reveals where/when classe
 - Treat source schedule CSV/JSON as immutable input; create a separate normalized server-side import and retain source hash, date coverage and inference flags.
 - Reject student/person columns unless explicitly approved and removed at source; do not expand SEIUE events to owner/initiator data. Keep `SEIUE_TYPE_MAP_JSON` explicit and use the smallest read scope.
 - Only load a current timetable after the school approves its scope and an authorized owner confirms dates, rooms and the deployment audience. Historical Week 12 remains historical.
-- Use staging synthetic fixtures first. Private R2 is the intended Staging asset boundary; D1 and application bindings remain unconfigured until an isolated database exists.
+- Use Staging synthetic fixtures first. Private R2 `mac-mvp-staging` is the Staging asset boundary; Staging D1 and its application binding remain unconfigured until an isolated database exists. Production `general` must never be reused for Staging.
 - Keep secrets out of Vite `VITE_*`, static assets, QR codes, firmware examples and logs. Rotate any confirmed credential leak immediately and treat already-published values as compromised.
 - Run `npm run audit:public-data` in CI and review all changes to `data/`, `public/`, firmware config or schedule import paths.
+- The release preflight also rejects PR changes under `data/tab/source/`, `data/tab/reconstructed/`, `data/tab/pilots/`, or the local device provisioning file. Authorized schedule imports must go through a separately approved private server-side path; this guard does not remediate files already present in public Git history.
 
 ## Owner-controlled remediation
 

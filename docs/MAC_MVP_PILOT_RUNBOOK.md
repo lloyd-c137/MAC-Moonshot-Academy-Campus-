@@ -3,17 +3,17 @@
 Date: 2026-12-08
 Pilot state: `BLOCKED — not authorized or provisioned`
 
-This runbook describes the remaining controlled steps. It is not evidence that a preview, production deployment, school system, or device has been configured.
+This runbook describes remaining controlled pilot steps. A limited Production web publish and D1/R2 binding exist (see `MAC_PRODUCTION_RELEASE.md`); this is not evidence that a current school schedule, authenticated workflow, physical device, or campus pilot is ready.
 
 ## Current implementation boundary
 
-- The repository contains D1 migrations through 0011 and Pages Function handlers; apply the full ordered migration set only to an explicitly configured preview database.
+- The repository contains D1 migrations through `0012_seiue_sync_state.sql`. Production `mac-github` is bound to D1 `general` and private R2 `mac-production`; the remote D1 records migrations `0001`–`0012`. No migration is to be applied by this runbook.
 - Required runtime bindings are named `DB` (D1), `FRAMES` (private R2), `FIRMWARE` (private R2), `OTA_PUBLIC_KEY` (Ed25519 public key material), and `OTA_SIGNING_KEY_ID` (the permitted release-key ID).
-- The checked-out repository has no `wrangler.toml`/`wrangler.jsonc` with environment-specific resource IDs and no verified live bindings. Do not guess or reuse another project’s IDs or credentials.
-- Production session authentication still has no school identity/OIDC issuer. An isolated Staging-only test login exists behind `MAC_ENV=staging` and separate 32+ character admin/member secrets; it is not enabled in Production. Admin and member writes remain blocked remotely until a preview D1 and those staging secrets are configured.
+- Environment-specific resource IDs are not checked in. Production binding names were verified by the live Pages runtime and read-only D1 query. Do not guess or reuse another project’s IDs or credentials.
+- Production session authentication still has no school identity/OIDC issuer. An isolated Staging-only test login exists behind `MAC_ENV=staging` and separate 32+ character admin/member secrets; live Production reports the route disabled. Admin/member writes remain blocked: Production has no approved identity issuer, while Staging has no isolated D1 or test secrets.
 - No current authoritative dated schedule has been imported into D1. The Week 12 reconstruction remains historical/inferred.
 - Booking is disabled by seeded policy. No space opening hours, freshness thresholds, or booking windows have school approval/configuration.
-- The shared-calendar full-day frame producer and continuous-online firmware target are implemented and locally tested; no live D1/R2 bindings, uploaded CJK font, approved current schedule, or physical device refresh is verified.
+- The shared-calendar full-day frame producer and continuous-online firmware target are implemented and locally tested. Production D1/R2 bindings exist, but no uploaded CJK font, approved current schedule, device credential/config, Cron, production frame generation or physical device refresh is verified.
 - Device OTA now has a signed-release package command, an admin same-origin publishing endpoint, a private-R2 download path, and a compile-checked device updater with metadata-bound Ed25519 validation and app-level fallback. No release key, live publishing, device-pinned key, actual dual-slot boot, or rollback has been tested on hardware.
 
 ## Authorized preview setup sequence

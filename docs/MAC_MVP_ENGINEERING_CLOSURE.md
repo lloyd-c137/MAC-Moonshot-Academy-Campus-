@@ -56,3 +56,11 @@ This closes the locally auditable portion of AUD-02 and records partial remote S
 | Isolated Cloudflare Staging | BLOCKED | Staging is parked without D1 because `general` is reserved for Production and no second D1 can currently be created at account quota. |
 | Live SEIUE | BLOCKED on school grant | Code and contract fixtures implemented; no live credentials/request. |
 | Production / campus pilot | NOT_TESTED / BLOCKED | No production authorization or school approvals. |
+
+## Production stabilization addendum (2026-12-08)
+
+- Latest remote `main` is `d033e7ddc4e96e11b891e9a89b386336946220a3`; Draft PR #13 is `68d7b987e435332d28c9f499750147d959a380a4`; active Pages Production remains deployment `0135685c-a396-4283-915f-8152e1ad6ff6` from `85a1e86213c643aa9f8d6851f275b08a29481d9a`. The PR SHA is not live in Production.
+- Read-only remote D1 verification confirmed 12 migrations and 165 spaces; current calendar/events/bookings/devices counts are zero. Home returned 200, session introspection returned unauthenticated with Staging login disabled, and Admin returned 401.
+- Added a candidate release gate and protected `main` with a required PR, one approval, strict `validate`, resolved conversations, and no admin bypass/force push/deletion. No Production resources/configuration changed and no PR merge or deployment occurred.
+- Local Fixed/SEIUE contract and Admin tests passed; no approved current timetable or live SEIUE credentials/API call exist. Firmware preflight compiled the online target with no serial port or hardware write; R2 font object and physical device remain unverified.
+- Cloudflare account lists ten D1 databases. The Cloudflare Free-plan documentation currently sets a 10-database account limit; exact account billing plan could not be read. Separate Staging D1 is therefore still blocked.
