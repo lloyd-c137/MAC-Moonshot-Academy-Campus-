@@ -32,6 +32,7 @@
     "test:tab-schedule": "npm run test:space-calendar",
     "test:epaper-render": "tsx scripts/test_epaper_render.ts",
     "test:device-api": "tsx scripts/test_device_api.ts",
+    "test:device-frame-producer": "tsx scripts/test_device_frame_producer.ts",
     "test:device-admin-api": "tsx scripts/test_device_admin_api.ts",
     "test:ota-api": "tsx scripts/test_ota_api.ts",
     "test:events-api": "tsx scripts/test_events_api.ts",

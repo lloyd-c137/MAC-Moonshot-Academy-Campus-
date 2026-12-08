@@ -10,12 +10,15 @@ State: `IN_PROGRESS / PARTIAL`
 - Manifest now carries the binding revision and last successful source sync time. The endpoint refuses an incomplete, inconsistent, malformed, or gapped daily frame timeline.
 - Added SVG-to-mono1 rendering using an explicit supplied font set. The local test rendered an 800×480 CJK schedule image with 48,000 bytes deterministically. The font was supplied from the host and was not committed.
 - Extended the shared display view model with the currently visible planned activity and server-derived availability. The same renderer now shows the activity/plan status on TAB, and those changes participate in `frameRevision`; Web room detail and device frames therefore consume the same server projection rather than separate activity selection logic.
+- Connected the device manifest to a server frame producer. It reads the bound space's current-day `calendar_entries` and `schedule_sources`, builds all time-boundary frames through the shared `buildSpaceSnapshot`/`displayViewModel`, rasterizes them with the existing Cloudflare-compatible Resvg adapter, and stores bytes privately in R2 plus metadata in D1. An SHA-256 projection revision includes display-affecting schedule/event/availability input; a matching complete timeline reuses its private frames without re-rendering or refetching the font.
+- Added `migrations/0007_device_frame_projection_revision.sql` so course, event, booking, source freshness, and availability changes invalidate the rendered day. The F53 profile is serialized from the actual firmware-supported mono1 wire shape.
 - Added a separate `esp32l_f53_online` firmware target. It uses TLS-verified HTTPS, bound-device manifest/frame routes, validates the 800×480 mono1 contract, full-day timeline, byte count and SHA-256, refreshes only when frame/date/binding revision changes, reports heartbeat/display acknowledgement, and retries without deep sleep. Credentials and CA are local-only configuration; absent config fails closed. The old fixed-frame target remains the default build and regression fixture.
 - Online target compile: 306,341 bytes / 1,310,720-byte app slot. Host core poll/retry/version tests pass. No board write was performed.
 
 ## Checks
 
 - `npm run test:device-api` — PASS using mocked D1/R2 interfaces; this proves authorization scoping and integrity checks in the handler logic, not a live Cloudflare deployment.
+- `npm run test:device-frame-producer -- '/System/Library/Fonts/Hiragino Sans GB.ttc'` — PASS: a six-frame day with course/event boundaries is contiguous, yields 48,000-byte images with SHA-256, reuses a matching cache, and invalidates on an event title change.
 - `npm run test:epaper-render -- '/System/Library/Fonts/Hiragino Sans GB.ttc'` — PASS under local Node runtime; Cloudflare Workers/Workerd rendering is not verified.
 - `npm run test:space-snapshot` — PASS for common schedule projection, event privacy, stale/unknown availability, and public-space read policy.
 - `npm run test:tab-firmware-core` — PASS (host C++ contract test).
@@ -25,8 +28,10 @@ State: `IN_PROGRESS / PARTIAL`
 
 ## Blockers / not verified
 
-- No Pages D1 or private R2 binding is configured on this branch, and no frame producer currently builds complete daily frame timelines from the authoritative Space Calendar. The new endpoints therefore fail closed until storage and the producer are configured.
+- No Pages D1 or private R2 binding is configured, migration `0007` has not been applied remotely, and no private CJK font has been uploaded. Configure `DB`, private `FRAMES`, `DISPLAY_FONT_OBJECT_KEY`, and `DISPLAY_FONT_FAMILY` before the producer can run. These configuration values are not present in the repository.
+- No current authoritative schedule has been imported into the shared calendar, so generated frames cannot yet be claimed to contain today's real course schedule. The code path fails closed when the bound space/source or frame rendering inputs are unavailable.
+- The frame producer was tested locally under Node with the repository's Cloudflare-targeted Resvg WASM package, not in a deployed Pages/Workers runtime. No live R2/D1 writes were performed.
 - No live Workers runtime test, production request, device registration/credential provisioning, or physical write was performed.
-- The online firmware has not been provisioned with Wi-Fi/device credentials or a verified API CA. It has not been run against live Pages/D1/R2, and the server-side frame producer remains incomplete, so it cannot yet receive a real daily timeline.
+- The online firmware has not been provisioned with Wi-Fi/device credentials or a verified API CA. It has not been run against live Pages/D1/R2, and no authoritative schedule has populated the shared calendar, so a real daily course timeline is not yet available.
 - No physical refresh, offline/recovery, date-transition or current-course boundary has been tested on the panel. The fixed-frame demo remains the default PlatformIO environment; online is a separate build target.
 - Hardware remains `NOT_TESTED` for this milestone. Firmware compilation does not prove refresh, networking, or recovery on the attached panel.

@@ -3,7 +3,7 @@ import type { DisplayProfile } from './profiles';
 
 const esc = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const stateText: Record<DisplayViewModel['state'], string> = {
-  before: '课前', in_class: '正在上课', between: '课间', finished: '今日课程结束', no_classes: '今日无模拟排课',
+  before: '课前', in_class: '正在上课', between: '课间', finished: '今日课程结束', no_classes: '今日无课程安排',
   conflict: '课表冲突', out_of_scope: '不在范围', unavailable: '数据不可用', stale: '数据已过期',
 };
 

@@ -6,7 +6,10 @@ export type BoundDeviceActor = Omit<DeviceActor, 'spaceId'> & { spaceId: string 
 export interface DeviceApiEnvironment extends AuthEnvironment {
   FRAMES?: {
     get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer>; httpMetadata?: { contentType?: string } } | null>;
+    put?(key: string, value: ArrayBuffer | ArrayBufferView, options?: { httpMetadata?: { contentType?: string } }): Promise<unknown>;
   };
+  DISPLAY_FONT_OBJECT_KEY?: string;
+  DISPLAY_FONT_FAMILY?: string;
   FIRMWARE?: {
     get(key: string): Promise<{ arrayBuffer(): Promise<ArrayBuffer> } | null>;
   };
