@@ -13,6 +13,18 @@ with tempfile.TemporaryDirectory(prefix="mac-calendar-") as tmp:
     db.executescript((ROOT / "migrations/0002_seed_source_spaces.sql").read_text(encoding="utf-8"))
     db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('course-1','M104','course','Class','2026-12-09T09:00:00Z','2026-12-09T10:00:00Z','active','fixed','class-1')")
     db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('course-2','M104','course','Imported overlap','2026-12-09T09:30:00Z','2026-12-09T10:30:00Z','active','fixed','class-2')")
+    # Offset-bearing imported rows and UTC API writes represent instants, not
+    # lexically comparable text. Reject real overlap while allowing adjacency.
+    db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('course-offset','M105','course','Offset class','2026-12-09T08:30:00+08:00','2026-12-09T09:00:00+08:00','active','fixed','offset-class')")
+    try:
+        db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('booking-offset-overlap','M105','booking','UTC overlap','2026-12-09T00:45:00Z','2026-12-09T01:15:00Z','active','booking','offset-overlap')")
+        raise AssertionError("UTC booking overlapping an offset course was accepted")
+    except sqlite3.IntegrityError as error:
+        assert "SPACE_TIME_CONFLICT" in str(error)
+    db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('booking-offset-adjacent','M105','booking','UTC adjacent','2026-12-09T01:00:00Z','2026-12-09T01:30:00Z','active','booking','offset-adjacent')")
+    db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('course-offset-correction','M105','course','Offset source correction','2026-12-09T09:10:00+08:00','2026-12-09T09:20:00+08:00','active','fixed','offset-correction')")
+    offset_status = db.execute("SELECT status FROM calendar_entries WHERE id='booking-offset-adjacent'").fetchone()
+    assert offset_status == ('conflict',), f"Offset course correction did not flag overlapping UTC booking: {offset_status}"
     try:
         db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('booking-1','M104','booking','Booking','2026-12-09T09:45:00Z','2026-12-09T10:15:00Z','active','booking','key-1')")
         raise AssertionError("Overlapping booking was accepted")
@@ -52,4 +64,4 @@ with tempfile.TemporaryDirectory(prefix="mac-calendar-") as tmp:
     for thread in threads: thread.join(timeout=15)
     assert all(not thread.is_alive() for thread in threads), "Concurrent booking test hung"
     assert sorted(outcomes) == ["accepted", "conflict"], f"Concurrent booking race was not serialized: {outcomes}"
-print("Calendar conflict triggers PASS: source course wins and flags affected booking; conflicting user bookings are rejected; simultaneous booking race yields one winner.")
+print("Calendar conflict triggers PASS: UTC/offset overlap and adjacency, source precedence across offsets, and serialized concurrent booking race.")

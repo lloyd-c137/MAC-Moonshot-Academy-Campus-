@@ -101,3 +101,9 @@ Production deployment and physical device write remain unauthorized and not perf
 - Changed `platformio.ini` so an unqualified PlatformIO build selects `esp32l_f53_online`. The fixed-frame build command now selects `esp32l_f53_demo` explicitly; `build:tab-firmware-demo` is the documented name while the previous command remains a compatibility entry point.
 - Validation: `npm run validate:tab-partitions` and `npm run build:tab-firmware-demo` passed; an unqualified `uvx --from platformio platformio run -d firmware/tab` selected and built `esp32l_f53_online` successfully (312,193 / 1,310,720 app-slot bytes). `npm run lint`, `npm run build`, and `git diff --check` passed.
 - This prevents the routine/default firmware build from silently producing the frozen demo frame. Online firmware still requires local provisioning and remains unflashed; no device or production configuration was changed.
+
+## 2026-12-08 — M3 event-to-TAB local runtime validation
+
+- Local Wrangler Pages/Workers + D1/R2 test with isolated synthetic admin/device credentials proved event create → shared calendar/public event read → device manifest/frame revision update. Idempotent replay did not duplicate; overlapping event returned 409; cancellation removed the public event and its frame boundary.
+- The first integration run exposed false conflicts when source schedule rows used `+08:00` while API writes used UTC `Z`. Added migration `0010_calendar_conflicts_compare_instants.sql` and SQLite regression coverage for timezone-normalized overlap, adjacency, source schedule precedence, and concurrent bookings. No overlap policy was relaxed.
+- `test:device-frame-producer`, `test:events-api`, `test:bookings-api`, `validate:calendar-conflicts`, `validate:m0`, `lint`, `build`, and `git diff --check` PASS. Production D1/R2, school identity, actual schedule and physical TAB refresh remain NOT_TESTED.

@@ -31,7 +31,7 @@ State: `IN_PROGRESS / PARTIAL`
 - No Pages D1 or private R2 binding is configured, migration `0007` has not been applied remotely, and no private CJK font has been uploaded. Configure `DB`, private `FRAMES`, `DISPLAY_FONT_OBJECT_KEY`, and `DISPLAY_FONT_FAMILY` before the producer can run. These configuration values are not present in the repository.
 - No current authoritative schedule has been imported into the shared calendar, so generated frames cannot yet be claimed to contain today's real course schedule. The code path fails closed when the bound space/source or frame rendering inputs are unavailable.
 - The frame producer was tested locally under Node with the repository's Cloudflare-targeted Resvg WASM package, not in a deployed Pages/Workers runtime. No live R2/D1 writes were performed.
-- No live Workers runtime test, production request, device registration/credential provisioning, or physical write was performed.
+- No deployed Workers runtime test, production request, device registration/credential provisioning, or physical write was performed. Local Wrangler Pages/Workers integration is recorded below.
 - The online firmware has not been provisioned with Wi-Fi/device credentials or a verified API CA. It has not been run against live Pages/D1/R2, and no authoritative schedule has populated the shared calendar, so a real daily course timeline is not yet available.
 - No physical refresh, offline/recovery, date-transition or current-course boundary has been tested on the panel. The continuous-online environment is now the default PlatformIO target; fixed-frame is explicit demo-only.
 - Hardware remains `NOT_TESTED` for this milestone. Firmware compilation does not prove refresh, networking, or recovery on the attached panel.
@@ -48,3 +48,9 @@ State: `IN_PROGRESS / PARTIAL`
 - End-to-end manifest request returned six contiguous full-day frames. Downloaded every frame through its authenticated Pages route; each response was 48,000 bytes and matched its manifest SHA-256. Authenticated heartbeat returned success.
 - This exposed a route bug: `encodeURIComponent()` escaped the colon in `sha256:<digest>`, while Pages provided the route parameter as the encoded string and the handler expected a literal colon. Frame URLs now preserve the colon; producer/API regression assertions cover the route shape.
 - This is local runtime integration evidence only. It does not establish production Cloudflare configuration, authoritative schedule correctness, device-side networking, panel refresh, or hardware reliability.
+
+## 2026-12-08 — Event changes reach the TAB frame timeline
+
+- Exercised the admin event API and bound-device manifest together in local Pages/Workers with local D1/R2 and synthetic credentials. Event create appeared in public event reads and added its exact start/end boundaries to the next device manifest; frame revisions changed. Replaying the idempotency key did not duplicate the event, overlapping creation returned 409, and cancellation removed the event and its frame boundaries.
+- This exposed a timezone-format edge case in the SQL overlap triggers: imported `+08:00` rows and API-authored UTC `Z` rows were compared as strings. Added migration `0010_calendar_conflicts_compare_instants.sql`, which compares SQLite Julian instants and preserves half-open adjacency; added regression checks for mixed-offset overlaps, adjacency, authoritative-source conflict handling, and concurrent booking attempts.
+- Local event/calendar/device integration and focused tests passed. No remote D1/R2, real identity provider, real schedule, hardware refresh, or production behavior is claimed.

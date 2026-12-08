@@ -84,4 +84,7 @@ assert.notEqual(changedBookingUrl, projectionBefore, 'room booking QR changes mu
 const changed = await ensureDeviceFrameTimeline({ ...input, entries: changedEntries });
 assert.notEqual(changed[2].frame_revision, frames[2].frame_revision, 'a changed active event must produce a new visible frame');
 assert.equal(db.rows.length, frames.length + 1, 'unchanged frame revisions should remain deduplicated');
-console.log(`M2 frame producer PASS: ${frames.length}-frame full-day timeline, mono1 integrity, cache reuse, and event-driven invalidation.`);
+const cancelledEntries = entries.map((entry) => entry.id === 'event-1' ? { ...entry, status: 'cancelled' as const } : entry);
+const cancelled = await ensureDeviceFrameTimeline({ ...input, entries: cancelledEntries });
+assert.ok(!cancelled.some((frame) => frame.effective_from === `${date}T11:00:00+08:00`), 'cancelled events must not leave stale frame boundaries');
+console.log(`M2 frame producer PASS: ${frames.length}-frame full-day timeline, mono1 integrity, cache reuse, event invalidation, and cancelled-event cleanup.`);

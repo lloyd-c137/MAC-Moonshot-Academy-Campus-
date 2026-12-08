@@ -110,7 +110,10 @@ export async function ensureDeviceFrameTimeline(input: FrameTimelineInput): Prom
   const font = await input.loadFont();
   if (!font.family.trim() || font.buffers.length === 0) throw new Error('FRAME_FONT_UNAVAILABLE');
   const boundaries = new Set<number>([start, end]);
-  for (const entry of input.entries) {
+  // Cancelled courses remain visible as schedule exceptions; cancelled events
+  // and bookings no longer affect the frame and must not leave stale boundaries.
+  const boundaryEntries = input.entries.filter((entry) => entry.status !== 'cancelled' || entry.type === 'course');
+  for (const entry of boundaryEntries) {
     for (const value of [entry.starts_at, entry.ends_at]) {
       const timestamp = Date.parse(value);
       if (!Number.isFinite(timestamp) || timestamp <= start || timestamp >= end) continue;
