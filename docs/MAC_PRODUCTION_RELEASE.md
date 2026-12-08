@@ -39,7 +39,7 @@ npm run validate:release
 ## Current release evidence
 
 - GitHub `main`: `d033e7ddc4e96e11b891e9a89b386336946220a3`.
-- PR #13 Draft HEAD: `68d7b987e435332d28c9f499750147d959a380a4`; Actions validate jobs passed at this SHA before the current release-gate change.
+- PR #13 Draft HEAD: `53f9108126855e9f086e74c8c3bd33d2df909ab4`; push run [48049284322](https://github.com/lloyd-c137/MAC-Moonshot-Academy-Campus-/actions/runs/48049284322) and PR run [48049293848](https://github.com/lloyd-c137/MAC-Moonshot-Academy-Campus-/actions/runs/48049293848) both passed, including Release candidate preflight and TAB firmware compilation.
 - Cloudflare active Production deployment: `0135685c-a396-4283-915f-8152e1ad6ff6`, source `85a1e86213c643aa9f8d6851f275b08a29481d9a`, on branch `main`.
 - Production Pages is the only MAC binding observed for D1 `general`; its tables and rows match the MAC schema. A local workspace search found no second configuration referencing its ID, but this does not prove that no external Worker uses the database. Read-only query: migrations `0001`–`0012`, 165 spaces, and 0 calendar entries, events, bookings, or devices at audit time. Production R2 is `mac-production`.
 - The live custom domain and unauthenticated API smoke are available in `MAC_MVP_ACCEPTANCE.md`. No Production write, migration, R2 upload, or deployment was performed in this audit.
@@ -55,6 +55,6 @@ npm run validate:release
 
 ## Current limitations
 
-- The Production release source SHA is not the PR HEAD or current `main` SHA. The latest PR HEAD is a Preview deployment; the active Production deployment remains `85a1e86`.
+- The Production release source SHA is not the PR HEAD or current `main` SHA. The latest PR HEAD is a Preview candidate; the active Production deployment remains `85a1e86`. No new Production deployment was made.
 - Cloudflare lists 10 account D1 databases and no MAC Staging database. That matches the current Free-plan limit of 10; billing tier could not be read. Resolution options are an owner-approved paid-plan/quota change, a Cloudflare quota request, or a verified unused MAC-owned Staging database. Do not reuse unrelated databases. See [Cloudflare D1 limits](https://developers.cloudflare.com/d1/platform/limits/).
 - Release readiness remains separate from product readiness: no approved production IdP, current authorized timetable, booking policy, live SEIUE tenant, production font object, Cron activation, device credential/key, physical TAB acceptance, or campus pilot is present.

@@ -178,3 +178,10 @@ Production deployment and physical device write remain unauthorized and not perf
 - Fixed import and calendar path is already implemented in the existing Admin/shared-calendar flow; synthetic import, parity/boundary, SEIUE contract/sync and Admin guard tests passed. No current authorized timetable was imported; Week 12 remains historical.
 - `npm run preflight:tab-hardware` passed partition validation and compiled online firmware (312,193 / 1,310,720 bytes). No serial port was enumerated, and the command did not access or write hardware. Panel, provisioning, refresh, network and OTA remain unverified.
 - Data governance remains open: the GitHub repository is public and contains operational timetable files classified internal/private in repository documentation. The current tracked-file credential scan passed (620 files, no high-confidence credential/private-dump matches); this does not remove public schedule exposure or prove absence of every secret format.
+
+
+## Release gate CI result (2026-12-08)
+
+- Commit `53f9108126855e9f086e74c8c3bd33d2df909ab4` was pushed to `codex/mac-mvp-v1`; PR #13 remains Draft.
+- GitHub Actions push run `48049284322` and PR run `48049293848` passed, including the release preflight and online firmware compile.
+- The gate is repository-side candidate validation only. No Production deployment, merge, D1 write, R2 upload, schedule import or hardware write occurred.

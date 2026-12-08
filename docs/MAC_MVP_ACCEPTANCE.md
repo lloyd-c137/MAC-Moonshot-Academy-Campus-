@@ -19,7 +19,7 @@ Evidence is classified as `IMPLEMENTED`, `TESTED`, `VERIFIED_ON_HARDWARE`, `VERI
 | G3-02 | Signed OTA on device including boot confirmation and rollback | NOT_TESTED | Release publish/download works in local runtime; physical bootloader/rollback not proven. |
 | G4-01 | Approved school pilot space/data/identity/installation | BLOCKED | See `docs/MAC_MVP_BLOCKERS.md` `PILOT-01`. |
 | G5-01 | Production deployment and operational readiness | PARTIAL | User-authorized release `85a1e86` is live at the existing custom domain with D1/R2 bindings. Full Production readiness is not established: no IdP, current authorized schedule, enabled public-room policy, font object, Cron, backup/rollback rehearsal or hardware acceptance. |
-| REL-01 | CI-backed release candidate and protected Production branch | IMPLEMENTED + LOCAL CHECKED | `npm run validate:release` passed locally and was added to CI. GitHub `main` now requires a PR, one approval, strict `validate`, resolved conversations, and blocks admin bypass, force-push and deletion. The updated CI run for the current unpushed commit is pending. This does not authorize deployment. |
+| REL-01 | CI-backed release candidate and protected Production branch | IMPLEMENTED + TESTED | `npm run validate:release` passed locally and on commit `53f9108126855e9f086e74c8c3bd33d2df909ab4`. GitHub push run `48049284322` and PR run `48049293848` both passed, including firmware compilation. GitHub `main` requires a PR, one approval, strict `validate`, resolved conversations, and blocks admin bypass, force-push and deletion. This does not authorize deployment. |
 
 ## Focused regression evidence (2026-12-08)
 
@@ -37,7 +37,7 @@ No result here treats compilation, local runtime or a Git preview deployment as 
 
 ## Production consistency recheck (2026-12-08)
 
-- `main` is `d033e7ddc4e96e11b891e9a89b386336946220a3`; PR #13 is Draft at `68d7b987e435332d28c9f499750147d959a380a4`; the active Pages Production deployment `0135685c-a396-4283-915f-8152e1ad6ff6` is source `85a1e86213c643aa9f8d6851f275b08a29481d9a`. These are three different versions/states; `68d7b98` is not the active Production release.
+- `main` is `d033e7ddc4e96e11b891e9a89b386336946220a3`; PR #13 is Draft at `53f9108126855e9f086e74c8c3bd33d2df909ab4` (release-gate checks passed); the active Pages Production deployment `0135685c-a396-4283-915f-8152e1ad6ff6` is source `85a1e86213c643aa9f8d6851f275b08a29481d9a`. These remain three different versions/states; `53f9108` is not the active Production release.
 - Production read-only database query: 12 applied migrations (`0001`–`0012`), 165 spaces, 0 calendar entries, 0 events, 0 bookings, 0 devices. Production HTTP/API smoke: homepage 200, unauthenticated session introspection 200, Admin API 401.
 - `mac-github` Pages Git integration is enabled on Production branch `main`; GitHub `main` now requires a PR and required validation. No Cloudflare settings or production resources were changed in this task.
 - Production R2 object inventory and font object were not verified; no uploads were made. Hardware remains `NOT_TESTED`.
