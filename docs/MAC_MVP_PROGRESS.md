@@ -124,4 +124,4 @@ Production deployment and physical device write remain unauthorized and not perf
 ## 2026-12-08 — PR validation workflow
 
 - Added a single GitHub Actions workflow for the existing schedule, shared-calendar, event, booking, device, OTA, M0 authorization/schema, web typecheck/build, and online firmware compile commands. It uses the checked-in Bun lockfile and read-only repository permissions; it does not deploy or access secrets.
-- The workflow is attached to the existing implementation branch and PR. Its first hosted run is pending after push; local results remain separately recorded above.
+- Hosted GitHub Actions runs for both the branch push and PR passed: lockfile install, schedule/calendar, events/bookings/devices/OTA, M0 schema/auth invariants, TypeScript, web build, and online firmware compile. No deployment or secrets were used.
