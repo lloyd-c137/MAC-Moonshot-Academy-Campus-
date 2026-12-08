@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   }
 
   const overlaps = await env.DB.prepare(`
-    SELECT ce.id,ce.space_id,ce.type,ce.title,ce.starts_at,ce.ends_at
+    SELECT DISTINCT ce.id,ce.space_id,ce.type,ce.title,ce.starts_at,ce.ends_at
     FROM calendar_entries ce JOIN json_each(?) planned ON json_extract(planned.value,'$.space_id')=ce.space_id
     WHERE ce.status='active' AND ce.blocks_booking=1
       AND NOT (ce.source='fixed' AND ce.source_id LIKE ?)

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Building2, Cpu, Download, FileUp, Plus, RefreshCw, RotateCcw, Save, Search, Settings2, Trash2, Upload, Wifi } from 'lucide-react';
+import { ArrowLeft, Building2, CalendarDays, Cpu, Download, FileUp, Plus, RefreshCw, RotateCcw, Save, Search, Settings2, Trash2, Upload, Wifi } from 'lucide-react';
 import { CAMPUS_SPACES } from '../data/floorplanData';
 import { useToast } from '../components/ui/Toast';
 import { dismissBootSplash } from '../bootSplash';
@@ -7,10 +7,12 @@ import { displayCode, displayName } from '../components/ui/format';
 import { type CampusConfig, type RoomOverride, type SensorBinding, useCampusConfig, writeLocalConfig } from '../config/campusConfig';
 import { type DeviceInfo, type LiveRoomReading, fetchDevices, fetchRoomReadings, formatAge } from '../services/sensorApi';
 import type { AccessStatus } from '../types/campus';
+import type { FixedScheduleDocument } from '../features/tab/calendar';
 
-type Section = 'sensors' | 'rooms' | 'site' | 'publish';
+type Section = 'schedules' | 'sensors' | 'rooms' | 'site' | 'publish';
 
 const SECTIONS: Array<{ id: Section; label: string; hint: string; icon: typeof Cpu }> = [
+  { id: 'schedules', label: '空间课表', hint: '导入固定课表到共享日历', icon: CalendarDays },
   { id: 'sensors', label: '传感器接入', hint: '房间与传感器的对应关系', icon: Cpu },
   { id: 'rooms', label: '房间资料', hint: '名称、介绍、开放状态', icon: Building2 },
   { id: 'site', label: '站点设置', hint: '数据显示方式', icon: Settings2 },
@@ -114,6 +116,8 @@ export const AdminPage: React.FC = () => {
         <div className="mx-auto max-w-[920px] px-5 pb-32 pt-8 md:px-10 md:pt-12">
           {!ready ? (
             <p className="text-crater">正在读取配置…</p>
+          ) : section === 'schedules' ? (
+            <ScheduleImportSection />
           ) : section === 'sensors' ? (
             <SensorsSection draft={draft} update={update} />
           ) : section === 'rooms' ? (
@@ -136,6 +140,130 @@ export const AdminPage: React.FC = () => {
           </div>
         )}
       </main>
+    </div>
+  );
+};
+
+type SchedulePreview = {
+  import_revision: string;
+  source_revision: string;
+  room_id: string;
+  coverage: { start: string; end: string };
+  materialized_entry_count: number;
+  rule_count: number;
+  exception_count: number;
+  affected_rooms: string[];
+  calendar_conflicts: Array<{ id: string; space_id: string; type: string; title: string; starts_at: string; ends_at: string }>;
+};
+
+const shanghaiDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+
+const ScheduleImportSection: React.FC = () => {
+  const [document, setDocument] = useState<FixedScheduleDocument | null>(null);
+  const [roomId, setRoomId] = useState('');
+  const [from, setFrom] = useState(shanghaiDate());
+  const [days, setDays] = useState(31);
+  const [preview, setPreview] = useState<SchedulePreview | null>(null);
+  const [result, setResult] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const importFile = async (file?: File) => {
+    setPreview(null); setResult(null); setError(null);
+    if (!file) { setDocument(null); return; }
+    if (file.size > 262_144) { setDocument(null); setError('JSON 文件最大 256 KB。'); return; }
+    try {
+      const parsed = JSON.parse(await file.text()) as FixedScheduleDocument;
+      const nextRoom = parsed.rules?.[0]?.roomId ?? '';
+      if (parsed.schemaVersion !== 1 || parsed.source?.type !== 'fixed' || !nextRoom || parsed.rules.some((rule) => rule.roomId !== nextRoom)) throw new Error('当前导入器要求一个空间一份固定课表 JSON。');
+      setDocument(parsed);
+      setRoomId(nextRoom);
+      setFrom(parsed.validFrom);
+      const coveredDays = Math.floor((Date.parse(`${parsed.validThrough}T00:00:00Z`) - Date.parse(`${parsed.validFrom}T00:00:00Z`)) / 86_400_000) + 1;
+      setDays(Math.max(1, Math.min(31, coveredDays)));
+    } catch (cause) {
+      setDocument(null);
+      setError(cause instanceof Error ? cause.message : '这不是可识别的 Fixed Schedule JSON。');
+    }
+  };
+
+  const request = async (body: Record<string, unknown>, expected: number) => {
+    const response = await fetch('/api/admin/schedules/fixed', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const payload = await response.json().catch(() => ({})) as Record<string, unknown>;
+    if (!response.ok) {
+      if (response.status === 401) throw new Error('需要有效的校园管理员会话；当前环境没有配置身份签发。');
+      if (response.status === 403) throw new Error('请求未通过同源安全校验。');
+      if (response.status === 404) throw new Error('课表导入 API 不可用：纯 Vite 开发模式不托管 Pages Functions；请使用 Pages 本地运行器并绑定测试 D1。没有数据写入。');
+      throw new Error(typeof payload.error === 'string' ? payload.error : `导入服务返回 ${response.status}。`);
+    }
+    if (response.status !== expected) throw new Error(`导入服务返回了意外状态 ${response.status}。`);
+    return payload;
+  };
+
+  const baseRequest = { roomId, from, days, document };
+  const getPreview = async () => {
+    setBusy(true); setError(null); setResult(null); setPreview(null);
+    try { setPreview(await request({ ...baseRequest, preview: true }, 200) as unknown as SchedulePreview); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : '预览失败。'); }
+    finally { setBusy(false); }
+  };
+  const commit = async () => {
+    if (!preview) return;
+    setBusy(true); setError(null);
+    try {
+      const saved = await request({ ...baseRequest, confirmRevision: preview.import_revision }, 201);
+      setResult(`已写入 ${String(saved.materialized_entry_count)} 条共享日历课程记录。`);
+      setPreview(null);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '提交失败。'); }
+    finally { setBusy(false); }
+  };
+  const invalidatePreview = () => { setPreview(null); setResult(null); };
+
+  return (
+    <div className="space-y-8">
+      <header>
+        <h1 className="text-[28px] font-semibold tracking-tight">空间课表</h1>
+        <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-crater">导入固定周期课表，先检查覆盖范围和日历冲突，再原子写入 MAC 共享日历。此入口不会把历史 Week 12 数据当成现行课表。</p>
+      </header>
+
+      <section className={card}>
+        <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-ink/20 bg-white/70 px-4 text-center hover:border-ink/40">
+          <FileUp className="h-5 w-5 text-ink-soft" />
+          <span className="text-[14px] font-medium text-ink">选择 Fixed Schedule JSON</span>
+          <span className="text-[12px] text-crater">一个空间一份文件，最大 256 KB</span>
+          <input type="file" accept="application/json,.json" className="sr-only" onChange={(event) => void importFile(event.target.files?.[0])} />
+        </label>
+        {document && <p className="mt-3 text-[13px] text-ink-soft">已载入 {document.rules.length} 条周期规则、{document.exceptions.length} 条日期例外；来源 fixed · {document.source.mode}。</p>}
+
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <label><span className={label}>空间 ID</span><input className={`${input} mt-1.5`} value={roomId} onChange={(event) => { setRoomId(event.target.value.trim().toUpperCase()); invalidatePreview(); }} /></label>
+          <label><span className={label}>物化起始日</span><input type="date" className={`${input} mt-1.5`} value={from} onChange={(event) => { setFrom(event.target.value); invalidatePreview(); }} /></label>
+          <label><span className={label}>覆盖天数（最多 31 天）</span><input type="number" min={1} max={31} className={`${input} mt-1.5`} value={days} onChange={(event) => { setDays(Number(event.target.value)); invalidatePreview(); }} /></label>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button disabled={!document || !roomId || !from || days < 1 || days > 31 || busy} onClick={() => void getPreview()} className="flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"><Search className="h-4 w-4" />{busy ? '处理中…' : '生成导入预览'}</button>
+          <span className="text-[12px] text-crater">管理员会话必需；没有本地假登录或公开写接口。</span>
+        </div>
+        {error && <p role="alert" className="mt-4 rounded-[10px] bg-alert/10 px-3 py-2 text-[13px] text-alert">{error}</p>}
+        {result && <p role="status" className="mt-4 rounded-[10px] bg-calm/10 px-3 py-2 text-[13px] text-calm">{result}</p>}
+      </section>
+
+      {preview && (
+        <section className={card} aria-label="课表导入预览">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div><h2 className="text-[17px] font-semibold">导入预览 · {preview.room_id}</h2><p className="mt-1 text-[13px] text-crater">{preview.coverage.start} 至 {preview.coverage.end} · {preview.materialized_entry_count} 条日历记录</p></div>
+            <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${preview.calendar_conflicts.length ? 'bg-alert/10 text-alert' : 'bg-calm/10 text-calm'}`}>{preview.calendar_conflicts.length ? `${preview.calendar_conflicts.length} 项日历重叠` : '未发现日历重叠'}</span>
+          </div>
+          <dl className="mt-5 grid gap-3 text-[13px] sm:grid-cols-3">
+            <div><dt className="text-crater">周期规则</dt><dd className="mt-1 font-medium">{preview.rule_count}</dd></div>
+            <div><dt className="text-crater">日期例外</dt><dd className="mt-1 font-medium">{preview.exception_count}</dd></div>
+            <div><dt className="text-crater">受影响空间</dt><dd className="mt-1 font-medium">{preview.affected_rooms.join('、')}</dd></div>
+          </dl>
+          {preview.calendar_conflicts.length > 0 && <ul className="mt-4 max-h-48 space-y-2 overflow-y-auto rounded-[12px] bg-alert/5 p-3 text-[12px] text-ink-soft">{preview.calendar_conflicts.map((entry) => <li key={entry.id}>{entry.space_id} · {entry.type} · {entry.title} · {entry.starts_at}–{entry.ends_at}</li>)}</ul>}
+          <p className="mt-4 break-all text-[11px] text-dust">确认版本 {preview.import_revision}</p>
+          <button disabled={busy} onClick={() => void commit()} className="mt-4 h-10 rounded-full bg-flare px-5 text-[14px] font-semibold text-white hover:bg-ember disabled:opacity-40">{busy ? '提交中…' : '确认并写入共享日历'}</button>
+        </section>
+      )}
     </div>
   );
 };
