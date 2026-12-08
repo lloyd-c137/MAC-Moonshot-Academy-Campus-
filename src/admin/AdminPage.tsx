@@ -223,6 +223,28 @@ const ScheduleImportSection: React.FC = () => {
     } catch (cause) { setError(cause instanceof Error ? cause.message : '提交失败。'); }
     finally { setBusy(false); }
   };
+  const loadStored = async () => {
+    if (!roomId) return;
+    setBusy(true); setError(null); setResult(null); setPreview(null);
+    try {
+      const response = await fetch(`/api/admin/schedules/fixed?roomId=${encodeURIComponent(roomId)}`, { credentials: 'same-origin' });
+      const payload = await response.json().catch(() => ({})) as { error?: string; document?: FixedScheduleDocument };
+      if (!response.ok) {
+        if (response.status === 401) throw new Error('需要有效的校园管理员会话；当前环境没有配置身份签发。');
+        if (response.status === 404 && payload.error === 'FIXED_SCHEDULE_SOURCE_NOT_FOUND') throw new Error('此空间尚无已保存的固定课表。');
+        if (response.status === 404) throw new Error('课表 API 不可用：纯 Vite 开发模式不托管 Pages Functions；没有数据写入。');
+        throw new Error(payload.error ?? `课表服务返回 ${response.status}。`);
+      }
+      const saved = payload.document;
+      if (!saved && !response.headers.get('content-type')?.includes('application/json')) throw new Error('课表 API 不可用：纯 Vite 开发模式不托管 Pages Functions；没有数据写入。');
+      if (!saved || saved.source?.type !== 'fixed' || !Array.isArray(saved.rules) || !Array.isArray(saved.exceptions)) throw new Error('服务端返回的固定课表格式无效。');
+      setDocument(saved);
+      setFrom(saved.validFrom);
+      setDays(Math.max(1, Math.min(31, Math.floor((Date.parse(`${saved.validThrough}T00:00:00Z`) - Date.parse(`${saved.validFrom}T00:00:00Z`)) / 86_400_000) + 1)));
+      setResult(`已载入 ${saved.rules.length} 条周期规则、${saved.exceptions.length} 条日期例外；请检查后再预览提交。`);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '载入已保存课表失败。'); }
+    finally { setBusy(false); }
+  };
   const refreshStored = async () => {
     setBusy(true); setError(null); setResult(null); setPreview(null);
     try {
@@ -257,6 +279,7 @@ const ScheduleImportSection: React.FC = () => {
         {document && <FixedScheduleWeeklyEditor key={`${roomId}-${document.validFrom}-${document.validThrough}`} document={document} roomId={roomId} onChange={(next) => { setDocument(next); invalidatePreview(); }} />}
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button disabled={!document || !roomId || !from || days < 1 || days > 31 || busy} onClick={() => void getPreview()} className="flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-40"><Search className="h-4 w-4" />{busy ? '处理中…' : '生成导入预览'}</button>
+          <button disabled={!roomId || busy} onClick={() => void loadStored()} className="h-10 rounded-full border border-ink/15 px-4 text-[14px] font-medium text-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-40">载入已保存课表</button>
           <button disabled={!roomId || !from || days < 1 || days > 31 || busy} onClick={() => void refreshStored()} className="h-10 rounded-full border border-ink/15 px-4 text-[14px] font-medium text-ink hover:bg-white disabled:cursor-not-allowed disabled:opacity-40">刷新已保存课表</button>
           <span className="text-[12px] text-crater">管理员会话必需；没有本地假登录或公开写接口。</span>
         </div>

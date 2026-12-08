@@ -1,10 +1,36 @@
 import { authenticateRequest, canManage, isSameOriginMutation, type AuthEnvironment } from '../../../_shared/auth';
-import { buildFixedScheduleImportPlan, fixedScheduleWriteStatements } from '../../../_shared/fixedScheduleImport';
+import { buildFixedScheduleImportPlan, fixedScheduleDocumentFromDatabase, fixedScheduleWriteStatements, type StoredFixedScheduleSource } from '../../../_shared/fixedScheduleImport';
 import { jsonResponse } from '../../../_shared/deviceApi';
 import type { FixedScheduleDocument } from '../../../../src/features/tab/calendar';
 
 interface Context { request: Request; env: AuthEnvironment }
 interface ExistingSource { id: string; type: string }
+interface StoredRule { id: string; source_record_id: string | null; weekday: number; week_pattern: 'every' | 'odd' | 'even'; starts_on: string; ends_on: string; starts_at: string; ends_at: string; title: string }
+interface StoredException { id: string; source_record_id: string | null; rule_source_record_id: string | null; original_date: string; exception_type: 'cancel' | 'move' | 'replace' | 'add'; starts_at: string | null; ends_at: string | null; title: string | null; destination_space_id: string | null }
+
+export async function onRequestGet({ request, env }: Context): Promise<Response> {
+  if (!env.DB) return jsonResponse({ error: 'SCHEDULE_SERVICE_UNAVAILABLE' }, 503);
+  const actor = await authenticateRequest(request, env);
+  if (!canManage(actor)) return jsonResponse({ error: 'ADMIN_AUTH_REQUIRED' }, 401);
+  const roomId = new URL(request.url).searchParams.get('roomId');
+  if (!roomId || !/^[A-Za-z0-9._:-]{1,96}$/.test(roomId)) return jsonResponse({ error: 'INVALID_SCHEDULE_READ_REQUEST' }, 400);
+  const source = await env.DB.prepare(`SELECT id,space_id,mode,data_state,valid_from,valid_through,week_anchor,anchor_week_pattern
+    FROM schedule_sources WHERE space_id=? AND type='fixed' LIMIT 1`).bind(roomId).first<StoredFixedScheduleSource & { space_id: string }>();
+  if (!source) return jsonResponse({ error: 'FIXED_SCHEDULE_SOURCE_NOT_FOUND' }, 404);
+  const [rules, exceptions] = await Promise.all([
+    env.DB.prepare('SELECT id,source_record_id,weekday,week_pattern,starts_on,ends_on,starts_at,ends_at,title FROM schedule_rules WHERE source_id=? AND space_id=? ORDER BY weekday,starts_at,id')
+      .bind(source.id, roomId).all<StoredRule>(),
+    env.DB.prepare('SELECT id,source_record_id,rule_source_record_id,original_date,exception_type,starts_at,ends_at,title,destination_space_id FROM schedule_exceptions WHERE source_id=? AND space_id=? ORDER BY original_date,id')
+      .bind(source.id, roomId).all<StoredException>(),
+  ]);
+  try {
+    const document = fixedScheduleDocumentFromDatabase({ source, rules: rules.results, exceptions: exceptions.results });
+    const plan = await buildFixedScheduleImportPlan({ document, roomId, from: document.validFrom, days: 1, sourceId: source.id });
+    return jsonResponse({ document, source_id: source.id, source_revision: plan.sourceRevision });
+  } catch (error) {
+    return jsonResponse({ error: error instanceof Error ? error.message : 'FIXED_SCHEDULE_REHYDRATION_FAILED' }, 409);
+  }
+}
 
 export async function onRequestPost({ request, env }: Context): Promise<Response> {
   if (!env.DB) return jsonResponse({ error: 'SCHEDULE_SERVICE_UNAVAILABLE' }, 503);

@@ -5,7 +5,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { hashCredentialForStorage } from '../functions/_shared/auth';
 import { buildFixedScheduleImportPlan, fixedScheduleDocumentFromDatabase } from '../functions/_shared/fixedScheduleImport';
-import { onRequestPost } from '../functions/api/admin/schedules/fixed';
+import { onRequestGet as loadFixedSchedule, onRequestPost } from '../functions/api/admin/schedules/fixed';
 import { onRequestPost as refreshSchedule } from '../functions/api/admin/schedules/refresh';
 import { fixedScheduleForDay } from '../src/features/tab/calendar';
 import { FIXED_SCHEDULE_CSV_COLUMNS, parseFixedScheduleCsv, parseFixedScheduleXlsx } from '../src/features/tab/fixedScheduleCsv';
@@ -205,6 +205,14 @@ class RefreshDb extends MockDb {
   }
 }
 const refreshDb = new RefreshDb();
+const loadedResponse = await loadFixedSchedule({ request: new Request('https://mac.test/api/admin/schedules/fixed?roomId=M104', { headers: { cookie: `mac_session=${adminToken}` } }), env: { DB: refreshDb } });
+assert.equal(loadedResponse.status, 200);
+const loadedSchedule = await loadedResponse.json() as { document: FixedScheduleDocument; source_revision: string };
+assert.equal(loadedSchedule.document.rules.length, 2);
+assert.equal(loadedSchedule.document.exceptions.length, 2);
+assert.equal(loadedSchedule.source_revision, plan.sourceRevision, 'Authenticated schedule loading rehydrates the same semantic revision for the editor.');
+assert.equal((await loadFixedSchedule({ request: new Request('https://mac.test/api/admin/schedules/fixed?roomId=M104'), env: { DB: refreshDb } })).status, 401);
+assert.equal((await loadFixedSchedule({ request: new Request('https://mac.test/api/admin/schedules/fixed?roomId=bad%20room', { headers: { cookie: `mac_session=${adminToken}` } }), env: { DB: refreshDb } })).status, 400);
 const refreshResponse = await refreshSchedule({ request: new Request('https://mac.test/api/admin/schedules/refresh', {
   method: 'POST', headers: { cookie: `mac_session=${adminToken}`, origin: 'https://mac.test', 'content-type': 'application/json' },
   body: JSON.stringify({ roomId: 'M104', from: '2026-12-08', days: 7 }),
