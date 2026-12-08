@@ -1,3 +1,5 @@
+> **Current development baseline (2026-12-08):** [MAC MVP V1](docs/MAC_MVP_V1.md) · [Codex implementation goal](docs/MAC_MVP_CODEX_GOAL.md) · [Progress](docs/MAC_MVP_PROGRESS.md). MAC is the single campus system and TAB its physical terminal; conflicting older TAB design requirements are historical.
+
 # Moonshot Academy Campus
 
 MAC is a campus discovery prototype with room details, search, environmental sample data, events, moments, and map interaction. Spatial fidelity is under active reconstruction from the FF-01 source drawing.
