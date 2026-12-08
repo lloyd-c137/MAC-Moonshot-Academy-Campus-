@@ -149,7 +149,7 @@ export async function buildFixedScheduleImportPlan(input: {
   if (!roomId || !isoDate(from) || !Number.isInteger(days) || days < 1 || days > 31) throw new Error('IMPORT_WINDOW_INVALID');
   if (document.source.type !== 'fixed' || document.timezone !== 'Asia/Shanghai') throw new Error('FIXED_SOURCE_REQUIRED');
   if (!['demo', 'production'].includes(document.source.mode)) throw new Error('SOURCE_MODE_INVALID');
-  if (!document.rules.length || document.rules.length > 300 || document.exceptions.length > 300) throw new Error('SCHEDULE_RECORD_LIMIT');
+  if ((!document.rules.length && !document.exceptions.length) || document.rules.length > 300 || document.exceptions.length > 300) throw new Error('SCHEDULE_RECORD_LIMIT');
   if (document.rules.some((rule) => rule.roomId !== roomId) || document.exceptions.some((item) => item.roomId !== roomId)) throw new Error('IMPORT_MUST_BE_SCOPED_TO_ONE_SOURCE_ROOM');
   const through = addDays(from, days - 1);
   if (from < document.validFrom || through > document.validThrough) throw new Error('IMPORT_WINDOW_OUTSIDE_SOURCE_COVERAGE');

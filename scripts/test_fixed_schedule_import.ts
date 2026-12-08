@@ -7,6 +7,7 @@ import { buildFixedScheduleImportPlan, fixedScheduleDocumentFromDatabase } from 
 import { onRequestPost } from '../functions/api/admin/schedules/fixed';
 import { onRequestPost as refreshSchedule } from '../functions/api/admin/schedules/refresh';
 import { fixedScheduleForDay } from '../src/features/tab/calendar';
+import { parseFixedScheduleCsv } from '../src/features/tab/fixedScheduleCsv';
 import type { FixedScheduleDocument } from '../src/features/tab/calendar';
 
 const document: FixedScheduleDocument = {
@@ -19,7 +20,7 @@ const document: FixedScheduleDocument = {
   anchorWeekPattern: 'odd',
   dataState: 'valid',
   rules: [
-    { id: 'math', roomId: 'M104', title: '数学', weekday: 2, startsOn: '2026-12-07', endsOn: '2026-12-14', start: '08:30', end: '09:20', weekPattern: 'every' },
+    { id: 'math', roomId: 'M104', title: '数学,工作室', weekday: 2, startsOn: '2026-12-07', endsOn: '2026-12-14', start: '08:30', end: '09:20', weekPattern: 'every' },
     { id: 'science', roomId: 'M104', title: '科学', weekday: 2, startsOn: '2026-12-07', endsOn: '2026-12-14', start: '10:00', end: '10:50', weekPattern: 'odd' },
   ],
   exceptions: [
@@ -27,6 +28,26 @@ const document: FixedScheduleDocument = {
     { id: 'club-add', roomId: 'M104', date: '2026-12-09', type: 'add', title: '社团活动', start: '15:00', end: '16:00' },
   ],
 };
+
+const csvDocument = parseFixedScheduleCsv(`# MAC Fixed Schedule CSV v1
+# room_id=M104
+# mode=demo
+# data_state=valid
+# valid_from=2026-12-07
+# valid_through=2026-12-14
+# week_anchor=2026-12-07
+# anchor_week_pattern=odd
+record_type,id,room_id,title,weekday,week_pattern,starts_on,ends_on,start,end,date,exception_type,rule_id,destination_room_id
+rule,math,M104,"数学,工作室",2,every,2026-12-07,2026-12-14,08:30,09:20,,,,
+rule,science,M104,科学,2,odd,2026-12-07,2026-12-14,10:00,10:50,,,,
+exception,math-move,M104,,,,,,,,2026-12-08,move,math,M105
+exception,club-add,M104,社团活动,,,,,15:00,16:00,2026-12-09,add,,
+`);
+assert.equal((await buildFixedScheduleImportPlan({ document: csvDocument, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision,
+  (await buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision,
+  'MAC CSV and equivalent normalized JSON must produce the same schedule revision.');
+assert.equal((await buildFixedScheduleImportPlan({ document: { ...csvDocument, rules: [], exceptions: [csvDocument.exceptions[1]] }, roomId: 'M104', from: '2026-12-09', days: 1 })).entries.length, 1, 'A date-only fixed schedule may be represented by add exceptions without invented recurrence rules.');
+assert.throws(() => parseFixedScheduleCsv('# room_id=M104\nnot,a,valid,header'), /CSV_METADATA_MISSING/);
 
 const plan = await buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 7 });
 assert.equal(plan.affectedRooms.join(','), 'M104,M105');
