@@ -1,13 +1,22 @@
 # MAC MVP V1 — Progress
-2026-12-08: DESIGN BASELINE ONLY. Read docs/MAC_MVP_V1.md and docs/MAC_MVP_CODEX_GOAL.md.
-Source baseline: d156466a37fb63ba109091c2a74848e4f92c2f50. TAB migration: 17/18 archived, one private firmware dump excluded (see migration status).
+2026-12-08: Implementation branch `codex/mac-mvp-v1`, based on latest fetched `main` `d033e7ddc4e96e11b891e9a89b386336946220a3`. Authority: `docs/MAC_MVP_V1.md`. TAB migration: 17/18 archived, one private firmware dump excluded (see migration status).
+
+## M0 implementation checkpoint
+
+- Added initial D1 core schema and deterministic seed for all 165 existing source space IDs. Catalog rows are identity metadata only; public reads and bookings default closed. No geometry, schedules, capacities, or public permissions were inferred.
+- Added fail-closed shared session/device authentication primitives. Device reads are limited to the currently bound space; role and active-state checks are server-side. No mock auth or real login issuer was added.
+- Existing map/sensor modules and development-only admin writer were preserved. The legacy Week12 endpoint is historical only and is not treated as current schedule truth.
+- No Cloudflare remote D1, Pages binding, school identity, production deployment, real data import, or physical TAB write was performed.
+- Evidence (2026-12-08): `npm run validate:m0` PASS (165 seeded identities, restrictive defaults, binding/source uniqueness and FK integrity; auth token/scope checks PASS); `npm run lint` PASS; `npm run build` PASS. Build retains the existing Vite `__dirname` and >500 kB chunk warnings.
+- Audit: [`MAC_MVP_M0_AUDIT.md`](MAC_MVP_M0_AUDIT.md).
+
 | Milestone | State | Evidence / next step |
 |---|---|---|
-| M0 Foundation | TODO | Audit existing app, D1/auth setup |
+| M0 Foundation | IN_PROGRESS / PARTIAL | Local D1 schema, 165-ID seed, fail-closed auth primitives implemented. Awaiting Cloudflare environment bindings and school identity decision; see audit. |
 | M1 Schedule | TODO | Fixed-first, SEIUE actual authorization unverified |
 | M2 TAB Online | TODO | Rendering spike and firmware build; hardware not tested |
 | M3 Events | TODO | Real data and publication |
 | M4 Booking | TODO | Atomic conflict protection and authenticated flow |
 | M5 Ops/OTA | TODO | Bootloader/slot validation, signed update |
 | M6 Pilot | TODO | School authorization, installation, real acceptance |
-No build/test/deployment or real device action performed for this documentation change. Record subsequent commits, commands and evidence here. Final pilot thresholds TBD.
+Production deployment and physical device write remain unauthorized and not performed. Final pilot thresholds TBD.
