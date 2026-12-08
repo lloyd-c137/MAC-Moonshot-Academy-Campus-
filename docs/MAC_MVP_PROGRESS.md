@@ -9,6 +9,7 @@
 - No Cloudflare remote D1, Pages binding, school identity, production deployment, real data import, or physical TAB write was performed.
 - Evidence (2026-12-08): `npm run validate:m0` PASS (165 seeded identities, restrictive defaults, binding/source uniqueness and FK integrity; auth token/scope checks PASS); `npm run lint` PASS; `npm run build` PASS. Build retains the existing Vite `__dirname` and >500 kB chunk warnings.
 - Audit: [`MAC_MVP_M0_AUDIT.md`](MAC_MVP_M0_AUDIT.md).
+- M0 checkpoint commit: `5186b85397c14026ce858d60d997b6fd4821f034` (pushed).
 
 | Milestone | State | Evidence / next step |
 |---|---|---|
@@ -19,4 +20,6 @@
 | M4 Booking | TODO | Atomic conflict protection and authenticated flow |
 | M5 Ops/OTA | TODO | Bootloader/slot validation, signed update |
 | M6 Pilot | TODO | School authorization, installation, real acceptance |
+
+Latest pushed implementation commit: `33886a7d00cdc2d90dcaf778c4f4456b8b942bed` (M1 schedule foundation; PR #13 remains Draft).
 Production deployment and physical device write remain unauthorized and not performed. Final pilot thresholds TBD.
