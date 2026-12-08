@@ -11,6 +11,7 @@
 - Read-only serial probe identified ESP32-D0WD revision 1.1. It did not confirm current panel/wiring or firmware and did not write flash. No physical display/OTA test is claimed.
 - New execution/acceptance ledgers: [`PLAN.md`](../PLAN.md), [`MAC_MVP_BLOCKERS.md`](MAC_MVP_BLOCKERS.md), [`MAC_MVP_ACCEPTANCE.md`](MAC_MVP_ACCEPTANCE.md). Gate 1 remains PARTIAL, Gate 2 BLOCKED by D1 quota, Gates 3–5 NOT_TESTED/BLOCKED as shown in the acceptance ledger.
 - Validation after this change: `npm run test:staging-auth`, `npm run validate:m0`, `npm run test:tab-schedule`, `npm run test:fixed-schedule-import`, `npm run test:events-api`, `npm run test:bookings-api`, `npm run validate:calendar-conflicts`, `npm run test:device-api`, `npm run test:ota-api`, `npm run test:admin-firmware-release`, `npm run validate:spatial`, `npm run validate:review`, `npm run lint`, `npm run build`, and `npm exec --yes --package=bun -- bun audit` all PASS. Browser evidence is from local Pages Functions + local D1 only; no remote Staging or Production claim. Existing Vite `__dirname` and bundle-size build warnings remain.
+- Verified the official SEIUE v3 OAuth and place-calendar endpoint/response contract and recorded it in the M1 guide; no live call was made. The exact school-issued scope, tenant credentials and place mapping remain external inputs. GitHub Actions for commits `32b3dfe` and `51e6e63` both completed successfully; PR #13 remains Draft and unmerged.
 
 ## M0 implementation checkpoint
 
