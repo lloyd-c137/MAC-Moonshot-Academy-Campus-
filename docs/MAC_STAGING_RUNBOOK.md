@@ -9,7 +9,7 @@ Production: untouched. Runbook commands target a new, isolated `mac-mvp-staging`
 - The earlier `mac-mvp-staging` D1 creation attempt had been rejected at the account limit. The current D1 inventory now includes the newly created `general`; the account's exact billing plan remains unverified because the Wrangler OAuth token lacks billing-read scope. [Cloudflare's D1 limits](https://developers.cloudflare.com/d1/platform/limits/) document Free at 10 databases and Workers Paid at a higher quota.
 - Existing private R2 bucket `mac-mvp-staging` is present. It is intended for private `FRAMES` and `FIRMWARE` objects under separate bindings.
 - The existing production Pages project is `mac-github` and owns the live MAC domains. A separate `mac-mvp-staging` Pages project was created with branch `staging` as its production branch; the project is isolated and does not own the live MAC domains. Do not modify `mac-github` or its domains.
-- The first Staging deployment is available at `https://mac-mvp-staging.pages.dev` (deployment `134295e6-870a-4e62-82b5-a050ca8a9803`). The explicitly authorized deployment applied all 12 migrations to `general`; remote D1 has 165 seeded source space identities and no schedule imports.
+- Staging is available at `https://mac-mvp-staging.pages.dev`; latest immutable deployment is `https://6aa1ae58.mac-mvp-staging.pages.dev` (deployment `6aa1ae58-c784-484c-804d-fab7c07426b4`, source commit `b86d68c`). The explicitly authorized deployment applied all 12 migrations to `general`; remote D1 has 165 seeded source space identities and no schedule imports.
 
 ## Prepared files
 
@@ -28,7 +28,7 @@ Production: untouched. Runbook commands target a new, isolated `mac-mvp-staging`
 5. Configure the approved OTA public key/key ID for Staging; the private signing key belongs in a protected secret provider, never the repository.
 6. The isolated `mac-mvp-staging` Pages project has been created with production branch `staging`. Never target the existing production `mac-github` project or its custom domains.
 7. The first isolated deployment was made with `MAC_DEPLOY_TARGET=staging npm run deploy:staging`; do not point this command at Production.
-8. Smoke test: `MAC_STAGING_URL=https://mac-mvp-staging.pages.dev npm run test:staging-smoke` passed. The exact immutable deployment URL is `https://134295e6.mac-mvp-staging.pages.dev`.
+8. Smoke test: `MAC_STAGING_URL=https://mac-mvp-staging.pages.dev npm run test:staging-smoke` passed; the latest immutable deployment URL `https://6aa1ae58.mac-mvp-staging.pages.dev` also passes.
 9. Use dedicated synthetic Admin/member test accounts to verify import/read/policy/event/booking/remote D1 conflict behavior and private frame/R2 auth. Do not import the public-repository school schedule files.
 10. Deploy the Cron Worker from its staging-only config and verify fixed refresh plus SEIUE stale behavior in Worker logs; logs should contain safe result counts/codes only.
 
@@ -41,4 +41,4 @@ Production: untouched. Runbook commands target a new, isolated `mac-mvp-staging`
 
 ## Smoke results
 
-Remote smoke: **PASS (read-only only)** — HTTPS page, auth introspection (`authenticated=false`), and fail-closed unauthenticated Admin and Device APIs passed against `https://mac-mvp-staging.pages.dev`. All 12 migrations are applied. The synthetic Staging login secrets are not configured, so authenticated Admin/Booking workflows, writes, R2 object access, Cron and OTA remain untested. No real timetable data was imported. Production is untouched.
+Remote smoke: **PASS (read-only only)** — HTTPS page, auth introspection (`authenticated=false`), and fail-closed unauthenticated Admin and Device APIs passed against the project URL and latest immutable deployment. All 12 migrations are applied. The synthetic Staging login secrets are not configured, so authenticated Admin/Booking workflows, writes, R2 object access, Cron and OTA remain untested. No real timetable data was imported. Production `mac-github` is untouched.
