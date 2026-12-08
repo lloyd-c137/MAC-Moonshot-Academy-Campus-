@@ -113,3 +113,10 @@ Production deployment and physical device write remain unauthorized and not perf
 - Isolated Pages/Workers+D1/R2 integration with synthetic verified-member sessions, a second member and an explicitly local-only M123 booking policy proved booking → shared calendar → owner-only list/cancel → TAB manifest/frame boundaries. Same-user idempotency replay was stable; cross-user key reuse was rejected; another member could not read or cancel the booking.
 - Two simultaneous requests for one open interval returned exactly one `201` and one `409`; the device timeline showed reservation boundaries and removed them after owner cancellation.
 - Existing `test:bookings-api`, `test:booking-policy`, SQLite concurrent conflict validation, local event→frame tests, `validate:m0`, `lint`, and `build` pass. This does not authorize any real room policy or prove production identity, remote D1/R2, QR scanning, or physical display refresh.
+
+
+## 2026-12-08 — M5 local signed OTA publication → authenticated device download
+
+- Exercised the existing release packager, admin publish endpoint, device firmware manifest, and private firmware download together in a local Wrangler Pages/Workers runtime backed by local D1/R2. Used an ephemeral Ed25519 key and the unprovisioned online firmware image; local-only credentials, key material, database, and objects remained under `/tmp` and were not committed.
+- The release was signed and catalogued, the compatible bound-device fixture received the update metadata, and its authenticated download matched the complete artifact byte-for-byte, including length and SHA-256. The anonymous firmware URL returned `401`.
+- Runtime E2E: PASS, local-only. Production D1/R2, approved key custody, Cloudflare deployment, device flash, OTA boot/health/fallback, and physical recovery remain NOT_TESTED / HARDWARE_UNVERIFIED.

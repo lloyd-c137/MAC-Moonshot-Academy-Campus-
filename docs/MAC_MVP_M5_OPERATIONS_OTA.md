@@ -41,3 +41,10 @@ State: `IN_PROGRESS / PARTIAL`
 - Device-side download, hash/signature verification, dual-slot staging, health confirmation, fallback and reporting are implemented and compile-checked only. They have not run on an ESP32. The app-level fallback does not prove bootloader rollback behavior, power-loss recovery or panel/network operation.
 - The online image was not flashed. Physical hardware, live OTA, release signing, and recovery remain `NOT_TESTED` / `HARDWARE_UNVERIFIED`.
 - The PlatformIO-generated table differs from the archive only if the explicit project table is removed; the preserved table intentionally has no coredump partition. No live partition table was read from the currently attached serial adapter in this session.
+
+
+## Local end-to-end release validation (2026-12-08)
+
+- Ran the existing release packager and authenticated Pages Functions against a local-only Wrangler Pages/Workers runtime with local D1/R2. The test used a generated ephemeral Ed25519 key and an unprovisioned online firmware build.
+- Admin publication returned a catalogued signed release; the bound compatible device received matching version, hardware, key ID, SHA-256 and byte length. Its authenticated private download was byte-for-byte identical to the packaged firmware and passed independent length/SHA-256 checks. Anonymous access returned `401`.
+- This is local integration evidence only. The ephemeral key, credentials, local D1/R2 state and Wrangler config were kept outside Git; production, approved long-lived signing key custody, hardware OTA, reboot health, fallback and physical recovery remain unverified.
