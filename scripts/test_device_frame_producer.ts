@@ -64,6 +64,7 @@ const frames = await ensureDeviceFrameTimeline(input);
 assert.equal(frames.length, 6, 'all course and event state boundaries should split the day');
 assert.equal(frames[0].effective_from, `${date}T00:00:00+08:00`);
 assert.equal(frames.at(-1)?.effective_until, '2026-12-09T00:00:00+08:00');
+assert.ok(frames.every((frame) => frame.path === `/api/devices/me/frames/${frame.frame_revision}`), 'route revision colon must remain a literal path character');
 assert.ok(frames.every((frame, index) => index === 0 || frames[index - 1].effective_until === frame.effective_from), 'frame windows must be contiguous');
 assert.ok(frames.every((frame) => frame.byte_length === 48_000 && objects.has(`private/device-frames/M104/${date}/${frame.frame_revision.slice(7)}.mono1`)));
 assert.ok(frames.some((frame) => frame.sha256 !== frames[0].sha256), 'state changes must change rendered content');

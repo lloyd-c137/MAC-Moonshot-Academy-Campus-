@@ -83,6 +83,7 @@ assert.equal(manifest.frames.length, 2);
 assert.equal(manifest.display_profile?.id, MONO1_800X480_F53.id);
 assert.equal(manifest.display_profile?.stride_bytes, 100);
 assert.ok(manifest.frames[0].path.startsWith('/api/devices/me/frames/'));
+assert.equal(manifest.frames[0].path, `/api/devices/me/frames/${revisions[0]}`);
 assert.equal(manifest.frames[0].sha256, digest);
 assert.equal(manifest.next_sync_after_seconds, 3);
 

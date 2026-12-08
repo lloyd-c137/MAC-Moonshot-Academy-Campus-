@@ -88,3 +88,10 @@ Production deployment and physical device write remain unauthorized and not perf
 - Added an explicit `firmware/tab/partitions_mac_tab.csv` derived from the archived device partition table and applied it to both PlatformIO environments. This keeps the two 1,310,720-byte OTA slots at `0x10000` and `0x150000` and avoids silently adding a different SPIFFS/coredump layout in a later USB build.
 - `npm run validate:tab-partitions` compares the CSV to the archived binary and any generated demo/online partition binaries; all entries match. `npm run build:tab-firmware-fixed`, `npm run build:tab-firmware-online`, `npm run lint`, and `git diff --check` PASS. Online image remains 312,193 bytes.
 - This validates the source/archive/build layout only. The currently attached USB serial adapter was not queried or flashed; live device layout, OTA, and rollback remain NOT_TESTED.
+
+## 2026-12-08 — M2 isolated device API runtime integration
+
+- Exercised Pages Functions in an isolated local Wrangler Pages/Workers runtime with local D1/R2 state, a local-only M123 device fixture, a synthetic `fixed + demo` schedule source, and a locally uploaded test font. No production bindings or authoritative school data were involved.
+- End-to-end device manifest returned six contiguous full-day frames. All six were downloaded through the authenticated frame route and independently checked for the expected 48,000-byte payload and SHA-256; heartbeat succeeded.
+- Fixed frame URL construction so `sha256:<digest>` retains its literal colon and matches the authenticated route. Producer/API regression tests now assert this contract.
+- Focused runtime scope only: firmware execution, physical refresh, real school schedule, Cloudflare production bindings, and hardware/network recovery remain NOT_TESTED. M2 remains PARTIAL.

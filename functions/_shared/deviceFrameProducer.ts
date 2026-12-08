@@ -104,7 +104,7 @@ export async function ensureDeviceFrameTimeline(input: FrameTimelineInput): Prom
     frame_revision: frame.frame_revision,
     byte_length: frame.byte_length,
     sha256: frame.sha256,
-    path: `/api/devices/me/frames/${encodeURIComponent(frame.frame_revision)}`,
+    path: `/api/devices/me/frames/${frame.frame_revision}`,
   }));
 
   const font = await input.loadFont();
@@ -167,7 +167,7 @@ export async function ensureDeviceFrameTimeline(input: FrameTimelineInput): Prom
     effective_from: toEffectiveTime(input.date, meta.from),
     effective_until: toEffectiveTime(input.date, meta.until),
     frame_revision: meta.revision,
-    path: `/api/devices/me/frames/${encodeURIComponent(meta.revision)}`,
+    path: `/api/devices/me/frames/${meta.revision}`,
     byte_length: meta.byteLength,
     sha256: meta.sha256,
   }));

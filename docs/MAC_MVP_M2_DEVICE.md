@@ -35,3 +35,10 @@ State: `IN_PROGRESS / PARTIAL`
 - The online firmware has not been provisioned with Wi-Fi/device credentials or a verified API CA. It has not been run against live Pages/D1/R2, and no authoritative schedule has populated the shared calendar, so a real daily course timeline is not yet available.
 - No physical refresh, offline/recovery, date-transition or current-course boundary has been tested on the panel. The fixed-frame demo remains the default PlatformIO environment; online is a separate build target.
 - Hardware remains `NOT_TESTED` for this milestone. Firmware compilation does not prove refresh, networking, or recovery on the attached panel.
+
+## 2026-12-08 — Isolated Pages/Workers runtime integration
+
+- Ran the existing Pages Functions against an isolated local Wrangler Pages/Workers runtime with local D1 and R2 persistence, a local-only fixture device bound to M123, a synthetic `fixed + demo` schedule source, and a locally uploaded system test font. No production bindings or school data were used.
+- End-to-end manifest request returned six contiguous full-day frames. Downloaded every frame through its authenticated Pages route; each response was 48,000 bytes and matched its manifest SHA-256. Authenticated heartbeat returned success.
+- This exposed a route bug: `encodeURIComponent()` escaped the colon in `sha256:<digest>`, while Pages provided the route parameter as the encoded string and the handler expected a literal colon. Frame URLs now preserve the colon; producer/API regression assertions cover the route shape.
+- This is local runtime integration evidence only. It does not establish production Cloudflare configuration, authoritative schedule correctness, device-side networking, panel refresh, or hardware reliability.
