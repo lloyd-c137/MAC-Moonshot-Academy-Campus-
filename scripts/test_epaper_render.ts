@@ -25,16 +25,25 @@ const view = {
   currentActivity: { id: 'event-1', title: '校园开放工作坊 Open Studio', start: '10:30', end: '11:30' },
   availability: 'occupied' as const,
 };
-const svg = renderDisplaySvg(view, MONO1_800X480_TEST);
+const bookingUrl = 'https://mac.moonshotacademy.space/booking?space=M115';
+const bookingView = { ...view, bookingUrl };
+const svg = renderDisplaySvg(bookingView, MONO1_800X480_TEST);
 assert.match(svg, /M115/);
 assert.match(svg, /DEMO/);
 assert.match(svg, /计划活动/);
 assert.match(svg, /空间计划状态：有计划占用/);
 assert.match(svg, /Open Studio/);
+assert.match(svg, /shape-rendering="crispEdges"/, 'booking QR modules should remain crisp on the e-paper raster');
+assert.ok((svg.match(/<path d="M/g) ?? []).length > 0, 'booking QR contains encoded modules');
 assert.notEqual(
   await frameRevision(view, MONO1_800X480_TEST, 'renderer-v1', '2026-12-08T10:30:00+08:00'),
   await frameRevision(displayViewModel(schedule, '10:50'), MONO1_800X480_TEST, 'renderer-v1', '2026-12-08T10:30:00+08:00'),
   'a current event change must alter the rendered frame revision',
+);
+assert.notEqual(
+  await frameRevision(bookingView, MONO1_800X480_TEST, 'renderer-v1', '2026-12-08T10:30:00+08:00'),
+  await frameRevision(view, MONO1_800X480_TEST, 'renderer-v1', '2026-12-08T10:30:00+08:00'),
+  'the room booking destination must be part of the frame revision',
 );
 const first = await rasterizeDisplaySvg(svg, MONO1_800X480_TEST, { buffers: [font], family: 'Hiragino Sans GB' });
 const second = await rasterizeDisplaySvg(svg, MONO1_800X480_TEST, { buffers: [font], family: 'Hiragino Sans GB' });

@@ -30,6 +30,8 @@ export async function onRequestGet({ request, env }: Context): Promise<Response>
   if (!space || !source) return jsonResponse({ error: 'FRAME_TIMELINE_UNAVAILABLE', room_id: actor.spaceId, date }, 503);
   let frames;
   try {
+    const bookingUrl = new URL('/booking', request.url);
+    bookingUrl.searchParams.set('space', actor.spaceId);
     frames = await ensureDeviceFrameTimeline({
       db: env.DB as unknown as Parameters<typeof ensureDeviceFrameTimeline>[0]['db'],
       store: env.FRAMES as Parameters<typeof ensureDeviceFrameTimeline>[0]['store'],
@@ -40,6 +42,7 @@ export async function onRequestGet({ request, env }: Context): Promise<Response>
       },
       spaceId: actor.spaceId,
       spaceName: space.name,
+      bookingUrl: bookingUrl.toString(),
       date,
       source,
       entries: entries.results,

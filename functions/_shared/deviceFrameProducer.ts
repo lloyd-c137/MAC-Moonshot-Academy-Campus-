@@ -6,7 +6,7 @@ import { MONO1_800X480_F53 } from '../../src/features/tab/display/profiles';
 import type { AuthDatabase } from './auth';
 import { nextDate, sha256Hex, toEffectiveTime } from './deviceApi';
 
-export const DEVICE_RENDERER_VERSION = 'tab-space-calendar-v1';
+export const DEVICE_RENDERER_VERSION = 'tab-space-calendar-v2-qr';
 const MAX_TIMELINE_BOUNDARIES = 130;
 
 interface FrameInsert {
@@ -40,6 +40,7 @@ export interface FrameTimelineInput {
   loadFont: () => Promise<EpaperFontSet>;
   spaceId: string;
   spaceName: string;
+  bookingUrl: string;
   date: string;
   source: SpaceScheduleSource;
   entries: SpaceCalendarEntry[];
@@ -69,13 +70,13 @@ function dayBounds(date: string) {
   return { start: Date.parse(`${date}T00:00:00+08:00`), end: Date.parse(`${nextDate(date)}T00:00:00+08:00`) };
 }
 
-export async function deviceFrameProjectionRevision(input: Pick<FrameTimelineInput, 'spaceId' | 'date' | 'source' | 'entries'>): Promise<string> {
+export async function deviceFrameProjectionRevision(input: Pick<FrameTimelineInput, 'spaceId' | 'date' | 'source' | 'entries' | 'bookingUrl'>): Promise<string> {
   const entries = input.entries.map((entry) => ({
     id: entry.id, type: entry.type, title: entry.title, starts_at: entry.starts_at, ends_at: entry.ends_at,
     status: entry.status, blocks_booking: entry.blocks_booking, visibility: entry.visibility ?? null,
     organizer_user_id: entry.organizer_user_id ?? null,
   })).sort((a, b) => a.id.localeCompare(b.id));
-  const payload = JSON.stringify({ spaceId: input.spaceId, date: input.date, source: input.source, entries });
+  const payload = JSON.stringify({ spaceId: input.spaceId, date: input.date, source: input.source, bookingUrl: input.bookingUrl, entries });
   return `sha256:${await sha256Hex(new TextEncoder().encode(payload).buffer)}`;
 }
 
@@ -128,8 +129,9 @@ export async function ensureDeviceFrameTimeline(input: FrameTimelineInput): Prom
     const instant = new Date(points[index]);
     const snapshot = buildSpaceSnapshot({ spaceId: input.spaceId, spaceName: input.spaceName, now: instant, source: input.source, entries: input.entries });
     if (!snapshot.display || !snapshot.schedule) throw new Error('FRAME_SNAPSHOT_UNAVAILABLE');
-    const revision = await frameRevision(snapshot.display, MONO1_800X480_F53, DEVICE_RENDERER_VERSION, toEffectiveTime(input.date, from));
-    const bitmap = await rasterizeDisplaySvg(renderDisplaySvg(snapshot.display, MONO1_800X480_F53), MONO1_800X480_F53, font);
+    const display = { ...snapshot.display, bookingUrl: input.bookingUrl };
+    const revision = await frameRevision(display, MONO1_800X480_F53, DEVICE_RENDERER_VERSION, toEffectiveTime(input.date, from));
+    const bitmap = await rasterizeDisplaySvg(renderDisplaySvg(display, MONO1_800X480_F53), MONO1_800X480_F53, font);
     const digest = await mono1Sha256(bitmap);
     const key = `private/device-frames/${encodeURIComponent(input.spaceId)}/${input.date}/${revision.slice('sha256:'.length)}.mono1`;
     const rowId = `frame_${(await sha256Hex(new TextEncoder().encode(`${input.spaceId}:${input.date}:${revision}`).buffer)).slice(0, 40)}`;

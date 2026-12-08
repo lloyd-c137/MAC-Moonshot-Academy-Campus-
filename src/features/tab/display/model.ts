@@ -43,6 +43,7 @@ export interface DisplayViewModel {
   sourceType: 'fixed' | 'seiue';
   dataState: ScheduleDataState;
   scheduleRevision: string;
+  bookingUrl?: string;
   state: DisplayState;
   currentActivity?: DisplayActivity;
   nextActivity?: DisplayActivity;

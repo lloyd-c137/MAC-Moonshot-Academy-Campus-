@@ -1,5 +1,6 @@
 import type { DisplayViewModel } from './model';
 import type { DisplayProfile } from './profiles';
+import QRCode from 'qrcode/lib/core/qrcode.js';
 
 const esc = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const stateText: Record<DisplayViewModel['state'], string> = {
@@ -43,15 +44,28 @@ export function renderDisplaySvg(view: DisplayViewModel, profile: DisplayProfile
   const rowFont = multi ? Math.max(13, Math.min(18, rowH * 0.29)) : Math.max(16, Math.min(22, rowH * 0.39));
   const timeFont = Math.max(12, Math.min(16, rowFont * 0.78));
   const children: string[] = [];
+  const qrSize = view.bookingUrl ? Math.round(Math.min(76, h * .16)) : 0;
+  const qrX = w - pad - qrSize;
+  const qrY = Math.round(h * .008);
   children.push(`<rect width="${w}" height="${h}" fill="#fff"/>`);
   children.push(`<text x="${pad}" y="${Math.round(h * .085)}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="${Math.round(h * .074)}" font-weight="700" fill="#000">${esc(view.roomId)}</text>`);
   const dateText = `${view.date} · Asia/Shanghai`;
   children.push(`<text x="${pad}" y="${Math.round(h * .14)}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="${Math.round(h * .032)}" fill="#000">${esc(dateText)}</text>`);
-  const badgeW = Math.round(w * .13);
-  children.push(`<rect x="${w - pad - badgeW}" y="${Math.round(h * .047)}" width="${badgeW}" height="${Math.round(h * .055)}" fill="#000"/>`);
-  children.push(`<text x="${w - pad - badgeW / 2}" y="${Math.round(h * .086)}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${Math.round(h * .031)}" font-weight="700" fill="#fff">${view.sourceMode === 'demo' ? 'DEMO' : 'LIVE'}</text>`);
-  children.push(`<text x="${w - pad}" y="${Math.round(h * .14)}" text-anchor="end" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="${Math.round(h * .031)}" font-weight="700" fill="#000">${esc(stateText[view.state])}</text>`);
-  if (warning) children.push(`<text x="${pad}" y="${headerBottom - 7}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="14" fill="#000">⚠ ${esc(view.message ?? (view.state === 'stale' ? '请核对缓存数据' : '课程数据暂不可用'))}</text>`);
+  if (view.bookingUrl) {
+    const code = QRCode.create(view.bookingUrl, { errorCorrectionLevel: 'M' });
+    const quiet = 4;
+    const cell = qrSize / (code.modules.size + quiet * 2);
+    const path: string[] = [];
+    for (let row = 0; row < code.modules.size; row += 1) {
+      for (let col = 0; col < code.modules.size; col += 1) {
+        if (code.modules.get(row, col)) path.push(`M${(col + quiet) * cell} ${(row + quiet) * cell}h${cell}v${cell}h-${cell}z`);
+      }
+    }
+    children.push(`<g transform="translate(${qrX} ${qrY})" shape-rendering="crispEdges"><rect width="${qrSize}" height="${qrSize}" fill="#fff"/><path d="${path.join('')}" fill="#000"/></g>`);
+    children.push(`<text x="${qrX + qrSize / 2}" y="${qrY + qrSize + 10}" text-anchor="middle" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="10" fill="#000">扫码预约</text>`);
+  }
+  const headerStatus = warning ? `⚠ ${view.message ?? (view.state === 'stale' ? '请核对缓存数据' : '课程数据暂不可用')}` : stateText[view.state];
+  children.push(`<text x="${pad}" y="${headerBottom - 7}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="${warning ? 14 : Math.round(h * .031)}" font-weight="700" fill="#000">${esc(headerStatus)}</text>`);
   children.push(`<path d="M${pad} ${headerBottom}H${w - pad}" stroke="#000" stroke-width="2"/>`);
 
   if (view.availability) {

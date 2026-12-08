@@ -56,6 +56,7 @@ const input = {
   store,
   loadFont: async () => { fontLoads += 1; return { buffers: [fontBytes], family: 'Hiragino Sans GB' }; },
   spaceId: 'M104', spaceName: '小小空间', date, source, entries,
+  bookingUrl: 'https://mac.moonshotacademy.space/booking?space=M104',
 };
 const projectionBefore = await deviceFrameProjectionRevision(input);
 
@@ -77,6 +78,8 @@ assert.equal(fontLoads, 1, 'cached timeline should not fetch the font again');
 const changedEntries = entries.map((entry) => entry.id === 'event-1' ? { ...entry, title: '开放创作工作坊' } : entry);
 const projectionAfter = await deviceFrameProjectionRevision({ ...input, entries: changedEntries });
 assert.notEqual(projectionAfter, projectionBefore, 'display-affecting calendar edits must invalidate the projection cache');
+const changedBookingUrl = await deviceFrameProjectionRevision({ ...input, bookingUrl: 'https://mac.moonshotacademy.space/booking?space=M105' });
+assert.notEqual(changedBookingUrl, projectionBefore, 'room booking QR changes must invalidate the cached frame timeline');
 const changed = await ensureDeviceFrameTimeline({ ...input, entries: changedEntries });
 assert.notEqual(changed[2].frame_revision, frames[2].frame_revision, 'a changed active event must produce a new visible frame');
 assert.equal(db.rows.length, frames.length + 1, 'unchanged frame revisions should remain deduplicated');
