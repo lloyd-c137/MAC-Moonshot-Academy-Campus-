@@ -21,5 +21,5 @@
 | M5 Ops/OTA | IN_PROGRESS / PARTIAL | Added admin device inventory/register/rebind/suspend/retire, single-show token rotation, hardware-scoped private firmware metadata/download with SHA-256 + Ed25519 verification, and OTA result reporting. Handler tests with ephemeral keys, migration validation and lint pass. No live D1/R2/key configuration, release pipeline, on-device OTA, dual-slot boot/health rollback, or hardware test; see [`MAC_MVP_M5_OPERATIONS_OTA.md`](MAC_MVP_M5_OPERATIONS_OTA.md). |
 | M6 Pilot | BLOCKED / NOT_TESTED | Added [`MAC_MVP_PILOT_RUNBOOK.md`](MAC_MVP_PILOT_RUNBOOK.md) with guarded preview/pilot/rollback steps. No Cloudflare D1/R2 environment, school identity, approved current timetable, open pilot policy, installation/power approval, or authorized hardware acceptance is configured; no production deploy or physical write was performed. |
 
-Latest pushed implementation commit: `0752409` (M5 device operations and signed firmware delivery foundation). Shared snapshot work is local; PR #13 remains Draft.
+Latest pushed implementation commit: `c919ec1` (M1 shared Space Snapshot read contract). M6 pilot runbook is local; PR #13 remains Draft.
 Production deployment and physical device write remain unauthorized and not performed. Final pilot thresholds TBD.
