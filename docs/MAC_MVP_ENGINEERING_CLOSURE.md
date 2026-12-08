@@ -52,6 +52,7 @@ This closes the locally auditable portion of AUD-02 and records partial remote S
 | Security audit | PASS for local P0/P1 controls; Production identity BLOCKED | Local regression only; bearer-session replay residual documented. |
 | Data integrity audit | PASS for local schema/contracts; school-data distribution BLOCKED | Migrations and source data boundaries reviewed; no current timetable imported. |
 | Firmware audit | PARTIAL | Source, build, archive, partition layout reviewed; physical runtime/OTA not verified. |
-| Remote Cloudflare Staging | PARTIAL | `general` has 12 migrations and 165 seeded space identities; isolated Pages deployment and read-only smoke pass. Authenticated write-path acceptance remains pending. Production untouched. |
+| Production Cloudflare release | PARTIAL | Release `85a1e86` is live at `mac.moonshotacademy.space`; D1 `general` and private R2 are bound; read-only smoke passes. Admin writes, current schedule, device, Cron and OTA acceptance remain open. |
+| Isolated Cloudflare Staging | BLOCKED | Staging is parked without D1 because `general` is reserved for Production and no second D1 can currently be created at account quota. |
 | Live SEIUE | BLOCKED on school grant | Code and contract fixtures implemented; no live credentials/request. |
 | Production / campus pilot | NOT_TESTED / BLOCKED | No production authorization or school approvals. |

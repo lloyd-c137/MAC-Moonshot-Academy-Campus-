@@ -44,11 +44,11 @@ for key in ("SEIUE_CLIENT_ID", "SEIUE_CLIENT_SECRET", "STAGING_ADMIN_LOGIN_SECRE
     if re.search(rf"(?m)^{re.escape(key)}\s*=", re.search(r"(?ms)^\[vars\]\s*$(.*?)(?=^\[|\Z)", text).group(1) if re.search(r"(?ms)^\[vars\]\s*$(.*?)(?=^\[|\Z)", text) else ""):
         errors.append(f"secret {key} must not be stored in [vars]")
 d1s = entries("d1_databases")
-if len(d1s) != 1 or d1s[0].get("binding") != "DB" or d1s[0].get("database_name") != "general":
-    errors.append("exactly one general D1 binding is required for this MAC Staging deployment")
+if len(d1s) != 1 or d1s[0].get("binding") != "DB" or d1s[0].get("database_name") != "mac-mvp-staging":
+    errors.append("Staging must bind its own dedicated mac-mvp-staging D1, never Production general")
 elif is_template:
-    if "REPLACE_WITH_GENERAL_D1_ID" not in str(d1s[0].get("database_id", "")):
-        errors.append("template D1 ID must remain an explicit general D1 placeholder")
+    if "REPLACE_WITH_DEDICATED_STAGING_D1_ID" not in str(d1s[0].get("database_id", "")):
+        errors.append("template D1 ID must remain an explicit dedicated Staging placeholder")
 elif not re.fullmatch(r"[0-9a-fA-F-]{36}", str(d1s[0].get("database_id", ""))) or "REPLACE_WITH" in str(d1s[0].get("database_id", "")):
     errors.append("dedicated D1 database_id must be a concrete UUID (placeholder remains)")
 r2 = {item.get("binding"): item.get("bucket_name") for item in entries("r2_buckets")}
@@ -59,4 +59,4 @@ if errors:
     for error in errors:
         print(f"- {error}")
     sys.exit(1)
-print(("Staging template structurally valid (deployment requires a local config with the authorized general D1 ID)." if is_template else "Staging config PASS: isolated project, staging env, general D1 and private R2 bindings; secret values absent from vars."))
+print(("Staging template structurally valid (deployment requires a separate dedicated Staging D1)." if is_template else "Staging config PASS: isolated project, staging env, dedicated D1 and private R2 bindings; secret values absent from vars."))
