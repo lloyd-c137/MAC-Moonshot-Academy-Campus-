@@ -1,0 +1,20 @@
+name = "mac-schedule-cron"
+main = "workers/schedule-cron.ts"
+compatibility_date = "2026-12-08"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mac-mvp-staging"
+database_id = "REPLACE_WITH_DEDICATED_STAGING_D1_ID"
+migrations_dir = "migrations"
+
+[vars]
+MAC_ENV = "staging"
+# Keep OAuth secrets out of this file; configure with `wrangler secret put` only after staging D1 is available.
+# SEIUE_TYPE_MAP_JSON is explicit because upstream `type` values need school-contract confirmation.
+SEIUE_SCHOOL_ID = "REPLACE_WITH_AUTHORIZED_SCHOOL_ID"
+SEIUE_PERMISSION_SCOPE = "REPLACE_WITH_CONFIRMED_READ_SCOPE"
+SEIUE_TYPE_MAP_JSON = "{}"

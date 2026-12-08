@@ -1,0 +1,54 @@
+name: MAC MVP validation
+
+on:
+  pull_request:
+  push:
+    branches: [codex/mac-mvp-v1]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - uses: astral-sh/setup-uv@v5
+      - run: bun install --frozen-lockfile
+      - name: Core schedule and calendar
+        run: |
+          bun run test:tab-schedule
+          bun run test:fixed-schedule-import
+          bun run test:seiue
+          bun run test:seiue-sync
+          bun run validate:seiue-sql
+          bun run test:admin-workflows
+          bun run audit:public-data
+          bun run validate:staging-config
+          bun run test:space-snapshot
+      - name: Events, bookings, devices and OTA
+        run: |
+          bun run test:events-api
+          bun run test:bookings-api
+          bun run test:device-api
+          bun run test:ota-api
+          bun run test:admin-firmware-release
+          bun run test:tab-firmware-release
+          bun run test:tab-firmware-core
+      - name: Data and authorization invariants
+        run: |
+          bun run validate:calendar-conflicts
+          bun run validate:m0
+          bun run test:staging-auth
+      - name: Typecheck and web build
+        run: |
+          bun run lint
+          bun run build
+      - name: Release candidate preflight
+        run: bun run validate:release
+      - name: Compile online TAB firmware
+        run: bun run build:tab-firmware-online
