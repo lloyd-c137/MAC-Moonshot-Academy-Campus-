@@ -24,6 +24,7 @@ output/playwright/*
 !output/playwright/mac-m3-events-admin-panel.png
 !output/playwright/mac-m4-booking-page.png
 !output/playwright/mac-m4-booking-mobile.png
+!output/playwright/mac-m5-tab-device-admin.png
 !output/architecture-v8/
 output/architecture-v8/*
 !output/architecture-v8/*.png

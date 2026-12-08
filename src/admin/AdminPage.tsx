@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Building2, CalendarDays, Cpu, Download, FileUp, Plus, RefreshCw, RotateCcw, Save, Search, Settings2, Trash2, Upload, Wifi } from 'lucide-react';
+import { ArrowLeft, Building2, CalendarDays, Cpu, Download, FileUp, KeyRound, Plus, RefreshCw, RotateCcw, Save, Search, Settings2, ShieldOff, Trash2, Upload, Wifi } from 'lucide-react';
 import { CAMPUS_SPACES } from '../data/floorplanData';
 import { useToast } from '../components/ui/Toast';
 import { dismissBootSplash } from '../bootSplash';
@@ -11,12 +11,13 @@ import type { FixedScheduleDocument } from '../features/tab/calendar';
 import { parseFixedScheduleCsv, parseFixedScheduleXlsx } from '../features/tab/fixedScheduleCsv';
 import { FixedScheduleWeeklyEditor } from './FixedScheduleWeeklyEditor';
 
-type Section = 'schedules' | 'events' | 'sensors' | 'rooms' | 'site' | 'publish';
+type Section = 'schedules' | 'events' | 'sensors' | 'devices' | 'rooms' | 'site' | 'publish';
 
 const SECTIONS: Array<{ id: Section; label: string; hint: string; icon: typeof Cpu }> = [
   { id: 'schedules', label: '空间课表', hint: '导入固定课表到共享日历', icon: CalendarDays },
   { id: 'events', label: '活动日历', hint: '发布、查看和取消空间活动', icon: CalendarDays },
   { id: 'sensors', label: '传感器接入', hint: '房间与传感器的对应关系', icon: Cpu },
+  { id: 'devices', label: 'TAB 终端', hint: '绑定、凭证轮换与停用', icon: Wifi },
   { id: 'rooms', label: '房间资料', hint: '名称、介绍、开放状态', icon: Building2 },
   { id: 'site', label: '站点设置', hint: '数据显示方式', icon: Settings2 },
   { id: 'publish', label: '发布配置', hint: '让所有访问者生效', icon: Upload },
@@ -125,6 +126,8 @@ export const AdminPage: React.FC = () => {
             <EventsSection />
           ) : section === 'sensors' ? (
             <SensorsSection draft={draft} update={update} />
+          ) : section === 'devices' ? (
+            <TabDevicesSection />
           ) : section === 'rooms' ? (
             <RoomsSection draft={draft} update={update} />
           ) : section === 'site' ? (
@@ -332,6 +335,157 @@ const shanghaiInputValue = (date: Date) => {
 };
 
 const eventDate = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+interface TabDeviceRecord {
+  id: string;
+  hardware_model: string | null;
+  firmware_version: string | null;
+  state: 'active' | 'pending' | 'suspended' | 'retired' | string;
+  space_id: string | null;
+  binding_revision: number | null;
+  bound_at: string | null;
+  revoked_at: string | null;
+  last_heartbeat_at: string | null;
+  last_displayed_revision: string | null;
+  last_error_code: string | null;
+}
+
+async function tabAdminJson(response: Response): Promise<Record<string, unknown>> {
+  if (!(response.headers.get('content-type') ?? '').includes('application/json')) throw new Error('管理 API 当前不可用；本地静态预览没有 Pages Functions。');
+  const body = await response.json() as Record<string, unknown>;
+  if (!response.ok) {
+    const code = typeof body.error === 'string' ? body.error : 'REQUEST_FAILED';
+    if (response.status === 401 || code === 'ADMIN_AUTH_REQUIRED') throw new Error('需要已验证的管理员账号。学校身份登录尚未配置。');
+    throw new Error(`终端操作未完成（${code}）。`);
+  }
+  return body;
+}
+
+function formatAdminTimestamp(value: string | null): string {
+  if (!value || !Number.isFinite(Date.parse(value))) return '从未';
+  return new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
+}
+
+const TabDevicesSection: React.FC = () => {
+  const [devices, setDevices] = useState<TabDeviceRecord[] | null>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState('');
+  const [spaceId, setSpaceId] = useState('');
+  const [hardwareModel, setHardwareModel] = useState('');
+  const [rebindSpaces, setRebindSpaces] = useState<Record<string, string>>({});
+  const [oneTimeToken, setOneTimeToken] = useState<{ deviceId: string; token: string; reason: string } | null>(null);
+  const spaces = useMemo(() => [...CAMPUS_SPACES].sort((a, b) => a.id.localeCompare(b.id)), []);
+
+  const load = async () => {
+    setError('');
+    try {
+      const body = await tabAdminJson(await fetch('/api/admin/devices', { credentials: 'same-origin', cache: 'no-store' }));
+      setDevices(Array.isArray(body.devices) ? body.devices as TabDeviceRecord[] : []);
+    } catch (cause) {
+      setDevices([]);
+      setError(cause instanceof Error ? cause.message : '读取终端列表失败。');
+    }
+  };
+  useEffect(() => { void load(); }, []);
+
+  const create = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!spaceId || !hardwareModel.trim() || busy) return;
+    setBusy('create'); setError('');
+    try {
+      const result = await tabAdminJson(await fetch('/api/admin/devices', {
+        method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ space_id: spaceId, hardware_model: hardwareModel.trim() }),
+      }));
+      if (typeof result.device_token !== 'string' || typeof result.device_id !== 'string') throw new Error('服务端未返回一次性设备凭证。');
+      setOneTimeToken({ deviceId: result.device_id, token: result.device_token, reason: '注册成功。此凭证只显示这一次，请立即写入设备的本地配置并安全保存。' });
+      setHardwareModel(''); setSpaceId(''); await load();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '注册终端失败。'); }
+    finally { setBusy(''); }
+  };
+
+  const rebind = async (device: TabDeviceRecord) => {
+    const target = rebindSpaces[device.id];
+    if (!target || target === device.space_id || busy) return;
+    if (!window.confirm(`将 ${device.id} 从 ${device.space_id ?? '未绑定'} 迁移到 ${target}？旧设备凭证会立即失效。`)) return;
+    setBusy(device.id); setError('');
+    try {
+      const result = await tabAdminJson(await fetch(`/api/admin/devices/${encodeURIComponent(device.id)}/binding`, {
+        method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ space_id: target }),
+      }));
+      if (typeof result.device_token === 'string') setOneTimeToken({ deviceId: device.id, token: result.device_token, reason: '空间已迁移，旧凭证已撤销。必须将新凭证写入设备后才能恢复连接。' });
+      await load();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '迁移终端失败。'); }
+    finally { setBusy(''); }
+  };
+
+  const changeState = async (device: TabDeviceRecord, state: 'suspended' | 'retired') => {
+    const action = state === 'retired' ? '永久退役' : '暂停';
+    if (busy || !window.confirm(`确认${action} ${device.id}？设备凭证会立即失效${state === 'retired' ? '，绑定也会撤销' : ''}。`)) return;
+    setBusy(device.id); setError('');
+    try {
+      await tabAdminJson(await fetch(`/api/admin/devices/${encodeURIComponent(device.id)}/state`, {
+        method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ state }),
+      }));
+      await load();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : '更新终端状态失败。'); }
+    finally { setBusy(''); }
+  };
+
+  return <div className="space-y-6">
+    <header>
+      <h1 className="text-[28px] font-semibold tracking-tight">TAB 终端</h1>
+      <p className="mt-2 max-w-[66ch] text-[15px] leading-relaxed text-crater">设备凭证仅在注册或迁移时显示一次。硬件型号必须与实际设备一致；此处不会替设备刷写或部署固件。</p>
+    </header>
+
+    <section className={card}>
+      <h2 className="text-[17px] font-semibold">注册并绑定终端</h2>
+      <form onSubmit={create} className="mt-4 grid gap-3 md:grid-cols-[1fr_1fr_auto] md:items-end">
+        <label><span className={label}>空间</span><select required value={spaceId} onChange={(e) => setSpaceId(e.target.value)} className={`${input} mt-1.5`}><option value="">选择绑定空间</option>{spaces.map((space) => <option key={space.id} value={space.id}>{space.id} · {displayName(space)}</option>)}</select></label>
+        <label><span className={label}>实际硬件型号</span><input required maxLength={120} value={hardwareModel} onChange={(e) => setHardwareModel(e.target.value)} className={`${input} mt-1.5`} placeholder="填写设备与面板的准确型号" /></label>
+        <button disabled={!spaceId || !hardwareModel.trim() || Boolean(busy)} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-medium text-white hover:bg-ink-soft disabled:opacity-50"><Plus className="h-4 w-4" />{busy === 'create' ? '注册中…' : '注册终端'}</button>
+      </form>
+    </section>
+
+    <section className={card}>
+      <div className="flex items-center justify-between gap-3"><div><h2 className="text-[17px] font-semibold">设备清单</h2><p className="mt-1 text-[13px] text-crater">心跳超过 5 分钟视为离线；画面版本由 TAB 上报。</p></div><button onClick={() => void load()} className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border hairline bg-white px-3 text-[13px] text-ink-soft"><RefreshCw className="h-4 w-4" />刷新</button></div>
+      {error && <p role="alert" className="mt-4 rounded-xl bg-alert/10 p-3 text-[13px] leading-5 text-alert">{error}</p>}
+      {devices === null ? <p className="mt-4 text-[13px] text-crater">正在读取设备清单…</p> : devices.length === 0 && !error ? <p className="mt-4 text-[13px] text-crater">目前没有已注册的 TAB 终端。</p> : devices.length > 0 && <ul className="mt-4 divide-y divide-ink/10">
+        {devices.map((device) => <li key={device.id} className="py-5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className={`h-2 w-2 rounded-full ${device.state === 'active' && device.last_heartbeat_at && Date.now() - Date.parse(device.last_heartbeat_at) < 5 * 60_000 ? 'bg-calm' : 'bg-dust'}`} />
+            <strong className="text-[14px]">{device.id}</strong>
+            <span className="rounded-full bg-ink/[0.05] px-2 py-1 text-[11px] text-crater">{device.state}</span>
+            <span className="text-[12px] text-crater">{device.hardware_model ?? '型号未记录'} · {device.firmware_version ?? '固件未知'}</span>
+          </div>
+          <div className="mt-2 grid gap-1 text-[12px] text-crater sm:grid-cols-2">
+            <span>绑定：{device.space_id ?? '无'} · revision {device.binding_revision ?? '—'}</span>
+            <span>最近心跳：{formatAdminTimestamp(device.last_heartbeat_at)}</span>
+            <span className="truncate">画面：{device.last_displayed_revision ?? '尚未确认'}</span>
+            {device.last_error_code && <span className="text-alert">设备错误：{device.last_error_code}</span>}
+          </div>
+          {device.state === 'active' && <div className="mt-3 flex flex-wrap items-center gap-2">
+            <label className="min-w-[220px] flex-1"><span className="sr-only">{device.id} 新绑定空间</span><select value={rebindSpaces[device.id] ?? ''} onChange={(e) => setRebindSpaces((current) => ({ ...current, [device.id]: e.target.value }))} className={`${input} text-[12px]`}><option value="">迁移到其他空间…</option>{spaces.filter((space) => space.id !== device.space_id).map((space) => <option key={space.id} value={space.id}>{space.id} · {displayName(space)}</option>)}</select></label>
+            <button onClick={() => void rebind(device)} disabled={!rebindSpaces[device.id] || Boolean(busy)} className="flex h-9 items-center gap-1 rounded-full border hairline px-3 text-[12px] text-ink-soft disabled:opacity-40"><RotateCcw className="h-3.5 w-3.5" />迁移并轮换凭证</button>
+            <button onClick={() => void changeState(device, 'suspended')} disabled={Boolean(busy)} className="flex h-9 items-center gap-1 rounded-full border border-flare/20 px-3 text-[12px] text-ember disabled:opacity-40"><ShieldOff className="h-3.5 w-3.5" />暂停</button>
+            <button onClick={() => void changeState(device, 'retired')} disabled={Boolean(busy)} className="flex h-9 items-center gap-1 rounded-full border border-alert/20 px-3 text-[12px] text-alert disabled:opacity-40"><Trash2 className="h-3.5 w-3.5" />退役</button>
+          </div>}
+        </li>)}
+      </ul>}
+    </section>
+
+    {oneTimeToken && <div role="dialog" aria-modal="true" aria-labelledby="tab-token-title" className="fixed inset-0 z-50 grid place-items-center bg-ink/45 p-4" onClick={() => setOneTimeToken(null)}>
+      <section className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl" onClick={(event) => event.stopPropagation()}>
+        <h2 id="tab-token-title" className="flex items-center gap-2 text-lg font-semibold"><KeyRound className="h-5 w-5 text-flare" />一次性设备凭证</h2>
+        <p className="mt-2 text-sm leading-6 text-crater">{oneTimeToken.reason} 关闭后页面不会再次显示该值。</p>
+        <p className="mt-3 text-xs text-crater">{oneTimeToken.deviceId}</p>
+        <code className="mt-2 block max-h-28 overflow-auto break-all rounded-xl bg-ink/[0.04] p-3 text-xs">{oneTimeToken.token}</code>
+        <div className="mt-4 flex justify-end gap-2"><button onClick={async () => { try { await navigator.clipboard.writeText(oneTimeToken.token); } catch { setError('剪贴板不可用，请在关闭前手动复制一次性凭证。'); } }} className="h-10 rounded-full border hairline px-4 text-sm">复制凭证</button><button onClick={() => setOneTimeToken(null)} className="h-10 rounded-full bg-ink px-4 text-sm font-medium text-white">已保存并关闭</button></div>
+        <p className="mt-3 text-[11px] text-ember">仅保存 SHA-256 摘要，不会把明文凭证写进 MAC 配置或浏览器存储。</p>
+      </section>
+    </div>}
+  </div>;
+};
 
 const EventsSection: React.FC = () => {
   const [events, setEvents] = useState<AdminEvent[] | null>(null);
