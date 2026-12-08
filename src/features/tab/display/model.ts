@@ -32,6 +32,7 @@ export interface DailySchedule {
 }
 
 export type DisplayState = 'before' | 'in_class' | 'between' | 'finished' | 'no_classes' | 'conflict' | 'out_of_scope' | 'unavailable' | 'stale';
+export interface DisplayActivity { id: string; title: string; start: string; end: string }
 
 export interface DisplayViewModel {
   schemaVersion: 1;
@@ -43,6 +44,9 @@ export interface DisplayViewModel {
   dataState: ScheduleDataState;
   scheduleRevision: string;
   state: DisplayState;
+  currentActivity?: DisplayActivity;
+  nextActivity?: DisplayActivity;
+  availability?: 'open' | 'occupied' | 'conflict' | 'unknown';
   rows: Array<{
     id: string;
     title: string;

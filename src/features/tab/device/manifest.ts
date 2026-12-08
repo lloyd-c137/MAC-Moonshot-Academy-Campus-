@@ -96,7 +96,7 @@ export function validateDeviceManifest(manifest: DeviceManifest): void {
 }
 
 export async function frameRevision(view: DisplayViewModel, profile: DisplayProfile, rendererVersion: string, effectiveFrom: string): Promise<string> {
-  const payload = JSON.stringify({ scheduleRevision: view.scheduleRevision, profile, rendererVersion, state: view.state, emphasis: view.rows.map((row) => [row.id, row.emphasis]), dataState: view.dataState, effectiveFrom });
+  const payload = JSON.stringify({ scheduleRevision: view.scheduleRevision, profile, rendererVersion, state: view.state, emphasis: view.rows.map((row) => [row.id, row.emphasis]), currentActivity: view.currentActivity, availability: view.availability, dataState: view.dataState, effectiveFrom });
   return `sha256:${await sha256Hex(payload)}`;
 }
 

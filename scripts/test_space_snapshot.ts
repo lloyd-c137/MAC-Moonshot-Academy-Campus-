@@ -12,10 +12,13 @@ const projected = buildSpaceSnapshot({ spaceId: 'M104', spaceName: '一小步空
 assert.equal(projected.data_state, 'valid');
 assert.equal(projected.display?.state, 'in_class');
 assert.equal(projected.current_activity?.id, 'event-public');
+assert.equal(projected.display?.currentActivity?.title, 'Open Studio');
+assert.equal(projected.display?.currentActivity?.start, '09:30');
 assert.equal(projected.next_activity, null);
 assert.equal(projected.availability, 'occupied');
 const privateView = buildSpaceSnapshot({ spaceId: 'M104', spaceName: '一小步空间', now, source, entries: [course, privateEvent], viewer: { userId: 'organizer-1' } });
 assert.equal(privateView.current_activity?.id, 'event-private');
+assert.equal(privateView.display?.currentActivity?.title, 'Private planning');
 const stale = buildSpaceSnapshot({ spaceId: 'M104', spaceName: '一小步空间', now, source: { ...source, data_state: 'stale' }, entries: [course] });
 assert.equal(stale.display?.state, 'stale');
 assert.equal(stale.availability, 'unknown');

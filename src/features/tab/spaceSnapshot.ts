@@ -94,7 +94,7 @@ export function buildSpaceSnapshot(input: {
     scopeStatus: dataState === 'unavailable' ? 'unknown' : 'in_scope',
     unavailableReason: dataState === 'unavailable' ? '当前空间课表没有有效覆盖或同步记录。' : undefined,
   }) : null;
-  const display = schedule ? displayViewModel(schedule, time) : null;
+  const scheduleDisplay = schedule ? displayViewModel(schedule, time) : null;
   const activeEntries = input.entries.filter((entry) => entry.status === 'active' && entry.blocks_booking === 1 && Date.parse(entry.starts_at) <= input.now.getTime() && input.now.getTime() < Date.parse(entry.ends_at));
   const visibleEvents = input.entries.filter((entry) => entry.type === 'event' && entry.status === 'active' && visibleActivity(entry, input.viewer ?? {}) && Number.isFinite(Date.parse(entry.starts_at)) && Number.isFinite(Date.parse(entry.ends_at)));
   const currentActivity = visibleEvents.find((entry) => Date.parse(entry.starts_at) <= input.now.getTime() && input.now.getTime() < Date.parse(entry.ends_at)) ?? null;
@@ -105,6 +105,18 @@ export function buildSpaceSnapshot(input: {
     : trustedOccupancy ? 'occupied'
       : dataState === 'valid' ? 'open' : 'unknown';
   const activity = (entry: SpaceCalendarEntry | null) => entry ? { id: entry.id, title: entry.title, starts_at: entry.starts_at, ends_at: entry.ends_at } : null;
+  const displayActivity = (entry: SpaceCalendarEntry | null) => {
+    if (!entry) return undefined;
+    const start = localTime(entry.starts_at), end = localTime(entry.ends_at);
+    if (!start || !end) return undefined;
+    return { id: entry.id, title: entry.title, start: start.time, end: end.time };
+  };
+  const display = scheduleDisplay ? {
+    ...scheduleDisplay,
+    currentActivity: displayActivity(currentActivity),
+    nextActivity: displayActivity(nextActivity),
+    availability,
+  } : null;
   return {
     schema_version: 1,
     space_id: input.spaceId,

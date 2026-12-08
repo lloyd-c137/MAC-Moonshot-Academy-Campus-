@@ -19,6 +19,7 @@ struct FrameWindow {
 struct Manifest {
   std::string roomId;
   std::string date;
+  uint32_t bindingRevision;
   std::string scheduleRevision;
   size_t expectedFrameBytes;
   int32_t nextSyncAfterSeconds;
@@ -101,30 +102,17 @@ class DeviceStateStore {
   virtual bool storeDisplayedRevision(const std::string& revision, const std::string& date) = 0;
 };
 
-class SleepScheduler {
- public:
-  virtual ~SleepScheduler() = default;
-  virtual void deepSleepUntil(int64_t epoch) = 0;
-};
-
 struct Runtime {
   ClockProvider& clock;
   ManifestClient& manifestClient;
   FrameClient& frameClient;
   DisplayDriverAdapter& display;
   DeviceStateStore& state;
-  SleepScheduler& sleep;
 };
 
 inline const FrameWindow* selectFrame(const Manifest& manifest, int64_t nowEpoch) {
   for (const auto& frame : manifest.frames) if (frame.fromEpoch <= nowEpoch && nowEpoch < frame.untilEpoch) return &frame;
   return nullptr;
-}
-
-inline int64_t nextWakeEpoch(const Manifest& manifest, int64_t nowEpoch) {
-  int64_t wake = nowEpoch + std::max<int32_t>(60, manifest.nextSyncAfterSeconds);
-  for (const auto& frame : manifest.frames) if (frame.fromEpoch > nowEpoch) wake = std::min(wake, frame.fromEpoch);
-  return wake;
 }
 
 inline CycleResult runCycle(Runtime& runtime) {
@@ -135,22 +123,30 @@ inline CycleResult runCycle(Runtime& runtime) {
   const FrameWindow* selected = selectFrame(manifest, now);
   if (!selected) return CycleResult::NoEffectiveFrame;
   CycleResult result = CycleResult::Unchanged;
-  if (runtime.state.displayedRevision() != selected->revision) {
+  const std::string stateKey = selected->revision + "@" + manifest.date + "@" + std::to_string(manifest.bindingRevision);
+  if (runtime.state.displayedRevision() != stateKey) {
     DownloadedFrame downloaded;
     if (!runtime.frameClient.downloadAndHash(*selected, downloaded)) return CycleResult::DownloadFailed;
     if (downloaded.bytes.size() != selected->byteLength || downloaded.bytes.size() != manifest.expectedFrameBytes || downloaded.sha256 != selected->sha256) return CycleResult::InvalidFrame;
     if (!runtime.display.refreshMono1(downloaded.bytes.data(), downloaded.bytes.size())) return CycleResult::DisplayFailed;
     runtime.display.sleepPanel();
-    if (!runtime.state.storeDisplayedRevision(selected->revision, manifest.date)) return CycleResult::DisplayFailed;
+    if (!runtime.state.storeDisplayedRevision(stateKey, manifest.date)) return CycleResult::DisplayFailed;
     result = CycleResult::Refreshed;
   }
-  runtime.sleep.deepSleepUntil(nextWakeEpoch(manifest, now));
   return result;
 }
 
-inline uint32_t retryDelaySeconds(uint32_t attempt, uint32_t capSeconds = 1800) {
+inline uint32_t retryDelaySeconds(uint32_t attempt, uint32_t capSeconds = 15) {
   const uint32_t shift = std::min<uint32_t>(attempt, 10);
   return std::min<uint32_t>(capSeconds, 5U << shift);
+}
+
+inline uint32_t nextPollDelaySeconds(CycleResult result, uint32_t errorAttempt,
+                                     uint32_t serverHintSeconds = 3) {
+  if (result == CycleResult::Refreshed || result == CycleResult::Unchanged) {
+    return std::max<uint32_t>(1, std::min<uint32_t>(3, serverHintSeconds));
+  }
+  return retryDelaySeconds(errorAttempt);
 }
 
 }  // namespace tab

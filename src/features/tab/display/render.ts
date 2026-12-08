@@ -36,7 +36,9 @@ export function renderDisplaySvg(view: DisplayViewModel, profile: DisplayProfile
   const colGap = Math.round(w * 0.035);
   const colWidth = (w - pad * 2 - colGap * (columnCount - 1)) / columnCount;
   const rowsPerColumn = Math.ceil(view.rows.length / columnCount);
-  const availableH = footerTop - headerBottom - 14;
+  const planStateHeight = view.availability ? 20 : 0;
+  const contentTop = headerBottom + planStateHeight + (view.currentActivity ? 47 : 0);
+  const availableH = footerTop - contentTop - 14;
   const rowH = view.rows.length ? Math.min(multi ? 56 : 48, availableH / rowsPerColumn) : 52;
   const rowFont = multi ? Math.max(13, Math.min(18, rowH * 0.29)) : Math.max(16, Math.min(22, rowH * 0.39));
   const timeFont = Math.max(12, Math.min(16, rowFont * 0.78));
@@ -52,15 +54,32 @@ export function renderDisplaySvg(view: DisplayViewModel, profile: DisplayProfile
   if (warning) children.push(`<text x="${pad}" y="${headerBottom - 7}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="14" fill="#000">⚠ ${esc(view.message ?? (view.state === 'stale' ? '请核对缓存数据' : '课程数据暂不可用'))}</text>`);
   children.push(`<path d="M${pad} ${headerBottom}H${w - pad}" stroke="#000" stroke-width="2"/>`);
 
+  if (view.availability) {
+    const planState = view.availability === 'open' ? '暂无计划占用' : view.availability === 'occupied' ? '有计划占用' : view.availability === 'conflict' ? '计划冲突' : '未知';
+    children.push(`<text x="${pad}" y="${headerBottom + 14}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="11" fill="#000">空间计划状态：${planState} · 非现场感知</text>`);
+  }
+
+  if (view.currentActivity) {
+    const y = headerBottom + planStateHeight + 4;
+    const activityFont = 15;
+    const roomForTitle = Math.max(8, Math.floor((w - pad * 2 - 114) / (activityFont * 0.95)));
+    const activityTitle = view.currentActivity.title.length > roomForTitle
+      ? `${view.currentActivity.title.slice(0, roomForTitle - 1)}…` : view.currentActivity.title;
+    children.push(`<rect x="${pad}" y="${y}" width="${w - pad * 2}" height="39" fill="#fff" stroke="#000" stroke-width="1.5"/>`);
+    children.push(`<text x="${pad + 8}" y="${y + 15}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#000">计划活动</text>`);
+    children.push(`<text x="${pad + 8}" y="${y + 31}" font-family="Arial,sans-serif" font-size="11" fill="#000">${esc(view.currentActivity.start)}–${esc(view.currentActivity.end)}</text>`);
+    children.push(`<text x="${pad + 112}" y="${y + 25}" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="${activityFont}" font-weight="600" fill="#000">${esc(activityTitle)}</text>`);
+  }
+
   if (!view.rows.length) {
     const label = view.state === 'no_classes' ? '今日无课程安排' : stateText[view.state];
-    children.push(`<text x="${w / 2}" y="${(headerBottom + footerTop) / 2}" text-anchor="middle" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="26" font-weight="600" fill="#000">${esc(label)}</text>`);
+    children.push(`<text x="${w / 2}" y="${(contentTop + footerTop) / 2}" text-anchor="middle" font-family="Arial,'Noto Sans CJK SC',sans-serif" font-size="26" font-weight="600" fill="#000">${esc(label)}</text>`);
   } else {
     view.rows.forEach((row, index) => {
       const col = multi ? Math.floor(index / rowsPerColumn) : 0;
       const rowIndex = multi ? index % rowsPerColumn : index;
       const x = pad + col * (colWidth + colGap);
-      const y = headerBottom + 8 + rowIndex * rowH;
+      const y = contentTop + 8 + rowIndex * rowH;
       const inset = Math.max(3, rowH * .08);
       if (row.emphasis === 'current') children.push(`<rect x="${x}" y="${y}" width="${colWidth}" height="${rowH - 2}" fill="#000"/>`);
       else if (row.emphasis === 'next') children.push(`<rect x="${x}" y="${y}" width="${colWidth}" height="${rowH - 2}" fill="#fff" stroke="#000" stroke-width="2"/>`);
