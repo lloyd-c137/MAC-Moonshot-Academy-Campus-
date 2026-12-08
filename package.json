@@ -40,6 +40,7 @@
     "test:events-api": "tsx scripts/test_events_api.ts",
     "test:booking-policy": "tsx scripts/test_booking_policy.ts",
     "test:bookings-api": "tsx scripts/test_bookings_api.ts",
+    "test:booking-client": "tsx scripts/test_booking_client.ts",
     "validate:calendar-conflicts": "python3 scripts/validate_calendar_conflicts.py",
     "rebuild:nav-grid": "python3 scripts/build_nav_grid.py",
     "validate:nav-grid": "python3 scripts/validate_nav_grid.py",

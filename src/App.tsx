@@ -19,6 +19,7 @@ import { ToastProvider, useToast } from './components/ui/Toast';
 const NotAvailable: React.FC = () => null;
 const CampusCanvas = lazy(() => import('./components/canvas/CampusCanvas').then((m) => ({ default: m.CampusCanvas })));
 const AdminPage = lazy(() => import('./admin/AdminPage').then((m) => ({ default: m.AdminPage })));
+const BookingPage = lazy(() => import('./features/booking/BookingPage').then((m) => ({ default: m.BookingPage })));
 const GeometryReviewEditor = import.meta.env.DEV ? lazy(() => import('./components/dev/GeometryReviewEditor').then((m) => ({ default: m.GeometryReviewEditor }))) : NotAvailable;
 const GeometryReviewSession = import.meta.env.DEV ? lazy(() => import('./components/dev/GeometryReviewSession').then((m) => ({ default: m.GeometryReviewSession }))) : NotAvailable;
 const BuildingPreviewV6 = import.meta.env.DEV ? lazy(() => import('./components/dev/BuildingPreviewV6').then((m) => ({ default: m.BuildingPreviewV6 }))) : NotAvailable;
@@ -329,6 +330,7 @@ function CampusApp() {
         onShare={shareSpace}
         onRouteTo={(id) => openRoute('to', id)}
         onRouteFrom={(id) => openRoute('from', id)}
+        onBook={(id) => { window.location.assign(`/booking?space=${encodeURIComponent(id)}`); }}
         lampsOn={selectedSpace?.lighting?.lampsOn}
         lampsTotal={selectedSpace?.lighting?.lampsTotal}
         lampsEstimated={selectedSpace?.lighting?.estimated}
@@ -372,7 +374,9 @@ export default function App() {
   if (path === '/tab/demo' || path.startsWith('/tab/demo/')) return <RetiredTabDemoRoute />;
   return (
     <ToastProvider>
-      {path === '/admin' ? <Suspense fallback={null}><AdminPage /></Suspense> : <CampusApp />}
+      {path === '/admin' ? <Suspense fallback={null}><AdminPage /></Suspense>
+        : path === '/booking' ? <Suspense fallback={<DismissSplash />}><BookingPage /></Suspense>
+          : <CampusApp />}
     </ToastProvider>
   );
 }
