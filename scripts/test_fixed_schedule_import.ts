@@ -1,0 +1,134 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readdir, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { hashCredentialForStorage } from '../functions/_shared/auth';
+import { buildFixedScheduleImportPlan } from '../functions/_shared/fixedScheduleImport';
+import { onRequestPost } from '../functions/api/admin/schedules/fixed';
+import type { FixedScheduleDocument } from '../src/features/tab/calendar';
+
+const document: FixedScheduleDocument = {
+  schemaVersion: 1,
+  source: { type: 'fixed', mode: 'demo' },
+  timezone: 'Asia/Shanghai',
+  validFrom: '2026-12-07',
+  validThrough: '2026-12-14',
+  weekAnchor: '2026-12-07',
+  anchorWeekPattern: 'odd',
+  dataState: 'valid',
+  rules: [
+    { id: 'math', roomId: 'M104', title: '数学', weekday: 2, startsOn: '2026-12-07', endsOn: '2026-12-14', start: '08:30', end: '09:20', weekPattern: 'every' },
+    { id: 'science', roomId: 'M104', title: '科学', weekday: 2, startsOn: '2026-12-07', endsOn: '2026-12-14', start: '10:00', end: '10:50', weekPattern: 'odd' },
+  ],
+  exceptions: [
+    { id: 'math-move', roomId: 'M104', date: '2026-12-08', type: 'move', ruleId: 'math', destinationRoomId: 'M105' },
+    { id: 'club-add', roomId: 'M104', date: '2026-12-09', type: 'add', title: '社团活动', start: '15:00', end: '16:00' },
+  ],
+};
+
+const plan = await buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 7 });
+assert.equal(plan.affectedRooms.join(','), 'M104,M105');
+assert.equal(plan.entries.length, 4); // Tue source moved-out + destination moved-in; Wed ad-hoc + no parity course.
+const movedOut = plan.entries.find((entry) => entry.space_id === 'M104' && entry.title.includes('调至'))!;
+const movedIn = plan.entries.find((entry) => entry.space_id === 'M105')!;
+assert.equal(movedOut.status, 'cancelled');
+assert.equal(movedOut.blocks_booking, 0);
+assert.equal(movedOut.starts_at, '2026-12-08T00:30:00.000Z');
+assert.equal(movedIn.status, 'active');
+assert.equal(movedIn.starts_at, movedOut.starts_at);
+assert.equal(plan.rules[0].weekday, 1); // DB schema uses Monday=0.
+assert.equal(plan.entries.filter((entry) => entry.source_revision === plan.sourceRevision).length, plan.entries.length);
+assert.equal((await buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision, plan.sourceRevision);
+assert.equal((await buildFixedScheduleImportPlan({ document: { ...document, fetchedAt: '2026-12-08T00:00:00Z' }, roomId: 'M104', from: '2026-12-08', days: 7 })).sourceRevision, plan.sourceRevision);
+await assert.rejects(() => buildFixedScheduleImportPlan({ document, roomId: 'M104', from: '2026-12-08', days: 8 }), /IMPORT_WINDOW_OUTSIDE_SOURCE_COVERAGE/);
+await assert.rejects(() => buildFixedScheduleImportPlan({ document, roomId: 'M103', from: '2026-12-08', days: 1 }), /IMPORT_MUST_BE_SCOPED_TO_ONE_SOURCE_ROOM/);
+
+const adminToken = 'fixed-import-admin-token-0123456789-very-long';
+const adminHash = await hashCredentialForStorage(adminToken);
+class Statement {
+  values: unknown[] = [];
+  constructor(readonly sql: string, private readonly db: MockDb) {}
+  bind(...values: unknown[]) { this.values = values; return this; }
+  first<T>() { return this.db.first<T>(this.sql, this.values); }
+  all<T>() { return Promise.resolve({ results: [{ id: 'existing-booking', space_id: 'M104', type: 'booking', title: 'Existing booking', starts_at: '2026-12-08T02:10:00Z', ends_at: '2026-12-08T02:40:00Z' } as T] }); }
+  run() { return Promise.resolve({ success: true, meta: { changes: 1 } }); }
+}
+class MockDb {
+  batches: Statement[][] = [];
+  sqlError = '';
+  prepare(sql: string) { return new Statement(sql, this); }
+  async first<T>(sql: string, values: unknown[]): Promise<T | null> {
+    if (sql.includes('FROM user_sessions')) return values[0] === adminHash ? ({ id: 'review-admin', role: 'admin' } as T) : null;
+    if (sql.includes('FROM spaces')) return values[0] === 'M104' ? ({ id: 'M104' } as T) : null;
+    if (sql.includes('FROM schedule_sources')) return null;
+    return null;
+  }
+  async batch(statements: Statement[]) {
+    this.batches.push(statements);
+    const migrationNames = (await readdir(resolve('migrations'))).filter((name) => name.endsWith('.sql')).sort();
+    const migrations = await Promise.all(migrationNames.map(async (name) => ({ name, sql: await readFile(resolve('migrations', name), 'utf8') })));
+    const payload = JSON.stringify({ migrations, statements: statements.map((statement) => ({ sql: statement.sql, values: statement.values })) });
+    const python = String.raw`import json, sqlite3, sys
+payload=json.load(sys.stdin)
+db=sqlite3.connect(':memory:')
+db.execute('PRAGMA foreign_keys=ON')
+for migration in payload['migrations']:
+    db.executescript(migration['sql'])
+db.execute("INSERT INTO users (id,identity_provider,provider_subject,role,verified_at) VALUES ('u1','test','sub1','member','2026-01-01T00:00:00Z')")
+db.execute("INSERT INTO calendar_entries (id,space_id,type,title,starts_at,ends_at,status,source,source_id) VALUES ('booking-entry','M104','booking','Existing booking','2026-12-08T02:10:00Z','2026-12-08T02:40:00Z','active','booking','booking-1')")
+db.execute("INSERT INTO bookings (id,calendar_entry_id,user_id,idempotency_key) VALUES ('booking-1','booking-entry','u1','idempotency-1')")
+try:
+    with db:
+        for item in payload['statements']:
+            db.execute(item['sql'], item['values'])
+    with db:
+        for index,item in enumerate(payload['statements']):
+            if index == 7: item['values'][0]='audit_second'
+            db.execute(item['sql'], item['values'])
+except Exception as exc:
+    print(str(exc), file=sys.stderr)
+    sys.exit(1)
+counts={name:db.execute('SELECT COUNT(*) FROM '+name).fetchone()[0] for name in ('schedule_sources','schedule_rules','schedule_exceptions','calendar_entries','audit_logs')}
+counts['source']=db.execute('SELECT type,mode,coverage_start,coverage_end,data_state FROM schedule_sources WHERE space_id=?',('M104',)).fetchone()
+counts['booking_status']=db.execute("SELECT b.status,ce.status FROM bookings b JOIN calendar_entries ce ON ce.id=b.calendar_entry_id WHERE b.id='booking-1'").fetchone()
+print(json.dumps(counts))`;
+    const result = spawnSync('python3', ['-c', python], { input: payload, encoding: 'utf8' });
+    this.sqlError = result.stderr;
+    if (result.status !== 0) return [];
+    const counts = JSON.parse(result.stdout) as { schedule_sources: number; schedule_rules: number; schedule_exceptions: number; calendar_entries: number; audit_logs: number; source: string[]; booking_status: string[] };
+    this.sqlError = JSON.stringify(counts);
+    assert.equal(counts.schedule_sources, 1);
+    assert.equal(counts.schedule_rules, 2);
+    assert.equal(counts.schedule_exceptions, 2);
+    assert.equal(counts.calendar_entries, 5);
+    assert.equal(counts.audit_logs, 3); // One source conflict audit, one explicit audit per import; replay adds no duplicate calendar conflict.
+    assert.deepEqual(counts.source, ['fixed', 'demo', '2026-12-08', '2026-12-14', 'valid']);
+    assert.deepEqual(counts.booking_status, ['conflict', 'conflict']);
+    this.sqlError = '';
+    return statements.map(() => ({ success: true }));
+  }
+}
+const db = new MockDb();
+const env = { DB: db };
+const request = (body: unknown, origin = true) => new Request('https://mac.test/api/admin/schedules/fixed', {
+  method: 'POST',
+  headers: { cookie: `mac_session=${adminToken}`, 'content-type': 'application/json', ...(origin ? { origin: 'https://mac.test' } : {}) },
+  body: JSON.stringify(body),
+});
+const previewResponse = await onRequestPost({ request: request({ roomId: 'M104', from: '2026-12-08', days: 7, document, preview: true }), env });
+assert.equal(previewResponse.status, 200);
+const preview = await previewResponse.json() as { preview_only: boolean; import_revision: string; calendar_conflicts: unknown[] };
+assert.equal(preview.preview_only, true);
+assert.equal(preview.calendar_conflicts.length, 1);
+assert.equal(db.batches.length, 0);
+assert.equal((await onRequestPost({ request: request({ roomId: 'M104', from: '2026-12-08', days: 7, document }), env })).status, 428);
+assert.equal((await onRequestPost({ request: request({ roomId: 'M104', from: '2026-12-08', days: 7, document, confirmRevision: 'stale' }), env })).status, 409);
+const importResponse = await onRequestPost({ request: request({ roomId: 'M104', from: '2026-12-08', days: 7, document, confirmRevision: preview.import_revision }), env });
+assert.equal(importResponse.status, 201, db.sqlError || await importResponse.text());
+assert.equal(db.sqlError, '', `SQLite batch integration failed: ${db.sqlError}`);
+assert.equal(db.batches.length, 1);
+assert.equal(db.batches[0].length, 8); // One atomic source/rules/exceptions/projection/audit batch.
+assert.match(db.batches[0][6].sql, /ON CONFLICT\(space_id,source,source_id\) DO UPDATE/);
+assert.equal((await onRequestPost({ request: request({ roomId: 'M104', from: '2026-12-08', days: 7, document }, false), env })).status, 403);
+assert.equal((await onRequestPost({ request: new Request('https://mac.test/api/admin/schedules/fixed', { method: 'POST', body: '{}' }), env })).status, 401);
+console.log('M1 fixed schedule import PASS: recurrence materialization, China timezone conversion, moved-room projection, deterministic revision, bounded coverage, admin/CSRF, and atomic D1 batch contract.');
