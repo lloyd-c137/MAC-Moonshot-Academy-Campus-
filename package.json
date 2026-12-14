@@ -59,6 +59,8 @@
     "validate:calendar-conflicts": "python3 scripts/validate_calendar_conflicts.py",
     "rebuild:nav-grid": "python3 scripts/build_nav_grid.py",
     "validate:nav-grid": "python3 scripts/validate_nav_grid.py",
+    "test:energy-audit": "tsx scripts/test_energy_audit.ts",
+    "export:energy-audit": "tsx scripts/export_energy_audit.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",

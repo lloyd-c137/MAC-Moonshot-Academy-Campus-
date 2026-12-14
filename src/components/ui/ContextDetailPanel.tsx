@@ -4,6 +4,7 @@ import type { CampusEvent, CampusMoment, CampusSpace, EnvironmentalReading } fro
 import { displayCode, displayName, formatTime as time } from './format';
 import { RoomScheduleSection } from '../../features/tab/RoomScheduleSection';
 import { LIGHTING, roomFigures } from '../../services/energyModel';
+import { computeEnergyAudit } from '../../services/energyAuditModel';
 import { LightSwitch } from './EnergyPanel';
 
 export type DetailTab = 'overview' | 'events' | 'memories';
@@ -307,6 +308,7 @@ export const ContextDetailPanel: React.FC<ContextDetailPanelProps> = ({
 
             {lampsOn !== undefined && onSetLamps && (() => {
               const r = roomFigures(lampsOn, lampsTotal);
+              const auditNode = computeEnergyAudit([space], { [space.id]: lampsOn }).nodeById.get(space.id);
               const step = 'grid h-8 w-8 place-items-center rounded-full border hairline bg-white text-[15px] font-semibold text-ink hover:border-ink/25 disabled:opacity-35';
               return (
                 <section aria-labelledby="sheet-energy" className="mt-9">
@@ -351,6 +353,38 @@ export const ContextDetailPanel: React.FC<ContextDetailPanelProps> = ({
                     {lampsEstimated && space.id !== 'A114' && '这间的灯数是按面积估算的（参照已调查教室的灯具密度），未实地统计。'}
                     {lampsEstimated && space.id === 'A114' && '24 盏为此前统计的灯数，单灯功率未确认，暂按 40 W 计。'}
                   </p>
+                  {auditNode && (
+                    <div className="mt-4 rounded-[14px] border hairline bg-ink/[0.025] p-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11.5px] font-semibold text-ink">Energy Audit Node · Cycle 2</span>
+                        <span className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-[10.5px] font-medium text-crater">
+                          {auditNode.zone}
+                        </span>
+                      </div>
+                      <div className="mt-2.5 grid grid-cols-2 gap-2 text-[11.5px]">
+                        <div className="rounded-[10px] bg-white/80 px-2.5 py-2">
+                          <div className="text-crater">Illuminance ({auditNode.illuminanceUncertainty})</div>
+                          <div className="mt-0.5 font-semibold tabular-nums text-ink">{auditNode.illuminanceLux} lx <span className="font-normal text-dust">· estimated</span></div>
+                        </div>
+                        <div className="rounded-[10px] bg-white/80 px-2.5 py-2">
+                          <div className="text-crater">Thermal Loss (±10%)</div>
+                          <div className="mt-0.5 font-semibold tabular-nums text-ink">{auditNode.thermalLossW} W <span className="font-normal text-dust">· estimated</span></div>
+                        </div>
+                        <div className="rounded-[10px] bg-white/80 px-2.5 py-2">
+                          <div className="text-crater">Utilization Eff. (±12%)</div>
+                          <div className="mt-0.5 font-semibold tabular-nums text-calm">{auditNode.utilizationEfficiencyPct}% <span className="font-normal text-dust">· estimated</span></div>
+                        </div>
+                        <div className="rounded-[10px] bg-white/80 px-2.5 py-2">
+                          <div className="text-crater">CO₂ ({auditNode.envUncertainty.co2})</div>
+                          <div className="mt-0.5 font-semibold tabular-nums text-ink">{auditNode.co2Ppm} ppm <span className="font-normal text-dust">· {auditNode.envSource}</span></div>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-dust">
+                        <span>Input: {auditNode.electricalInputW} W ({auditNode.electricalSource}, {auditNode.electricalUncertainty})</span>
+                        <span>Temp: {auditNode.ambientTempC} °C ({auditNode.envSource}, {auditNode.envUncertainty.temp})</span>
+                      </div>
+                    </div>
+                  )}
                 </section>
               );
             })()}

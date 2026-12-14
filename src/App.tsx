@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TopNav } from './components/ui/TopNav';
 import { EnergyPanel } from './components/ui/EnergyPanel';
+import { EnergyAuditModal } from './components/ui/EnergyAuditModal';
 import { litRoom, useLighting } from './services/energyModel';
 import { LayerRail } from './components/ui/LayerRail';
 import { ContextDetailPanel, type DetailTab } from './components/ui/ContextDetailPanel';
@@ -52,6 +53,7 @@ function CampusApp() {
   const { config, ready } = useCampusConfig();
   const { readings: live, refreshing: refreshingSensors, refresh: refreshSensors } = useLiveSensors(config, ready);
   const lighting = useLighting();
+  const [auditOpen, setAuditOpen] = useState(false);
   const spaces = useMemo(() => buildSpaces(CAMPUS_SPACES, config, live).map((s) => (
     (() => {
       const lit = litRoom(s.id);
@@ -203,7 +205,7 @@ function CampusApp() {
   // Escape closes the topmost layer first. Dialogs handle their own Escape.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (findOpen || momentSpaceId) return;
+      if (findOpen || momentSpaceId || auditOpen) return;
       const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes((event.target as HTMLElement).tagName);
       if (guiding && !typing && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
         event.preventDefault();
@@ -218,7 +220,7 @@ function CampusApp() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [findOpen, momentSpaceId, leftPanel, pickField, closeRoute, guiding, guideStep, goToStep]);
+  }, [findOpen, momentSpaceId, auditOpen, leftPanel, pickField, closeRoute, guiding, guideStep, goToStep]);
 
   return (
     <main className={`relative h-dvh w-screen overflow-hidden text-ink transition-colors duration-700 ${energyOpen ? 'night bg-[#0a0f1c]' : 'bg-regolith'}`}>
@@ -316,9 +318,18 @@ function CampusApp() {
           lighting={lighting}
           selectedSpaceId={selectedSpaceId}
           onSelectSpace={(id) => setSelectedSpaceId(id)}
+          onOpenAudit={() => setAuditOpen(true)}
           onClose={() => setLeftPanel('none')}
         />
       )}
+
+      <EnergyAuditModal
+        isOpen={auditOpen}
+        onClose={() => setAuditOpen(false)}
+        spaces={spaces}
+        lighting={lighting}
+        onSelectSpace={(id) => setSelectedSpaceId(id)}
+      />
 
       <ContextDetailPanel
         space={selectedSpace}
