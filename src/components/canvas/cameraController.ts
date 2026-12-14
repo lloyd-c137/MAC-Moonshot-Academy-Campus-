@@ -185,7 +185,7 @@ export class CampusCameraController {
     this.state.target.z = applyAxis(this.state.target.z, dz, soft.minZ, soft.maxZ, hard.minZ, hard.maxZ);
   }
 
-  /** Soft resting pan bounds and hard rubber-band pan bounds so the campus can never leave the viewport. */
+  /** Soft resting pan bounds and hard rubber-band pan bounds scaled to current zoom so the campus never leaves the viewport. */
   private getPanBounds() {
     const b = this.fitBounds ?? {
       minX: -SPATIAL_PLAN.sourcePageWorldWidth * 0.35,
@@ -195,10 +195,13 @@ export class CampusCameraController {
     };
     const spanX = Math.max(10, b.maxX - b.minX);
     const spanZ = Math.max(10, b.maxZ - b.minZ);
-    const padX = Math.min(28, spanX * 0.22);
-    const padZ = Math.min(28, spanZ * 0.22);
-    const overX = Math.min(32, spanX * 0.25);
-    const overZ = Math.min(32, spanZ * 0.25);
+    const foreshorten = this.state.viewMode === 'plan' ? 1 : Math.max(0.35, Math.cos(this.state.polar));
+    const visibleW = (this.camera.right - this.camera.left) / Math.max(0.1, this.state.zoom);
+    const visibleH = (this.camera.top - this.camera.bottom) / (Math.max(0.1, this.state.zoom) * foreshorten);
+    const padX = Math.min(12, spanX * 0.12, visibleW * 0.1);
+    const padZ = Math.min(12, spanZ * 0.12, visibleH * 0.1);
+    const overX = Math.min(14, spanX * 0.15, visibleW * 0.14);
+    const overZ = Math.min(14, spanZ * 0.15, visibleH * 0.14);
     return {
       soft: { minX: b.minX - padX, maxX: b.maxX + padX, minZ: b.minZ - padZ, maxZ: b.maxZ + padZ },
       hard: { minX: b.minX - padX - overX, maxX: b.maxX + padX + overX, minZ: b.minZ - padZ - overZ, maxZ: b.maxZ + padZ + overZ },
