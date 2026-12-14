@@ -198,13 +198,11 @@ export class CampusCameraController {
     const foreshorten = this.state.viewMode === 'plan' ? 1 : Math.max(0.35, Math.cos(this.state.polar));
     const visibleW = (this.camera.right - this.camera.left) / Math.max(0.1, this.state.zoom);
     const visibleH = (this.camera.top - this.camera.bottom) / (Math.max(0.1, this.state.zoom) * foreshorten);
-    const padX = Math.min(12, spanX * 0.12, visibleW * 0.1);
-    const padZ = Math.min(12, spanZ * 0.12, visibleH * 0.1);
-    const overX = Math.min(14, spanX * 0.15, visibleW * 0.14);
-    const overZ = Math.min(14, spanZ * 0.15, visibleH * 0.14);
+    const overX = Math.min(10, spanX * 0.12, visibleW * 0.12);
+    const overZ = Math.min(10, spanZ * 0.12, visibleH * 0.12);
     return {
-      soft: { minX: b.minX - padX, maxX: b.maxX + padX, minZ: b.minZ - padZ, maxZ: b.maxZ + padZ },
-      hard: { minX: b.minX - padX - overX, maxX: b.maxX + padX + overX, minZ: b.minZ - padZ - overZ, maxZ: b.maxZ + padZ + overZ },
+      soft: { minX: b.minX, maxX: b.maxX, minZ: b.minZ, maxZ: b.maxZ },
+      hard: { minX: b.minX - overX, maxX: b.maxX + overX, minZ: b.minZ - overZ, maxZ: b.maxZ + overZ },
     };
   }
 
@@ -941,7 +939,10 @@ export class CampusCameraController {
       const next = Math.exp(THREE.MathUtils.lerp(Math.log(this.state.zoom), Math.log(this.zoomGoal), k));
       const done = Math.abs(Math.log(next / this.zoomGoal)) < 0.002;
       this.zoomAt(this.zoomAnchor.x, this.zoomAnchor.y, done ? this.zoomGoal : next, false, 'direct');
-      if (done) this.zoomGoal = null;
+      if (done) {
+        this.zoomGoal = null;
+        if (this.isOutsideSoftBounds()) this.scheduleBoundaryRebound();
+      }
       changed = true;
     }
 
