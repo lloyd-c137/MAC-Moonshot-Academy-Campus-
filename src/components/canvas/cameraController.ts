@@ -167,11 +167,50 @@ export class CampusCameraController {
     return this.raycaster.ray.intersectPlane(this.ground, new THREE.Vector3());
   }
 
-  /** Move the camera so the ground under (fromX, fromY) ends up under (toX, toY). */
-  private panScreen(fromX: number, fromY: number, toX: number, toY: number) {
+  /** Move the camera so the ground under (fromX, fromY) ends up under (toX, toY), with pan boundary & rubber-band resistance. */
+  private panScreen(fromX: number, fromY: number, toX: number, toY: number, overscroll: 'none' | 'damped' = 'damped') {
     const a = this.intersectGroundAt(fromX, fromY);
     const b = this.intersectGroundAt(toX, toY);
-    if (a && b) this.state.target.sub(b.sub(a));
+    if (!a || !b) return;
+    const dx = a.x - b.x;
+    const dz = a.z - b.z;
+    const { soft, hard } = this.getPanBounds();
+    const applyAxis = (cur: number, delta: number, sMin: number, sMax: number, hMin: number, hMax: number) => {
+      if (overscroll === 'none') return THREE.MathUtils.clamp(cur + delta, sMin, sMax);
+      const pushingOut = (cur < sMin && delta < 0) || (cur > sMax && delta > 0);
+      const next = cur + (pushingOut ? delta * 0.28 : delta);
+      return THREE.MathUtils.clamp(next, hMin, hMax);
+    };
+    this.state.target.x = applyAxis(this.state.target.x, dx, soft.minX, soft.maxX, hard.minX, hard.maxX);
+    this.state.target.z = applyAxis(this.state.target.z, dz, soft.minZ, soft.maxZ, hard.minZ, hard.maxZ);
+  }
+
+  /** Soft resting pan bounds and hard rubber-band pan bounds so the campus can never leave the viewport. */
+  private getPanBounds() {
+    const b = this.fitBounds ?? {
+      minX: -SPATIAL_PLAN.sourcePageWorldWidth * 0.35,
+      maxX: SPATIAL_PLAN.sourcePageWorldWidth * 0.35,
+      minZ: -SPATIAL_PLAN.sourcePageWorldHeight * 0.35,
+      maxZ: SPATIAL_PLAN.sourcePageWorldHeight * 0.35,
+    };
+    const spanX = Math.max(10, b.maxX - b.minX);
+    const spanZ = Math.max(10, b.maxZ - b.minZ);
+    const padX = Math.min(28, spanX * 0.22);
+    const padZ = Math.min(28, spanZ * 0.22);
+    const overX = Math.min(32, spanX * 0.25);
+    const overZ = Math.min(32, spanZ * 0.25);
+    return {
+      soft: { minX: b.minX - padX, maxX: b.maxX + padX, minZ: b.minZ - padZ, maxZ: b.maxZ + padZ },
+      hard: { minX: b.minX - padX - overX, maxX: b.maxX + padX + overX, minZ: b.minZ - padZ - overZ, maxZ: b.maxZ + padZ + overZ },
+    };
+  }
+
+  private isOutsideSoftBounds(): boolean {
+    const minComfort = this.getMinComfortZoom();
+    if (this.state.zoom < minComfort - 1e-3) return true;
+    const { soft } = this.getPanBounds();
+    const { x, z } = this.state.target;
+    return x < soft.minX - 0.05 || x > soft.maxX + 0.05 || z < soft.minZ - 0.05 || z > soft.maxZ + 0.05;
   }
 
   /** Stop everything the user is about to take over from. */
@@ -220,31 +259,35 @@ export class CampusCameraController {
     return Math.max(MIN_ZOOM, this.getMinComfortZoom() * MIN_OVERSCROLL_RATIO);
   }
 
-  /** Smoothly spring back to the resting minimum zoom boundary (and keep campus framed). */
-  private triggerZoomRebound() {
+  /** Smoothly spring back inside both the minimum zoom boundary and campus pan bounds. */
+  private triggerBoundaryRebound() {
     this.clearReboundTimer();
-    const minComfort = this.getMinComfortZoom();
-    if (this.state.zoom >= minComfort - 1e-3) return;
+    if (!this.isOutsideSoftBounds()) return;
     this.zoomGoal = null;
+    this.glide.active = false;
+    const minComfort = this.getMinComfortZoom();
+    const { soft } = this.getPanBounds();
     const target = this.state.target.clone();
-    if (this.fitBounds) {
-      const b = this.fitBounds;
-      const padX = (b.maxX - b.minX) * 0.25;
-      const padZ = (b.maxZ - b.minZ) * 0.25;
-      target.x = THREE.MathUtils.clamp(target.x, b.minX - padX, b.maxX + padX);
-      target.z = THREE.MathUtils.clamp(target.z, b.minZ - padZ, b.maxZ + padZ);
+    target.x = THREE.MathUtils.clamp(target.x, soft.minX, soft.maxX);
+    target.z = THREE.MathUtils.clamp(target.z, soft.minZ, soft.maxZ);
+    const zoom = THREE.MathUtils.clamp(this.state.zoom, minComfort, MAX_ZOOM);
+    if (reduceMotion()) {
+      this.state.target.copy(target);
+      this.state.zoom = zoom;
+      this.updateCameraTransform();
+      return;
     }
     this.startTransition(
-      { ...this.state, target, zoom: minComfort },
+      { ...this.state, target, zoom },
       { duration: REBOUND_DURATION_MS, ease: easeOutCubic },
     );
   }
 
-  private scheduleZoomRebound() {
+  private scheduleBoundaryRebound() {
     this.clearReboundTimer();
     this.reboundTimer = window.setTimeout(() => {
       this.reboundTimer = null;
-      if (this.pointers.size < 2) this.triggerZoomRebound();
+      if (this.pointers.size < 2 && !this.dragging) this.triggerBoundaryRebound();
     }, WHEEL_REBOUND_DELAY_MS);
   }
 
@@ -392,7 +435,7 @@ export class CampusCameraController {
       this.hasMoved = true;
       this.pinchDistance = 0;
       this.samples = [];
-      this.triggerZoomRebound();
+      this.triggerBoundaryRebound();
       return;
     }
     if (this.pointers.size > 1) return;
@@ -400,8 +443,8 @@ export class CampusCameraController {
     this.primaryPointer = null;
     this.pinchDistance = 0;
     this.setDragging(false);
-    if (this.state.zoom < this.getMinComfortZoom() - 1e-3) {
-      this.triggerZoomRebound();
+    if (this.isOutsideSoftBounds()) {
+      this.triggerBoundaryRebound();
       return;
     }
     if (!wasTap) {
@@ -438,7 +481,7 @@ export class CampusCameraController {
       this.dragMode = 'pan';
     }
     this.pinchDistance = 0;
-    if (this.pointers.size < 2) this.triggerZoomRebound();
+    if (this.pointers.size < 2) this.triggerBoundaryRebound();
   };
 
   private releasePointer(id: number) {
@@ -484,8 +527,8 @@ export class CampusCameraController {
       // Trackpad pinch (browsers report it as ctrl+wheel): follow the fingers with rubber-band below minComfortZoom.
       this.zoomGoal = null;
       this.zoomAt(event.clientX, event.clientY, this.state.zoom * Math.exp(-dy * 0.012), true, 'damped');
-      if (this.state.zoom < this.getMinComfortZoom() - 1e-3) {
-        this.scheduleZoomRebound();
+      if (this.isOutsideSoftBounds()) {
+        this.scheduleBoundaryRebound();
       } else {
         this.clearReboundTimer();
       }
@@ -495,8 +538,13 @@ export class CampusCameraController {
     const looksLikeTrackpad = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && (Math.abs(dx) > 0 || Math.abs(dy) < 40 || !Number.isInteger(dy));
     if (looksLikeTrackpad) {
       this.zoomGoal = null;
-      this.panScreen(event.clientX, event.clientY, event.clientX - dx, event.clientY - dy);
+      this.panScreen(event.clientX, event.clientY, event.clientX - dx, event.clientY - dy, 'damped');
       this.updateCameraTransform();
+      if (this.isOutsideSoftBounds()) {
+        this.scheduleBoundaryRebound();
+      } else {
+        this.clearReboundTimer();
+      }
       return;
     }
     const base = this.zoomGoal ?? this.state.zoom;
@@ -507,7 +555,7 @@ export class CampusCameraController {
       // Apply rubber-band resistance past the resting minimum boundary, then spring back when scrolling stops.
       const damped = base * Math.exp(-dy * 0.0008);
       this.zoomGoal = THREE.MathUtils.clamp(damped, minHard, MAX_ZOOM);
-      this.scheduleZoomRebound();
+      this.scheduleBoundaryRebound();
     } else {
       this.clearReboundTimer();
       this.zoomGoal = THREE.MathUtils.clamp(rawGoal, minComfort, MAX_ZOOM);
@@ -546,6 +594,10 @@ export class CampusCameraController {
     this.updateCameraTransform(false);
     const after = this.intersectGroundAt(clientX, clientY);
     if (before && after) this.state.target.add(before.sub(after));
+    const { soft, hard } = this.getPanBounds();
+    const bounds = overscroll === 'none' ? soft : hard;
+    this.state.target.x = THREE.MathUtils.clamp(this.state.target.x, bounds.minX, bounds.maxX);
+    this.state.target.z = THREE.MathUtils.clamp(this.state.target.z, bounds.minZ, bounds.maxZ);
     this.updateCameraTransform(notify);
   }
 
@@ -861,10 +913,18 @@ export class CampusCameraController {
         const x = this.pointerLast.x;
         const y = this.pointerLast.y;
         this.updateCameraTransform(false);
-        this.panScreen(x, y, x + this.glide.vx * dt, y + this.glide.vy * dt);
+        this.panScreen(x, y, x + this.glide.vx * dt, y + this.glide.vy * dt, 'damped');
         this.glide.vx *= decay;
         this.glide.vy *= decay;
-        if (Math.hypot(this.glide.vx, this.glide.vy) < 0.01) this.glide.active = false;
+        if (this.isOutsideSoftBounds()) {
+          // Fling hit the soft boundary: damp rapidly and spring back once settled.
+          this.glide.vx *= 0.65;
+          this.glide.vy *= 0.65;
+        }
+        if (Math.hypot(this.glide.vx, this.glide.vy) < 0.01) {
+          this.glide.active = false;
+          if (this.isOutsideSoftBounds()) this.triggerBoundaryRebound();
+        }
       } else {
         this.state.azimuth += this.glide.vaz * dt;
         this.glide.vaz *= decay;
