@@ -1,7 +1,7 @@
 [
   {
     "record_id": "S404-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S404",
     "space_name": "Silent Study Room S404",
     "zone": "Library & Study",
@@ -14,7 +14,7 @@
   },
   {
     "record_id": "S404-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S404",
     "space_name": "Silent Study Room S404",
     "zone": "Library & Study",
@@ -27,7 +27,7 @@
   },
   {
     "record_id": "S404-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S404",
     "space_name": "Silent Study Room S404",
     "zone": "Library & Study",
@@ -40,7 +40,7 @@
   },
   {
     "record_id": "S404-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S404",
     "space_name": "Silent Study Room S404",
     "zone": "Library & Study",
@@ -53,7 +53,7 @@
   },
   {
     "record_id": "S404-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S404",
     "space_name": "Silent Study Room S404",
     "zone": "Library & Study",
@@ -66,7 +66,7 @@
   },
   {
     "record_id": "S404-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S404",
     "space_name": "Silent Study Room S404",
     "zone": "Library & Study",
@@ -79,7 +79,7 @@
   },
   {
     "record_id": "S404-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S404",
     "space_name": "Silent Study Room S404",
     "zone": "Library & Study",
@@ -92,7 +92,7 @@
   },
   {
     "record_id": "S405-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S405",
     "space_name": "Silent Study Room S405",
     "zone": "Library & Study",
@@ -105,7 +105,7 @@
   },
   {
     "record_id": "S405-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S405",
     "space_name": "Silent Study Room S405",
     "zone": "Library & Study",
@@ -118,7 +118,7 @@
   },
   {
     "record_id": "S405-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S405",
     "space_name": "Silent Study Room S405",
     "zone": "Library & Study",
@@ -131,7 +131,7 @@
   },
   {
     "record_id": "S405-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S405",
     "space_name": "Silent Study Room S405",
     "zone": "Library & Study",
@@ -144,7 +144,7 @@
   },
   {
     "record_id": "S405-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S405",
     "space_name": "Silent Study Room S405",
     "zone": "Library & Study",
@@ -157,7 +157,7 @@
   },
   {
     "record_id": "S405-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S405",
     "space_name": "Silent Study Room S405",
     "zone": "Library & Study",
@@ -170,7 +170,7 @@
   },
   {
     "record_id": "S405-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S405",
     "space_name": "Silent Study Room S405",
     "zone": "Library & Study",
@@ -183,7 +183,7 @@
   },
   {
     "record_id": "S403-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S403",
     "space_name": "Workshop S403",
     "zone": "Studios & Labs",
@@ -196,7 +196,7 @@
   },
   {
     "record_id": "S403-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S403",
     "space_name": "Workshop S403",
     "zone": "Studios & Labs",
@@ -209,7 +209,7 @@
   },
   {
     "record_id": "S403-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S403",
     "space_name": "Workshop S403",
     "zone": "Studios & Labs",
@@ -222,7 +222,7 @@
   },
   {
     "record_id": "S403-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S403",
     "space_name": "Workshop S403",
     "zone": "Studios & Labs",
@@ -235,7 +235,7 @@
   },
   {
     "record_id": "S403-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S403",
     "space_name": "Workshop S403",
     "zone": "Studios & Labs",
@@ -248,7 +248,7 @@
   },
   {
     "record_id": "S403-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S403",
     "space_name": "Workshop S403",
     "zone": "Studios & Labs",
@@ -261,7 +261,7 @@
   },
   {
     "record_id": "S403-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S403",
     "space_name": "Workshop S403",
     "zone": "Studios & Labs",
@@ -274,7 +274,7 @@
   },
   {
     "record_id": "S202-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S202",
     "space_name": "Dialogue Space S202",
     "zone": "Studios & Labs",
@@ -287,7 +287,7 @@
   },
   {
     "record_id": "S202-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S202",
     "space_name": "Dialogue Space S202",
     "zone": "Studios & Labs",
@@ -300,7 +300,7 @@
   },
   {
     "record_id": "S202-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S202",
     "space_name": "Dialogue Space S202",
     "zone": "Studios & Labs",
@@ -313,7 +313,7 @@
   },
   {
     "record_id": "S202-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S202",
     "space_name": "Dialogue Space S202",
     "zone": "Studios & Labs",
@@ -326,7 +326,7 @@
   },
   {
     "record_id": "S202-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S202",
     "space_name": "Dialogue Space S202",
     "zone": "Studios & Labs",
@@ -339,7 +339,7 @@
   },
   {
     "record_id": "S202-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S202",
     "space_name": "Dialogue Space S202",
     "zone": "Studios & Labs",
@@ -352,7 +352,7 @@
   },
   {
     "record_id": "S202-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S202",
     "space_name": "Dialogue Space S202",
     "zone": "Studios & Labs",
@@ -365,7 +365,7 @@
   },
   {
     "record_id": "S203-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S203",
     "space_name": "Shangshan College S203",
     "zone": "Studios & Labs",
@@ -378,7 +378,7 @@
   },
   {
     "record_id": "S203-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S203",
     "space_name": "Shangshan College S203",
     "zone": "Studios & Labs",
@@ -391,7 +391,7 @@
   },
   {
     "record_id": "S203-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S203",
     "space_name": "Shangshan College S203",
     "zone": "Studios & Labs",
@@ -404,7 +404,7 @@
   },
   {
     "record_id": "S203-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S203",
     "space_name": "Shangshan College S203",
     "zone": "Studios & Labs",
@@ -417,7 +417,7 @@
   },
   {
     "record_id": "S203-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S203",
     "space_name": "Shangshan College S203",
     "zone": "Studios & Labs",
@@ -430,7 +430,7 @@
   },
   {
     "record_id": "S203-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S203",
     "space_name": "Shangshan College S203",
     "zone": "Studios & Labs",
@@ -443,7 +443,7 @@
   },
   {
     "record_id": "S203-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S203",
     "space_name": "Shangshan College S203",
     "zone": "Studios & Labs",
@@ -456,7 +456,7 @@
   },
   {
     "record_id": "S204-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S204",
     "space_name": "Fupu College S204",
     "zone": "Studios & Labs",
@@ -469,7 +469,7 @@
   },
   {
     "record_id": "S204-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S204",
     "space_name": "Fupu College S204",
     "zone": "Studios & Labs",
@@ -482,7 +482,7 @@
   },
   {
     "record_id": "S204-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S204",
     "space_name": "Fupu College S204",
     "zone": "Studios & Labs",
@@ -495,7 +495,7 @@
   },
   {
     "record_id": "S204-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S204",
     "space_name": "Fupu College S204",
     "zone": "Studios & Labs",
@@ -508,7 +508,7 @@
   },
   {
     "record_id": "S204-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S204",
     "space_name": "Fupu College S204",
     "zone": "Studios & Labs",
@@ -521,7 +521,7 @@
   },
   {
     "record_id": "S204-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S204",
     "space_name": "Fupu College S204",
     "zone": "Studios & Labs",
@@ -534,7 +534,7 @@
   },
   {
     "record_id": "S204-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S204",
     "space_name": "Fupu College S204",
     "zone": "Studios & Labs",
@@ -547,7 +547,7 @@
   },
   {
     "record_id": "S205-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S205",
     "space_name": "Wuji College S205",
     "zone": "Studios & Labs",
@@ -560,7 +560,7 @@
   },
   {
     "record_id": "S205-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S205",
     "space_name": "Wuji College S205",
     "zone": "Studios & Labs",
@@ -573,7 +573,7 @@
   },
   {
     "record_id": "S205-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S205",
     "space_name": "Wuji College S205",
     "zone": "Studios & Labs",
@@ -586,7 +586,7 @@
   },
   {
     "record_id": "S205-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S205",
     "space_name": "Wuji College S205",
     "zone": "Studios & Labs",
@@ -599,7 +599,7 @@
   },
   {
     "record_id": "S205-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S205",
     "space_name": "Wuji College S205",
     "zone": "Studios & Labs",
@@ -612,7 +612,7 @@
   },
   {
     "record_id": "S205-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S205",
     "space_name": "Wuji College S205",
     "zone": "Studios & Labs",
@@ -625,7 +625,7 @@
   },
   {
     "record_id": "S205-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S205",
     "space_name": "Wuji College S205",
     "zone": "Studios & Labs",
@@ -638,7 +638,7 @@
   },
   {
     "record_id": "S104-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S104",
     "space_name": "Chizi College S104",
     "zone": "Studios & Labs",
@@ -651,7 +651,7 @@
   },
   {
     "record_id": "S104-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S104",
     "space_name": "Chizi College S104",
     "zone": "Studios & Labs",
@@ -664,7 +664,7 @@
   },
   {
     "record_id": "S104-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S104",
     "space_name": "Chizi College S104",
     "zone": "Studios & Labs",
@@ -677,7 +677,7 @@
   },
   {
     "record_id": "S104-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S104",
     "space_name": "Chizi College S104",
     "zone": "Studios & Labs",
@@ -690,7 +690,7 @@
   },
   {
     "record_id": "S104-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S104",
     "space_name": "Chizi College S104",
     "zone": "Studios & Labs",
@@ -703,7 +703,7 @@
   },
   {
     "record_id": "S104-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S104",
     "space_name": "Chizi College S104",
     "zone": "Studios & Labs",
@@ -716,7 +716,7 @@
   },
   {
     "record_id": "S104-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S104",
     "space_name": "Chizi College S104",
     "zone": "Studios & Labs",
@@ -729,7 +729,7 @@
   },
   {
     "record_id": "S100-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S100",
     "space_name": "Reading Hall S100",
     "zone": "Library & Study",
@@ -742,7 +742,7 @@
   },
   {
     "record_id": "S100-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S100",
     "space_name": "Reading Hall S100",
     "zone": "Library & Study",
@@ -755,7 +755,7 @@
   },
   {
     "record_id": "S100-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S100",
     "space_name": "Reading Hall S100",
     "zone": "Library & Study",
@@ -768,7 +768,7 @@
   },
   {
     "record_id": "S100-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S100",
     "space_name": "Reading Hall S100",
     "zone": "Library & Study",
@@ -781,7 +781,7 @@
   },
   {
     "record_id": "S100-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S100",
     "space_name": "Reading Hall S100",
     "zone": "Library & Study",
@@ -794,7 +794,7 @@
   },
   {
     "record_id": "S100-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S100",
     "space_name": "Reading Hall S100",
     "zone": "Library & Study",
@@ -807,7 +807,7 @@
   },
   {
     "record_id": "S100-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S100",
     "space_name": "Reading Hall S100",
     "zone": "Library & Study",
@@ -820,7 +820,7 @@
   },
   {
     "record_id": "S101-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S101",
     "space_name": "Recording Studio S101",
     "zone": "Studios & Labs",
@@ -833,7 +833,7 @@
   },
   {
     "record_id": "S101-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S101",
     "space_name": "Recording Studio S101",
     "zone": "Studios & Labs",
@@ -846,7 +846,7 @@
   },
   {
     "record_id": "S101-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S101",
     "space_name": "Recording Studio S101",
     "zone": "Studios & Labs",
@@ -859,7 +859,7 @@
   },
   {
     "record_id": "S101-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S101",
     "space_name": "Recording Studio S101",
     "zone": "Studios & Labs",
@@ -872,7 +872,7 @@
   },
   {
     "record_id": "S101-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S101",
     "space_name": "Recording Studio S101",
     "zone": "Studios & Labs",
@@ -885,7 +885,7 @@
   },
   {
     "record_id": "S101-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S101",
     "space_name": "Recording Studio S101",
     "zone": "Studios & Labs",
@@ -898,7 +898,7 @@
   },
   {
     "record_id": "S101-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S101",
     "space_name": "Recording Studio S101",
     "zone": "Studios & Labs",
@@ -911,7 +911,7 @@
   },
   {
     "record_id": "S407-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S407",
     "space_name": "High School Library S407",
     "zone": "Library & Study",
@@ -924,7 +924,7 @@
   },
   {
     "record_id": "S407-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S407",
     "space_name": "High School Library S407",
     "zone": "Library & Study",
@@ -937,7 +937,7 @@
   },
   {
     "record_id": "S407-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S407",
     "space_name": "High School Library S407",
     "zone": "Library & Study",
@@ -950,7 +950,7 @@
   },
   {
     "record_id": "S407-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S407",
     "space_name": "High School Library S407",
     "zone": "Library & Study",
@@ -963,7 +963,7 @@
   },
   {
     "record_id": "S407-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S407",
     "space_name": "High School Library S407",
     "zone": "Library & Study",
@@ -976,7 +976,7 @@
   },
   {
     "record_id": "S407-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S407",
     "space_name": "High School Library S407",
     "zone": "Library & Study",
@@ -989,7 +989,7 @@
   },
   {
     "record_id": "S407-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S407",
     "space_name": "High School Library S407",
     "zone": "Library & Study",
@@ -1002,7 +1002,7 @@
   },
   {
     "record_id": "M104-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M104",
     "space_name": "One Small Step Space M104",
     "zone": "M-Wing Classrooms & Labs",
@@ -1015,7 +1015,7 @@
   },
   {
     "record_id": "M104-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M104",
     "space_name": "One Small Step Space M104",
     "zone": "M-Wing Classrooms & Labs",
@@ -1028,7 +1028,7 @@
   },
   {
     "record_id": "M104-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M104",
     "space_name": "One Small Step Space M104",
     "zone": "M-Wing Classrooms & Labs",
@@ -1041,7 +1041,7 @@
   },
   {
     "record_id": "M104-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M104",
     "space_name": "One Small Step Space M104",
     "zone": "M-Wing Classrooms & Labs",
@@ -1054,7 +1054,7 @@
   },
   {
     "record_id": "M104-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M104",
     "space_name": "One Small Step Space M104",
     "zone": "M-Wing Classrooms & Labs",
@@ -1067,7 +1067,7 @@
   },
   {
     "record_id": "M104-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M104",
     "space_name": "One Small Step Space M104",
     "zone": "M-Wing Classrooms & Labs",
@@ -1080,7 +1080,7 @@
   },
   {
     "record_id": "M104-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M104",
     "space_name": "One Small Step Space M104",
     "zone": "M-Wing Classrooms & Labs",
@@ -1093,7 +1093,7 @@
   },
   {
     "record_id": "M103-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M103",
     "space_name": "Makerspace M103",
     "zone": "M-Wing Classrooms & Labs",
@@ -1106,7 +1106,7 @@
   },
   {
     "record_id": "M103-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M103",
     "space_name": "Makerspace M103",
     "zone": "M-Wing Classrooms & Labs",
@@ -1119,7 +1119,7 @@
   },
   {
     "record_id": "M103-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M103",
     "space_name": "Makerspace M103",
     "zone": "M-Wing Classrooms & Labs",
@@ -1132,7 +1132,7 @@
   },
   {
     "record_id": "M103-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M103",
     "space_name": "Makerspace M103",
     "zone": "M-Wing Classrooms & Labs",
@@ -1145,7 +1145,7 @@
   },
   {
     "record_id": "M103-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M103",
     "space_name": "Makerspace M103",
     "zone": "M-Wing Classrooms & Labs",
@@ -1158,7 +1158,7 @@
   },
   {
     "record_id": "M103-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M103",
     "space_name": "Makerspace M103",
     "zone": "M-Wing Classrooms & Labs",
@@ -1171,7 +1171,7 @@
   },
   {
     "record_id": "M103-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M103",
     "space_name": "Makerspace M103",
     "zone": "M-Wing Classrooms & Labs",
@@ -1184,7 +1184,7 @@
   },
   {
     "record_id": "M102-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M102",
     "space_name": "Design Studio M102",
     "zone": "M-Wing Classrooms & Labs",
@@ -1197,7 +1197,7 @@
   },
   {
     "record_id": "M102-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M102",
     "space_name": "Design Studio M102",
     "zone": "M-Wing Classrooms & Labs",
@@ -1210,7 +1210,7 @@
   },
   {
     "record_id": "M102-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M102",
     "space_name": "Design Studio M102",
     "zone": "M-Wing Classrooms & Labs",
@@ -1223,7 +1223,7 @@
   },
   {
     "record_id": "M102-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M102",
     "space_name": "Design Studio M102",
     "zone": "M-Wing Classrooms & Labs",
@@ -1236,7 +1236,7 @@
   },
   {
     "record_id": "M102-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M102",
     "space_name": "Design Studio M102",
     "zone": "M-Wing Classrooms & Labs",
@@ -1249,7 +1249,7 @@
   },
   {
     "record_id": "M102-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M102",
     "space_name": "Design Studio M102",
     "zone": "M-Wing Classrooms & Labs",
@@ -1262,7 +1262,7 @@
   },
   {
     "record_id": "M102-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M102",
     "space_name": "Design Studio M102",
     "zone": "M-Wing Classrooms & Labs",
@@ -1275,7 +1275,7 @@
   },
   {
     "record_id": "M100-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100",
     "space_name": "Faculty Office M100",
     "zone": "M-Wing Classrooms & Labs",
@@ -1288,7 +1288,7 @@
   },
   {
     "record_id": "M100-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100",
     "space_name": "Faculty Office M100",
     "zone": "M-Wing Classrooms & Labs",
@@ -1301,7 +1301,7 @@
   },
   {
     "record_id": "M100-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100",
     "space_name": "Faculty Office M100",
     "zone": "M-Wing Classrooms & Labs",
@@ -1314,7 +1314,7 @@
   },
   {
     "record_id": "M100-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100",
     "space_name": "Faculty Office M100",
     "zone": "M-Wing Classrooms & Labs",
@@ -1327,7 +1327,7 @@
   },
   {
     "record_id": "M100-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100",
     "space_name": "Faculty Office M100",
     "zone": "M-Wing Classrooms & Labs",
@@ -1340,7 +1340,7 @@
   },
   {
     "record_id": "M100-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100",
     "space_name": "Faculty Office M100",
     "zone": "M-Wing Classrooms & Labs",
@@ -1353,7 +1353,7 @@
   },
   {
     "record_id": "M100-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100",
     "space_name": "Faculty Office M100",
     "zone": "M-Wing Classrooms & Labs",
@@ -1366,7 +1366,7 @@
   },
   {
     "record_id": "M124-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M124",
     "space_name": "Science Lab M124",
     "zone": "M-Wing Classrooms & Labs",
@@ -1379,7 +1379,7 @@
   },
   {
     "record_id": "M124-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M124",
     "space_name": "Science Lab M124",
     "zone": "M-Wing Classrooms & Labs",
@@ -1392,7 +1392,7 @@
   },
   {
     "record_id": "M124-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M124",
     "space_name": "Science Lab M124",
     "zone": "M-Wing Classrooms & Labs",
@@ -1405,7 +1405,7 @@
   },
   {
     "record_id": "M124-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M124",
     "space_name": "Science Lab M124",
     "zone": "M-Wing Classrooms & Labs",
@@ -1418,7 +1418,7 @@
   },
   {
     "record_id": "M124-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M124",
     "space_name": "Science Lab M124",
     "zone": "M-Wing Classrooms & Labs",
@@ -1431,7 +1431,7 @@
   },
   {
     "record_id": "M124-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M124",
     "space_name": "Science Lab M124",
     "zone": "M-Wing Classrooms & Labs",
@@ -1444,7 +1444,7 @@
   },
   {
     "record_id": "M124-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M124",
     "space_name": "Science Lab M124",
     "zone": "M-Wing Classrooms & Labs",
@@ -1457,7 +1457,7 @@
   },
   {
     "record_id": "M126-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M126",
     "space_name": "Science Lab M126",
     "zone": "M-Wing Classrooms & Labs",
@@ -1470,7 +1470,7 @@
   },
   {
     "record_id": "M126-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M126",
     "space_name": "Science Lab M126",
     "zone": "M-Wing Classrooms & Labs",
@@ -1483,7 +1483,7 @@
   },
   {
     "record_id": "M126-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M126",
     "space_name": "Science Lab M126",
     "zone": "M-Wing Classrooms & Labs",
@@ -1496,7 +1496,7 @@
   },
   {
     "record_id": "M126-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M126",
     "space_name": "Science Lab M126",
     "zone": "M-Wing Classrooms & Labs",
@@ -1509,7 +1509,7 @@
   },
   {
     "record_id": "M126-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M126",
     "space_name": "Science Lab M126",
     "zone": "M-Wing Classrooms & Labs",
@@ -1522,7 +1522,7 @@
   },
   {
     "record_id": "M126-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M126",
     "space_name": "Science Lab M126",
     "zone": "M-Wing Classrooms & Labs",
@@ -1535,7 +1535,7 @@
   },
   {
     "record_id": "M126-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M126",
     "space_name": "Science Lab M126",
     "zone": "M-Wing Classrooms & Labs",
@@ -1548,7 +1548,7 @@
   },
   {
     "record_id": "M127-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M127",
     "space_name": "Science Lab M127",
     "zone": "M-Wing Classrooms & Labs",
@@ -1561,7 +1561,7 @@
   },
   {
     "record_id": "M127-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M127",
     "space_name": "Science Lab M127",
     "zone": "M-Wing Classrooms & Labs",
@@ -1574,7 +1574,7 @@
   },
   {
     "record_id": "M127-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M127",
     "space_name": "Science Lab M127",
     "zone": "M-Wing Classrooms & Labs",
@@ -1587,7 +1587,7 @@
   },
   {
     "record_id": "M127-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M127",
     "space_name": "Science Lab M127",
     "zone": "M-Wing Classrooms & Labs",
@@ -1600,7 +1600,7 @@
   },
   {
     "record_id": "M127-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M127",
     "space_name": "Science Lab M127",
     "zone": "M-Wing Classrooms & Labs",
@@ -1613,7 +1613,7 @@
   },
   {
     "record_id": "M127-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M127",
     "space_name": "Science Lab M127",
     "zone": "M-Wing Classrooms & Labs",
@@ -1626,7 +1626,7 @@
   },
   {
     "record_id": "M127-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M127",
     "space_name": "Science Lab M127",
     "zone": "M-Wing Classrooms & Labs",
@@ -1639,7 +1639,7 @@
   },
   {
     "record_id": "M128-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M128",
     "space_name": "Music Classroom M128",
     "zone": "M-Wing Classrooms & Labs",
@@ -1652,7 +1652,7 @@
   },
   {
     "record_id": "M128-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M128",
     "space_name": "Music Classroom M128",
     "zone": "M-Wing Classrooms & Labs",
@@ -1665,7 +1665,7 @@
   },
   {
     "record_id": "M128-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M128",
     "space_name": "Music Classroom M128",
     "zone": "M-Wing Classrooms & Labs",
@@ -1678,7 +1678,7 @@
   },
   {
     "record_id": "M128-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M128",
     "space_name": "Music Classroom M128",
     "zone": "M-Wing Classrooms & Labs",
@@ -1691,7 +1691,7 @@
   },
   {
     "record_id": "M128-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M128",
     "space_name": "Music Classroom M128",
     "zone": "M-Wing Classrooms & Labs",
@@ -1704,7 +1704,7 @@
   },
   {
     "record_id": "M128-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M128",
     "space_name": "Music Classroom M128",
     "zone": "M-Wing Classrooms & Labs",
@@ -1717,7 +1717,7 @@
   },
   {
     "record_id": "M128-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M128",
     "space_name": "Music Classroom M128",
     "zone": "M-Wing Classrooms & Labs",
@@ -1730,7 +1730,7 @@
   },
   {
     "record_id": "M129-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M129",
     "space_name": "Computer Lab M129",
     "zone": "M-Wing Classrooms & Labs",
@@ -1743,7 +1743,7 @@
   },
   {
     "record_id": "M129-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M129",
     "space_name": "Computer Lab M129",
     "zone": "M-Wing Classrooms & Labs",
@@ -1756,7 +1756,7 @@
   },
   {
     "record_id": "M129-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M129",
     "space_name": "Computer Lab M129",
     "zone": "M-Wing Classrooms & Labs",
@@ -1769,7 +1769,7 @@
   },
   {
     "record_id": "M129-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M129",
     "space_name": "Computer Lab M129",
     "zone": "M-Wing Classrooms & Labs",
@@ -1782,7 +1782,7 @@
   },
   {
     "record_id": "M129-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M129",
     "space_name": "Computer Lab M129",
     "zone": "M-Wing Classrooms & Labs",
@@ -1795,7 +1795,7 @@
   },
   {
     "record_id": "M129-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M129",
     "space_name": "Computer Lab M129",
     "zone": "M-Wing Classrooms & Labs",
@@ -1808,7 +1808,7 @@
   },
   {
     "record_id": "M129-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M129",
     "space_name": "Computer Lab M129",
     "zone": "M-Wing Classrooms & Labs",
@@ -1821,7 +1821,7 @@
   },
   {
     "record_id": "M116-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M116",
     "space_name": "Nurse Station M116",
     "zone": "M-Wing Classrooms & Labs",
@@ -1834,7 +1834,7 @@
   },
   {
     "record_id": "M116-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M116",
     "space_name": "Nurse Station M116",
     "zone": "M-Wing Classrooms & Labs",
@@ -1847,7 +1847,7 @@
   },
   {
     "record_id": "M116-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M116",
     "space_name": "Nurse Station M116",
     "zone": "M-Wing Classrooms & Labs",
@@ -1860,7 +1860,7 @@
   },
   {
     "record_id": "M116-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M116",
     "space_name": "Nurse Station M116",
     "zone": "M-Wing Classrooms & Labs",
@@ -1873,7 +1873,7 @@
   },
   {
     "record_id": "M116-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M116",
     "space_name": "Nurse Station M116",
     "zone": "M-Wing Classrooms & Labs",
@@ -1886,7 +1886,7 @@
   },
   {
     "record_id": "M116-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M116",
     "space_name": "Nurse Station M116",
     "zone": "M-Wing Classrooms & Labs",
@@ -1899,7 +1899,7 @@
   },
   {
     "record_id": "M116-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M116",
     "space_name": "Nurse Station M116",
     "zone": "M-Wing Classrooms & Labs",
@@ -1912,7 +1912,7 @@
   },
   {
     "record_id": "M117-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M117",
     "space_name": "Isolation Room M117",
     "zone": "M-Wing Classrooms & Labs",
@@ -1925,7 +1925,7 @@
   },
   {
     "record_id": "M117-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M117",
     "space_name": "Isolation Room M117",
     "zone": "M-Wing Classrooms & Labs",
@@ -1938,7 +1938,7 @@
   },
   {
     "record_id": "M117-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M117",
     "space_name": "Isolation Room M117",
     "zone": "M-Wing Classrooms & Labs",
@@ -1951,7 +1951,7 @@
   },
   {
     "record_id": "M117-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M117",
     "space_name": "Isolation Room M117",
     "zone": "M-Wing Classrooms & Labs",
@@ -1964,7 +1964,7 @@
   },
   {
     "record_id": "M117-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M117",
     "space_name": "Isolation Room M117",
     "zone": "M-Wing Classrooms & Labs",
@@ -1977,7 +1977,7 @@
   },
   {
     "record_id": "M117-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M117",
     "space_name": "Isolation Room M117",
     "zone": "M-Wing Classrooms & Labs",
@@ -1990,7 +1990,7 @@
   },
   {
     "record_id": "M117-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M117",
     "space_name": "Isolation Room M117",
     "zone": "M-Wing Classrooms & Labs",
@@ -2003,7 +2003,7 @@
   },
   {
     "record_id": "M114-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M114",
     "space_name": "College Counseling M114",
     "zone": "M-Wing Classrooms & Labs",
@@ -2016,7 +2016,7 @@
   },
   {
     "record_id": "M114-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M114",
     "space_name": "College Counseling M114",
     "zone": "M-Wing Classrooms & Labs",
@@ -2029,7 +2029,7 @@
   },
   {
     "record_id": "M114-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M114",
     "space_name": "College Counseling M114",
     "zone": "M-Wing Classrooms & Labs",
@@ -2042,7 +2042,7 @@
   },
   {
     "record_id": "M114-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M114",
     "space_name": "College Counseling M114",
     "zone": "M-Wing Classrooms & Labs",
@@ -2055,7 +2055,7 @@
   },
   {
     "record_id": "M114-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M114",
     "space_name": "College Counseling M114",
     "zone": "M-Wing Classrooms & Labs",
@@ -2068,7 +2068,7 @@
   },
   {
     "record_id": "M114-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M114",
     "space_name": "College Counseling M114",
     "zone": "M-Wing Classrooms & Labs",
@@ -2081,7 +2081,7 @@
   },
   {
     "record_id": "M114-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M114",
     "space_name": "College Counseling M114",
     "zone": "M-Wing Classrooms & Labs",
@@ -2094,7 +2094,7 @@
   },
   {
     "record_id": "M118-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M118",
     "space_name": "General Classroom M118",
     "zone": "M-Wing Classrooms & Labs",
@@ -2107,7 +2107,7 @@
   },
   {
     "record_id": "M118-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M118",
     "space_name": "General Classroom M118",
     "zone": "M-Wing Classrooms & Labs",
@@ -2120,7 +2120,7 @@
   },
   {
     "record_id": "M118-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M118",
     "space_name": "General Classroom M118",
     "zone": "M-Wing Classrooms & Labs",
@@ -2133,7 +2133,7 @@
   },
   {
     "record_id": "M118-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M118",
     "space_name": "General Classroom M118",
     "zone": "M-Wing Classrooms & Labs",
@@ -2146,7 +2146,7 @@
   },
   {
     "record_id": "M118-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M118",
     "space_name": "General Classroom M118",
     "zone": "M-Wing Classrooms & Labs",
@@ -2159,7 +2159,7 @@
   },
   {
     "record_id": "M118-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M118",
     "space_name": "General Classroom M118",
     "zone": "M-Wing Classrooms & Labs",
@@ -2172,7 +2172,7 @@
   },
   {
     "record_id": "M118-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M118",
     "space_name": "General Classroom M118",
     "zone": "M-Wing Classrooms & Labs",
@@ -2185,7 +2185,7 @@
   },
   {
     "record_id": "A114-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A114",
     "space_name": "Campus Dining Hall A114",
     "zone": "Dining & Arena",
@@ -2198,7 +2198,7 @@
   },
   {
     "record_id": "A114-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A114",
     "space_name": "Campus Dining Hall A114",
     "zone": "Dining & Arena",
@@ -2211,7 +2211,7 @@
   },
   {
     "record_id": "A114-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A114",
     "space_name": "Campus Dining Hall A114",
     "zone": "Dining & Arena",
@@ -2224,7 +2224,7 @@
   },
   {
     "record_id": "A114-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A114",
     "space_name": "Campus Dining Hall A114",
     "zone": "Dining & Arena",
@@ -2237,7 +2237,7 @@
   },
   {
     "record_id": "A114-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A114",
     "space_name": "Campus Dining Hall A114",
     "zone": "Dining & Arena",
@@ -2250,7 +2250,7 @@
   },
   {
     "record_id": "A114-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A114",
     "space_name": "Campus Dining Hall A114",
     "zone": "Dining & Arena",
@@ -2263,7 +2263,7 @@
   },
   {
     "record_id": "A114-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A114",
     "space_name": "Campus Dining Hall A114",
     "zone": "Dining & Arena",
@@ -2276,7 +2276,7 @@
   },
   {
     "record_id": "A115-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A115",
     "space_name": "Dining Lounge A115",
     "zone": "Dining & Arena",
@@ -2289,7 +2289,7 @@
   },
   {
     "record_id": "A115-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A115",
     "space_name": "Dining Lounge A115",
     "zone": "Dining & Arena",
@@ -2302,7 +2302,7 @@
   },
   {
     "record_id": "A115-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A115",
     "space_name": "Dining Lounge A115",
     "zone": "Dining & Arena",
@@ -2315,7 +2315,7 @@
   },
   {
     "record_id": "A115-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A115",
     "space_name": "Dining Lounge A115",
     "zone": "Dining & Arena",
@@ -2328,7 +2328,7 @@
   },
   {
     "record_id": "A115-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A115",
     "space_name": "Dining Lounge A115",
     "zone": "Dining & Arena",
@@ -2341,7 +2341,7 @@
   },
   {
     "record_id": "A115-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A115",
     "space_name": "Dining Lounge A115",
     "zone": "Dining & Arena",
@@ -2354,7 +2354,7 @@
   },
   {
     "record_id": "A115-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A115",
     "space_name": "Dining Lounge A115",
     "zone": "Dining & Arena",
@@ -2367,7 +2367,7 @@
   },
   {
     "record_id": "A217-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A217",
     "space_name": "Multi-Purpose Hall A217",
     "zone": "Dining & Arena",
@@ -2380,7 +2380,7 @@
   },
   {
     "record_id": "A217-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A217",
     "space_name": "Multi-Purpose Hall A217",
     "zone": "Dining & Arena",
@@ -2393,7 +2393,7 @@
   },
   {
     "record_id": "A217-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A217",
     "space_name": "Multi-Purpose Hall A217",
     "zone": "Dining & Arena",
@@ -2406,7 +2406,7 @@
   },
   {
     "record_id": "A217-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A217",
     "space_name": "Multi-Purpose Hall A217",
     "zone": "Dining & Arena",
@@ -2419,7 +2419,7 @@
   },
   {
     "record_id": "A217-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A217",
     "space_name": "Multi-Purpose Hall A217",
     "zone": "Dining & Arena",
@@ -2432,7 +2432,7 @@
   },
   {
     "record_id": "A217-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A217",
     "space_name": "Multi-Purpose Hall A217",
     "zone": "Dining & Arena",
@@ -2445,7 +2445,7 @@
   },
   {
     "record_id": "A217-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A217",
     "space_name": "Multi-Purpose Hall A217",
     "zone": "Dining & Arena",
@@ -2458,7 +2458,7 @@
   },
   {
     "record_id": "THEATER-01-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "THEATER-01",
     "space_name": "Black Box Little Theater",
     "zone": "Dining & Arena",
@@ -2471,7 +2471,7 @@
   },
   {
     "record_id": "THEATER-01-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "THEATER-01",
     "space_name": "Black Box Little Theater",
     "zone": "Dining & Arena",
@@ -2484,7 +2484,7 @@
   },
   {
     "record_id": "THEATER-01-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "THEATER-01",
     "space_name": "Black Box Little Theater",
     "zone": "Dining & Arena",
@@ -2497,7 +2497,7 @@
   },
   {
     "record_id": "THEATER-01-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "THEATER-01",
     "space_name": "Black Box Little Theater",
     "zone": "Dining & Arena",
@@ -2510,7 +2510,7 @@
   },
   {
     "record_id": "THEATER-01-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "THEATER-01",
     "space_name": "Black Box Little Theater",
     "zone": "Dining & Arena",
@@ -2523,7 +2523,7 @@
   },
   {
     "record_id": "THEATER-01-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "THEATER-01",
     "space_name": "Black Box Little Theater",
     "zone": "Dining & Arena",
@@ -2536,7 +2536,7 @@
   },
   {
     "record_id": "THEATER-01-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "THEATER-01",
     "space_name": "Black Box Little Theater",
     "zone": "Dining & Arena",
@@ -2549,7 +2549,7 @@
   },
   {
     "record_id": "A111-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A111",
     "space_name": "Primary STEAM Classroom A111",
     "zone": "Studios & Labs",
@@ -2562,7 +2562,7 @@
   },
   {
     "record_id": "A111-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A111",
     "space_name": "Primary STEAM Classroom A111",
     "zone": "Studios & Labs",
@@ -2575,7 +2575,7 @@
   },
   {
     "record_id": "A111-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A111",
     "space_name": "Primary STEAM Classroom A111",
     "zone": "Studios & Labs",
@@ -2588,7 +2588,7 @@
   },
   {
     "record_id": "A111-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A111",
     "space_name": "Primary STEAM Classroom A111",
     "zone": "Studios & Labs",
@@ -2601,7 +2601,7 @@
   },
   {
     "record_id": "A111-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A111",
     "space_name": "Primary STEAM Classroom A111",
     "zone": "Studios & Labs",
@@ -2614,7 +2614,7 @@
   },
   {
     "record_id": "A111-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A111",
     "space_name": "Primary STEAM Classroom A111",
     "zone": "Studios & Labs",
@@ -2627,7 +2627,7 @@
   },
   {
     "record_id": "A111-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A111",
     "space_name": "Primary STEAM Classroom A111",
     "zone": "Studios & Labs",
@@ -2640,7 +2640,7 @@
   },
   {
     "record_id": "A112-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A112",
     "space_name": "Art Studio A112",
     "zone": "Studios & Labs",
@@ -2653,7 +2653,7 @@
   },
   {
     "record_id": "A112-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A112",
     "space_name": "Art Studio A112",
     "zone": "Studios & Labs",
@@ -2666,7 +2666,7 @@
   },
   {
     "record_id": "A112-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A112",
     "space_name": "Art Studio A112",
     "zone": "Studios & Labs",
@@ -2679,7 +2679,7 @@
   },
   {
     "record_id": "A112-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A112",
     "space_name": "Art Studio A112",
     "zone": "Studios & Labs",
@@ -2692,7 +2692,7 @@
   },
   {
     "record_id": "A112-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A112",
     "space_name": "Art Studio A112",
     "zone": "Studios & Labs",
@@ -2705,7 +2705,7 @@
   },
   {
     "record_id": "A112-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A112",
     "space_name": "Art Studio A112",
     "zone": "Studios & Labs",
@@ -2718,7 +2718,7 @@
   },
   {
     "record_id": "A112-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A112",
     "space_name": "Art Studio A112",
     "zone": "Studios & Labs",
@@ -2731,7 +2731,7 @@
   },
   {
     "record_id": "A221-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A221",
     "space_name": "Primary Library A221",
     "zone": "Library & Study",
@@ -2744,7 +2744,7 @@
   },
   {
     "record_id": "A221-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A221",
     "space_name": "Primary Library A221",
     "zone": "Library & Study",
@@ -2757,7 +2757,7 @@
   },
   {
     "record_id": "A221-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A221",
     "space_name": "Primary Library A221",
     "zone": "Library & Study",
@@ -2770,7 +2770,7 @@
   },
   {
     "record_id": "A221-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A221",
     "space_name": "Primary Library A221",
     "zone": "Library & Study",
@@ -2783,7 +2783,7 @@
   },
   {
     "record_id": "A221-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A221",
     "space_name": "Primary Library A221",
     "zone": "Library & Study",
@@ -2796,7 +2796,7 @@
   },
   {
     "record_id": "A221-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A221",
     "space_name": "Primary Library A221",
     "zone": "Library & Study",
@@ -2809,7 +2809,7 @@
   },
   {
     "record_id": "A221-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A221",
     "space_name": "Primary Library A221",
     "zone": "Library & Study",
@@ -2822,7 +2822,7 @@
   },
   {
     "record_id": "A222-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A222",
     "space_name": "Culinary Arts A222",
     "zone": "Studios & Labs",
@@ -2835,7 +2835,7 @@
   },
   {
     "record_id": "A222-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A222",
     "space_name": "Culinary Arts A222",
     "zone": "Studios & Labs",
@@ -2848,7 +2848,7 @@
   },
   {
     "record_id": "A222-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A222",
     "space_name": "Culinary Arts A222",
     "zone": "Studios & Labs",
@@ -2861,7 +2861,7 @@
   },
   {
     "record_id": "A222-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A222",
     "space_name": "Culinary Arts A222",
     "zone": "Studios & Labs",
@@ -2874,7 +2874,7 @@
   },
   {
     "record_id": "A222-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A222",
     "space_name": "Culinary Arts A222",
     "zone": "Studios & Labs",
@@ -2887,7 +2887,7 @@
   },
   {
     "record_id": "A222-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A222",
     "space_name": "Culinary Arts A222",
     "zone": "Studios & Labs",
@@ -2900,7 +2900,7 @@
   },
   {
     "record_id": "A222-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A222",
     "space_name": "Culinary Arts A222",
     "zone": "Studios & Labs",
@@ -2913,7 +2913,7 @@
   },
   {
     "record_id": "A226-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A226",
     "space_name": "Biology Lab A226",
     "zone": "Studios & Labs",
@@ -2926,7 +2926,7 @@
   },
   {
     "record_id": "A226-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A226",
     "space_name": "Biology Lab A226",
     "zone": "Studios & Labs",
@@ -2939,7 +2939,7 @@
   },
   {
     "record_id": "A226-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A226",
     "space_name": "Biology Lab A226",
     "zone": "Studios & Labs",
@@ -2952,7 +2952,7 @@
   },
   {
     "record_id": "A226-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A226",
     "space_name": "Biology Lab A226",
     "zone": "Studios & Labs",
@@ -2965,7 +2965,7 @@
   },
   {
     "record_id": "A226-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A226",
     "space_name": "Biology Lab A226",
     "zone": "Studios & Labs",
@@ -2978,7 +2978,7 @@
   },
   {
     "record_id": "A226-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A226",
     "space_name": "Biology Lab A226",
     "zone": "Studios & Labs",
@@ -2991,7 +2991,7 @@
   },
   {
     "record_id": "A226-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A226",
     "space_name": "Biology Lab A226",
     "zone": "Studios & Labs",
@@ -3004,7 +3004,7 @@
   },
   {
     "record_id": "A227-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A227",
     "space_name": "Chemistry Lab A227",
     "zone": "Studios & Labs",
@@ -3017,7 +3017,7 @@
   },
   {
     "record_id": "A227-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A227",
     "space_name": "Chemistry Lab A227",
     "zone": "Studios & Labs",
@@ -3030,7 +3030,7 @@
   },
   {
     "record_id": "A227-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A227",
     "space_name": "Chemistry Lab A227",
     "zone": "Studios & Labs",
@@ -3043,7 +3043,7 @@
   },
   {
     "record_id": "A227-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A227",
     "space_name": "Chemistry Lab A227",
     "zone": "Studios & Labs",
@@ -3056,7 +3056,7 @@
   },
   {
     "record_id": "A227-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A227",
     "space_name": "Chemistry Lab A227",
     "zone": "Studios & Labs",
@@ -3069,7 +3069,7 @@
   },
   {
     "record_id": "A227-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A227",
     "space_name": "Chemistry Lab A227",
     "zone": "Studios & Labs",
@@ -3082,7 +3082,7 @@
   },
   {
     "record_id": "A227-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A227",
     "space_name": "Chemistry Lab A227",
     "zone": "Studios & Labs",
@@ -3095,7 +3095,7 @@
   },
   {
     "record_id": "INNOVATION-01-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "INNOVATION-01",
     "space_name": "Innovation Zone",
     "zone": "Studios & Labs",
@@ -3108,7 +3108,7 @@
   },
   {
     "record_id": "INNOVATION-01-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "INNOVATION-01",
     "space_name": "Innovation Zone",
     "zone": "Studios & Labs",
@@ -3121,7 +3121,7 @@
   },
   {
     "record_id": "INNOVATION-01-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "INNOVATION-01",
     "space_name": "Innovation Zone",
     "zone": "Studios & Labs",
@@ -3134,7 +3134,7 @@
   },
   {
     "record_id": "INNOVATION-01-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "INNOVATION-01",
     "space_name": "Innovation Zone",
     "zone": "Studios & Labs",
@@ -3147,7 +3147,7 @@
   },
   {
     "record_id": "INNOVATION-01-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "INNOVATION-01",
     "space_name": "Innovation Zone",
     "zone": "Studios & Labs",
@@ -3160,7 +3160,7 @@
   },
   {
     "record_id": "INNOVATION-01-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "INNOVATION-01",
     "space_name": "Innovation Zone",
     "zone": "Studios & Labs",
@@ -3173,7 +3173,7 @@
   },
   {
     "record_id": "INNOVATION-01-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "INNOVATION-01",
     "space_name": "Innovation Zone",
     "zone": "Studios & Labs",
@@ -3186,7 +3186,7 @@
   },
   {
     "record_id": "TEA-ROOM-01-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "TEA-ROOM-01",
     "space_name": "Tea Room Lounge",
     "zone": "Dining & Arena",
@@ -3199,7 +3199,7 @@
   },
   {
     "record_id": "TEA-ROOM-01-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "TEA-ROOM-01",
     "space_name": "Tea Room Lounge",
     "zone": "Dining & Arena",
@@ -3212,7 +3212,7 @@
   },
   {
     "record_id": "TEA-ROOM-01-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "TEA-ROOM-01",
     "space_name": "Tea Room Lounge",
     "zone": "Dining & Arena",
@@ -3225,7 +3225,7 @@
   },
   {
     "record_id": "TEA-ROOM-01-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "TEA-ROOM-01",
     "space_name": "Tea Room Lounge",
     "zone": "Dining & Arena",
@@ -3238,7 +3238,7 @@
   },
   {
     "record_id": "TEA-ROOM-01-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "TEA-ROOM-01",
     "space_name": "Tea Room Lounge",
     "zone": "Dining & Arena",
@@ -3251,7 +3251,7 @@
   },
   {
     "record_id": "TEA-ROOM-01-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "TEA-ROOM-01",
     "space_name": "Tea Room Lounge",
     "zone": "Dining & Arena",
@@ -3264,7 +3264,7 @@
   },
   {
     "record_id": "TEA-ROOM-01-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "TEA-ROOM-01",
     "space_name": "Tea Room Lounge",
     "zone": "Dining & Arena",
@@ -3277,7 +3277,7 @@
   },
   {
     "record_id": "A100-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A100",
     "space_name": "A100",
     "zone": "Offices & Support",
@@ -3290,7 +3290,7 @@
   },
   {
     "record_id": "A100-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A100",
     "space_name": "A100",
     "zone": "Offices & Support",
@@ -3303,7 +3303,7 @@
   },
   {
     "record_id": "A100-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A100",
     "space_name": "A100",
     "zone": "Offices & Support",
@@ -3316,7 +3316,7 @@
   },
   {
     "record_id": "A100-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A100",
     "space_name": "A100",
     "zone": "Offices & Support",
@@ -3329,7 +3329,7 @@
   },
   {
     "record_id": "A100-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A100",
     "space_name": "A100",
     "zone": "Offices & Support",
@@ -3342,7 +3342,7 @@
   },
   {
     "record_id": "A100-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A100",
     "space_name": "A100",
     "zone": "Offices & Support",
@@ -3355,7 +3355,7 @@
   },
   {
     "record_id": "A100-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A100",
     "space_name": "A100",
     "zone": "Offices & Support",
@@ -3368,7 +3368,7 @@
   },
   {
     "record_id": "A101-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A101",
     "space_name": "A101",
     "zone": "A-Wing Classrooms",
@@ -3381,7 +3381,7 @@
   },
   {
     "record_id": "A101-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A101",
     "space_name": "A101",
     "zone": "A-Wing Classrooms",
@@ -3394,7 +3394,7 @@
   },
   {
     "record_id": "A101-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A101",
     "space_name": "A101",
     "zone": "A-Wing Classrooms",
@@ -3407,7 +3407,7 @@
   },
   {
     "record_id": "A101-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A101",
     "space_name": "A101",
     "zone": "A-Wing Classrooms",
@@ -3420,7 +3420,7 @@
   },
   {
     "record_id": "A101-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A101",
     "space_name": "A101",
     "zone": "A-Wing Classrooms",
@@ -3433,7 +3433,7 @@
   },
   {
     "record_id": "A101-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A101",
     "space_name": "A101",
     "zone": "A-Wing Classrooms",
@@ -3446,7 +3446,7 @@
   },
   {
     "record_id": "A101-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A101",
     "space_name": "A101",
     "zone": "A-Wing Classrooms",
@@ -3459,7 +3459,7 @@
   },
   {
     "record_id": "A102-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A102",
     "space_name": "A102",
     "zone": "A-Wing Classrooms",
@@ -3472,7 +3472,7 @@
   },
   {
     "record_id": "A102-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A102",
     "space_name": "A102",
     "zone": "A-Wing Classrooms",
@@ -3485,7 +3485,7 @@
   },
   {
     "record_id": "A102-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A102",
     "space_name": "A102",
     "zone": "A-Wing Classrooms",
@@ -3498,7 +3498,7 @@
   },
   {
     "record_id": "A102-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A102",
     "space_name": "A102",
     "zone": "A-Wing Classrooms",
@@ -3511,7 +3511,7 @@
   },
   {
     "record_id": "A102-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A102",
     "space_name": "A102",
     "zone": "A-Wing Classrooms",
@@ -3524,7 +3524,7 @@
   },
   {
     "record_id": "A102-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A102",
     "space_name": "A102",
     "zone": "A-Wing Classrooms",
@@ -3537,7 +3537,7 @@
   },
   {
     "record_id": "A102-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A102",
     "space_name": "A102",
     "zone": "A-Wing Classrooms",
@@ -3550,7 +3550,7 @@
   },
   {
     "record_id": "A103-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A103",
     "space_name": "A103",
     "zone": "Offices & Support",
@@ -3563,7 +3563,7 @@
   },
   {
     "record_id": "A103-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A103",
     "space_name": "A103",
     "zone": "Offices & Support",
@@ -3576,7 +3576,7 @@
   },
   {
     "record_id": "A103-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A103",
     "space_name": "A103",
     "zone": "Offices & Support",
@@ -3589,7 +3589,7 @@
   },
   {
     "record_id": "A103-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A103",
     "space_name": "A103",
     "zone": "Offices & Support",
@@ -3602,7 +3602,7 @@
   },
   {
     "record_id": "A103-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A103",
     "space_name": "A103",
     "zone": "Offices & Support",
@@ -3615,7 +3615,7 @@
   },
   {
     "record_id": "A103-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A103",
     "space_name": "A103",
     "zone": "Offices & Support",
@@ -3628,7 +3628,7 @@
   },
   {
     "record_id": "A103-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A103",
     "space_name": "A103",
     "zone": "Offices & Support",
@@ -3641,7 +3641,7 @@
   },
   {
     "record_id": "A105-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A105",
     "space_name": "A105",
     "zone": "Dining & Arena",
@@ -3654,7 +3654,7 @@
   },
   {
     "record_id": "A105-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A105",
     "space_name": "A105",
     "zone": "Dining & Arena",
@@ -3667,7 +3667,7 @@
   },
   {
     "record_id": "A105-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A105",
     "space_name": "A105",
     "zone": "Dining & Arena",
@@ -3680,7 +3680,7 @@
   },
   {
     "record_id": "A105-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A105",
     "space_name": "A105",
     "zone": "Dining & Arena",
@@ -3693,7 +3693,7 @@
   },
   {
     "record_id": "A105-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A105",
     "space_name": "A105",
     "zone": "Dining & Arena",
@@ -3706,7 +3706,7 @@
   },
   {
     "record_id": "A105-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A105",
     "space_name": "A105",
     "zone": "Dining & Arena",
@@ -3719,7 +3719,7 @@
   },
   {
     "record_id": "A105-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A105",
     "space_name": "A105",
     "zone": "Dining & Arena",
@@ -3732,7 +3732,7 @@
   },
   {
     "record_id": "A113-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A113",
     "space_name": "A113",
     "zone": "Studios & Labs",
@@ -3745,7 +3745,7 @@
   },
   {
     "record_id": "A113-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A113",
     "space_name": "A113",
     "zone": "Studios & Labs",
@@ -3758,7 +3758,7 @@
   },
   {
     "record_id": "A113-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A113",
     "space_name": "A113",
     "zone": "Studios & Labs",
@@ -3771,7 +3771,7 @@
   },
   {
     "record_id": "A113-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A113",
     "space_name": "A113",
     "zone": "Studios & Labs",
@@ -3784,7 +3784,7 @@
   },
   {
     "record_id": "A113-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A113",
     "space_name": "A113",
     "zone": "Studios & Labs",
@@ -3797,7 +3797,7 @@
   },
   {
     "record_id": "A113-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A113",
     "space_name": "A113",
     "zone": "Studios & Labs",
@@ -3810,7 +3810,7 @@
   },
   {
     "record_id": "A113-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A113",
     "space_name": "A113",
     "zone": "Studios & Labs",
@@ -3823,7 +3823,7 @@
   },
   {
     "record_id": "A201-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A201",
     "space_name": "A201",
     "zone": "Offices & Support",
@@ -3836,7 +3836,7 @@
   },
   {
     "record_id": "A201-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A201",
     "space_name": "A201",
     "zone": "Offices & Support",
@@ -3849,7 +3849,7 @@
   },
   {
     "record_id": "A201-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A201",
     "space_name": "A201",
     "zone": "Offices & Support",
@@ -3862,7 +3862,7 @@
   },
   {
     "record_id": "A201-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A201",
     "space_name": "A201",
     "zone": "Offices & Support",
@@ -3875,7 +3875,7 @@
   },
   {
     "record_id": "A201-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A201",
     "space_name": "A201",
     "zone": "Offices & Support",
@@ -3888,7 +3888,7 @@
   },
   {
     "record_id": "A201-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A201",
     "space_name": "A201",
     "zone": "Offices & Support",
@@ -3901,7 +3901,7 @@
   },
   {
     "record_id": "A201-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A201",
     "space_name": "A201",
     "zone": "Offices & Support",
@@ -3914,7 +3914,7 @@
   },
   {
     "record_id": "A202-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A202",
     "space_name": "A202",
     "zone": "A-Wing Classrooms",
@@ -3927,7 +3927,7 @@
   },
   {
     "record_id": "A202-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A202",
     "space_name": "A202",
     "zone": "A-Wing Classrooms",
@@ -3940,7 +3940,7 @@
   },
   {
     "record_id": "A202-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A202",
     "space_name": "A202",
     "zone": "A-Wing Classrooms",
@@ -3953,7 +3953,7 @@
   },
   {
     "record_id": "A202-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A202",
     "space_name": "A202",
     "zone": "A-Wing Classrooms",
@@ -3966,7 +3966,7 @@
   },
   {
     "record_id": "A202-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A202",
     "space_name": "A202",
     "zone": "A-Wing Classrooms",
@@ -3979,7 +3979,7 @@
   },
   {
     "record_id": "A202-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A202",
     "space_name": "A202",
     "zone": "A-Wing Classrooms",
@@ -3992,7 +3992,7 @@
   },
   {
     "record_id": "A202-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A202",
     "space_name": "A202",
     "zone": "A-Wing Classrooms",
@@ -4005,7 +4005,7 @@
   },
   {
     "record_id": "A203-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A203",
     "space_name": "A203",
     "zone": "A-Wing Classrooms",
@@ -4018,7 +4018,7 @@
   },
   {
     "record_id": "A203-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A203",
     "space_name": "A203",
     "zone": "A-Wing Classrooms",
@@ -4031,7 +4031,7 @@
   },
   {
     "record_id": "A203-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A203",
     "space_name": "A203",
     "zone": "A-Wing Classrooms",
@@ -4044,7 +4044,7 @@
   },
   {
     "record_id": "A203-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A203",
     "space_name": "A203",
     "zone": "A-Wing Classrooms",
@@ -4057,7 +4057,7 @@
   },
   {
     "record_id": "A203-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A203",
     "space_name": "A203",
     "zone": "A-Wing Classrooms",
@@ -4070,7 +4070,7 @@
   },
   {
     "record_id": "A203-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A203",
     "space_name": "A203",
     "zone": "A-Wing Classrooms",
@@ -4083,7 +4083,7 @@
   },
   {
     "record_id": "A203-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A203",
     "space_name": "A203",
     "zone": "A-Wing Classrooms",
@@ -4096,7 +4096,7 @@
   },
   {
     "record_id": "A204-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A204",
     "space_name": "A204",
     "zone": "A-Wing Classrooms",
@@ -4109,7 +4109,7 @@
   },
   {
     "record_id": "A204-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A204",
     "space_name": "A204",
     "zone": "A-Wing Classrooms",
@@ -4122,7 +4122,7 @@
   },
   {
     "record_id": "A204-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A204",
     "space_name": "A204",
     "zone": "A-Wing Classrooms",
@@ -4135,7 +4135,7 @@
   },
   {
     "record_id": "A204-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A204",
     "space_name": "A204",
     "zone": "A-Wing Classrooms",
@@ -4148,7 +4148,7 @@
   },
   {
     "record_id": "A204-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A204",
     "space_name": "A204",
     "zone": "A-Wing Classrooms",
@@ -4161,7 +4161,7 @@
   },
   {
     "record_id": "A204-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A204",
     "space_name": "A204",
     "zone": "A-Wing Classrooms",
@@ -4174,7 +4174,7 @@
   },
   {
     "record_id": "A204-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A204",
     "space_name": "A204",
     "zone": "A-Wing Classrooms",
@@ -4187,7 +4187,7 @@
   },
   {
     "record_id": "A205-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A205",
     "space_name": "A205",
     "zone": "Offices & Support",
@@ -4200,7 +4200,7 @@
   },
   {
     "record_id": "A205-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A205",
     "space_name": "A205",
     "zone": "Offices & Support",
@@ -4213,7 +4213,7 @@
   },
   {
     "record_id": "A205-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A205",
     "space_name": "A205",
     "zone": "Offices & Support",
@@ -4226,7 +4226,7 @@
   },
   {
     "record_id": "A205-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A205",
     "space_name": "A205",
     "zone": "Offices & Support",
@@ -4239,7 +4239,7 @@
   },
   {
     "record_id": "A205-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A205",
     "space_name": "A205",
     "zone": "Offices & Support",
@@ -4252,7 +4252,7 @@
   },
   {
     "record_id": "A205-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A205",
     "space_name": "A205",
     "zone": "Offices & Support",
@@ -4265,7 +4265,7 @@
   },
   {
     "record_id": "A205-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A205",
     "space_name": "A205",
     "zone": "Offices & Support",
@@ -4278,7 +4278,7 @@
   },
   {
     "record_id": "A206-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A206",
     "space_name": "A206",
     "zone": "Offices & Support",
@@ -4291,7 +4291,7 @@
   },
   {
     "record_id": "A206-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A206",
     "space_name": "A206",
     "zone": "Offices & Support",
@@ -4304,7 +4304,7 @@
   },
   {
     "record_id": "A206-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A206",
     "space_name": "A206",
     "zone": "Offices & Support",
@@ -4317,7 +4317,7 @@
   },
   {
     "record_id": "A206-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A206",
     "space_name": "A206",
     "zone": "Offices & Support",
@@ -4330,7 +4330,7 @@
   },
   {
     "record_id": "A206-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A206",
     "space_name": "A206",
     "zone": "Offices & Support",
@@ -4343,7 +4343,7 @@
   },
   {
     "record_id": "A206-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A206",
     "space_name": "A206",
     "zone": "Offices & Support",
@@ -4356,7 +4356,7 @@
   },
   {
     "record_id": "A206-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A206",
     "space_name": "A206",
     "zone": "Offices & Support",
@@ -4369,7 +4369,7 @@
   },
   {
     "record_id": "A207-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A207",
     "space_name": "A207",
     "zone": "Offices & Support",
@@ -4382,7 +4382,7 @@
   },
   {
     "record_id": "A207-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A207",
     "space_name": "A207",
     "zone": "Offices & Support",
@@ -4395,7 +4395,7 @@
   },
   {
     "record_id": "A207-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A207",
     "space_name": "A207",
     "zone": "Offices & Support",
@@ -4408,7 +4408,7 @@
   },
   {
     "record_id": "A207-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A207",
     "space_name": "A207",
     "zone": "Offices & Support",
@@ -4421,7 +4421,7 @@
   },
   {
     "record_id": "A207-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A207",
     "space_name": "A207",
     "zone": "Offices & Support",
@@ -4434,7 +4434,7 @@
   },
   {
     "record_id": "A207-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A207",
     "space_name": "A207",
     "zone": "Offices & Support",
@@ -4447,7 +4447,7 @@
   },
   {
     "record_id": "A207-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A207",
     "space_name": "A207",
     "zone": "Offices & Support",
@@ -4460,7 +4460,7 @@
   },
   {
     "record_id": "A208-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A208",
     "space_name": "A208",
     "zone": "Offices & Support",
@@ -4473,7 +4473,7 @@
   },
   {
     "record_id": "A208-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A208",
     "space_name": "A208",
     "zone": "Offices & Support",
@@ -4486,7 +4486,7 @@
   },
   {
     "record_id": "A208-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A208",
     "space_name": "A208",
     "zone": "Offices & Support",
@@ -4499,7 +4499,7 @@
   },
   {
     "record_id": "A208-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A208",
     "space_name": "A208",
     "zone": "Offices & Support",
@@ -4512,7 +4512,7 @@
   },
   {
     "record_id": "A208-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A208",
     "space_name": "A208",
     "zone": "Offices & Support",
@@ -4525,7 +4525,7 @@
   },
   {
     "record_id": "A208-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A208",
     "space_name": "A208",
     "zone": "Offices & Support",
@@ -4538,7 +4538,7 @@
   },
   {
     "record_id": "A208-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A208",
     "space_name": "A208",
     "zone": "Offices & Support",
@@ -4551,7 +4551,7 @@
   },
   {
     "record_id": "A209-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A209",
     "space_name": "A209",
     "zone": "Offices & Support",
@@ -4564,7 +4564,7 @@
   },
   {
     "record_id": "A209-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A209",
     "space_name": "A209",
     "zone": "Offices & Support",
@@ -4577,7 +4577,7 @@
   },
   {
     "record_id": "A209-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A209",
     "space_name": "A209",
     "zone": "Offices & Support",
@@ -4590,7 +4590,7 @@
   },
   {
     "record_id": "A209-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A209",
     "space_name": "A209",
     "zone": "Offices & Support",
@@ -4603,7 +4603,7 @@
   },
   {
     "record_id": "A209-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A209",
     "space_name": "A209",
     "zone": "Offices & Support",
@@ -4616,7 +4616,7 @@
   },
   {
     "record_id": "A209-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A209",
     "space_name": "A209",
     "zone": "Offices & Support",
@@ -4629,7 +4629,7 @@
   },
   {
     "record_id": "A209-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A209",
     "space_name": "A209",
     "zone": "Offices & Support",
@@ -4642,7 +4642,7 @@
   },
   {
     "record_id": "A210-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A210",
     "space_name": "A210",
     "zone": "A-Wing Classrooms",
@@ -4655,7 +4655,7 @@
   },
   {
     "record_id": "A210-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A210",
     "space_name": "A210",
     "zone": "A-Wing Classrooms",
@@ -4668,7 +4668,7 @@
   },
   {
     "record_id": "A210-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A210",
     "space_name": "A210",
     "zone": "A-Wing Classrooms",
@@ -4681,7 +4681,7 @@
   },
   {
     "record_id": "A210-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A210",
     "space_name": "A210",
     "zone": "A-Wing Classrooms",
@@ -4694,7 +4694,7 @@
   },
   {
     "record_id": "A210-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A210",
     "space_name": "A210",
     "zone": "A-Wing Classrooms",
@@ -4707,7 +4707,7 @@
   },
   {
     "record_id": "A210-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A210",
     "space_name": "A210",
     "zone": "A-Wing Classrooms",
@@ -4720,7 +4720,7 @@
   },
   {
     "record_id": "A210-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A210",
     "space_name": "A210",
     "zone": "A-Wing Classrooms",
@@ -4733,7 +4733,7 @@
   },
   {
     "record_id": "A211-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A211",
     "space_name": "A211",
     "zone": "A-Wing Classrooms",
@@ -4746,7 +4746,7 @@
   },
   {
     "record_id": "A211-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A211",
     "space_name": "A211",
     "zone": "A-Wing Classrooms",
@@ -4759,7 +4759,7 @@
   },
   {
     "record_id": "A211-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A211",
     "space_name": "A211",
     "zone": "A-Wing Classrooms",
@@ -4772,7 +4772,7 @@
   },
   {
     "record_id": "A211-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A211",
     "space_name": "A211",
     "zone": "A-Wing Classrooms",
@@ -4785,7 +4785,7 @@
   },
   {
     "record_id": "A211-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A211",
     "space_name": "A211",
     "zone": "A-Wing Classrooms",
@@ -4798,7 +4798,7 @@
   },
   {
     "record_id": "A211-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A211",
     "space_name": "A211",
     "zone": "A-Wing Classrooms",
@@ -4811,7 +4811,7 @@
   },
   {
     "record_id": "A211-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A211",
     "space_name": "A211",
     "zone": "A-Wing Classrooms",
@@ -4824,7 +4824,7 @@
   },
   {
     "record_id": "A212-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A212",
     "space_name": "A212",
     "zone": "A-Wing Classrooms",
@@ -4837,7 +4837,7 @@
   },
   {
     "record_id": "A212-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A212",
     "space_name": "A212",
     "zone": "A-Wing Classrooms",
@@ -4850,7 +4850,7 @@
   },
   {
     "record_id": "A212-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A212",
     "space_name": "A212",
     "zone": "A-Wing Classrooms",
@@ -4863,7 +4863,7 @@
   },
   {
     "record_id": "A212-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A212",
     "space_name": "A212",
     "zone": "A-Wing Classrooms",
@@ -4876,7 +4876,7 @@
   },
   {
     "record_id": "A212-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A212",
     "space_name": "A212",
     "zone": "A-Wing Classrooms",
@@ -4889,7 +4889,7 @@
   },
   {
     "record_id": "A212-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A212",
     "space_name": "A212",
     "zone": "A-Wing Classrooms",
@@ -4902,7 +4902,7 @@
   },
   {
     "record_id": "A212-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A212",
     "space_name": "A212",
     "zone": "A-Wing Classrooms",
@@ -4915,7 +4915,7 @@
   },
   {
     "record_id": "A213-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A213",
     "space_name": "A213",
     "zone": "A-Wing Classrooms",
@@ -4928,7 +4928,7 @@
   },
   {
     "record_id": "A213-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A213",
     "space_name": "A213",
     "zone": "A-Wing Classrooms",
@@ -4941,7 +4941,7 @@
   },
   {
     "record_id": "A213-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A213",
     "space_name": "A213",
     "zone": "A-Wing Classrooms",
@@ -4954,7 +4954,7 @@
   },
   {
     "record_id": "A213-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A213",
     "space_name": "A213",
     "zone": "A-Wing Classrooms",
@@ -4967,7 +4967,7 @@
   },
   {
     "record_id": "A213-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A213",
     "space_name": "A213",
     "zone": "A-Wing Classrooms",
@@ -4980,7 +4980,7 @@
   },
   {
     "record_id": "A213-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A213",
     "space_name": "A213",
     "zone": "A-Wing Classrooms",
@@ -4993,7 +4993,7 @@
   },
   {
     "record_id": "A213-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A213",
     "space_name": "A213",
     "zone": "A-Wing Classrooms",
@@ -5006,7 +5006,7 @@
   },
   {
     "record_id": "A214-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A214",
     "space_name": "A214",
     "zone": "A-Wing Classrooms",
@@ -5019,7 +5019,7 @@
   },
   {
     "record_id": "A214-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A214",
     "space_name": "A214",
     "zone": "A-Wing Classrooms",
@@ -5032,7 +5032,7 @@
   },
   {
     "record_id": "A214-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A214",
     "space_name": "A214",
     "zone": "A-Wing Classrooms",
@@ -5045,7 +5045,7 @@
   },
   {
     "record_id": "A214-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A214",
     "space_name": "A214",
     "zone": "A-Wing Classrooms",
@@ -5058,7 +5058,7 @@
   },
   {
     "record_id": "A214-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A214",
     "space_name": "A214",
     "zone": "A-Wing Classrooms",
@@ -5071,7 +5071,7 @@
   },
   {
     "record_id": "A214-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A214",
     "space_name": "A214",
     "zone": "A-Wing Classrooms",
@@ -5084,7 +5084,7 @@
   },
   {
     "record_id": "A214-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A214",
     "space_name": "A214",
     "zone": "A-Wing Classrooms",
@@ -5097,7 +5097,7 @@
   },
   {
     "record_id": "A215-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A215",
     "space_name": "A215",
     "zone": "A-Wing Classrooms",
@@ -5110,7 +5110,7 @@
   },
   {
     "record_id": "A215-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A215",
     "space_name": "A215",
     "zone": "A-Wing Classrooms",
@@ -5123,7 +5123,7 @@
   },
   {
     "record_id": "A215-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A215",
     "space_name": "A215",
     "zone": "A-Wing Classrooms",
@@ -5136,7 +5136,7 @@
   },
   {
     "record_id": "A215-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A215",
     "space_name": "A215",
     "zone": "A-Wing Classrooms",
@@ -5149,7 +5149,7 @@
   },
   {
     "record_id": "A215-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A215",
     "space_name": "A215",
     "zone": "A-Wing Classrooms",
@@ -5162,7 +5162,7 @@
   },
   {
     "record_id": "A215-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A215",
     "space_name": "A215",
     "zone": "A-Wing Classrooms",
@@ -5175,7 +5175,7 @@
   },
   {
     "record_id": "A215-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A215",
     "space_name": "A215",
     "zone": "A-Wing Classrooms",
@@ -5188,7 +5188,7 @@
   },
   {
     "record_id": "A216-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A216",
     "space_name": "A216",
     "zone": "A-Wing Classrooms",
@@ -5201,7 +5201,7 @@
   },
   {
     "record_id": "A216-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A216",
     "space_name": "A216",
     "zone": "A-Wing Classrooms",
@@ -5214,7 +5214,7 @@
   },
   {
     "record_id": "A216-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A216",
     "space_name": "A216",
     "zone": "A-Wing Classrooms",
@@ -5227,7 +5227,7 @@
   },
   {
     "record_id": "A216-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A216",
     "space_name": "A216",
     "zone": "A-Wing Classrooms",
@@ -5240,7 +5240,7 @@
   },
   {
     "record_id": "A216-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A216",
     "space_name": "A216",
     "zone": "A-Wing Classrooms",
@@ -5253,7 +5253,7 @@
   },
   {
     "record_id": "A216-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A216",
     "space_name": "A216",
     "zone": "A-Wing Classrooms",
@@ -5266,7 +5266,7 @@
   },
   {
     "record_id": "A216-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A216",
     "space_name": "A216",
     "zone": "A-Wing Classrooms",
@@ -5279,7 +5279,7 @@
   },
   {
     "record_id": "A223-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A223",
     "space_name": "A223",
     "zone": "A-Wing Classrooms",
@@ -5292,7 +5292,7 @@
   },
   {
     "record_id": "A223-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A223",
     "space_name": "A223",
     "zone": "A-Wing Classrooms",
@@ -5305,7 +5305,7 @@
   },
   {
     "record_id": "A223-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A223",
     "space_name": "A223",
     "zone": "A-Wing Classrooms",
@@ -5318,7 +5318,7 @@
   },
   {
     "record_id": "A223-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A223",
     "space_name": "A223",
     "zone": "A-Wing Classrooms",
@@ -5331,7 +5331,7 @@
   },
   {
     "record_id": "A223-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A223",
     "space_name": "A223",
     "zone": "A-Wing Classrooms",
@@ -5344,7 +5344,7 @@
   },
   {
     "record_id": "A223-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A223",
     "space_name": "A223",
     "zone": "A-Wing Classrooms",
@@ -5357,7 +5357,7 @@
   },
   {
     "record_id": "A223-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A223",
     "space_name": "A223",
     "zone": "A-Wing Classrooms",
@@ -5370,7 +5370,7 @@
   },
   {
     "record_id": "A224-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A224",
     "space_name": "A224",
     "zone": "A-Wing Classrooms",
@@ -5383,7 +5383,7 @@
   },
   {
     "record_id": "A224-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A224",
     "space_name": "A224",
     "zone": "A-Wing Classrooms",
@@ -5396,7 +5396,7 @@
   },
   {
     "record_id": "A224-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A224",
     "space_name": "A224",
     "zone": "A-Wing Classrooms",
@@ -5409,7 +5409,7 @@
   },
   {
     "record_id": "A224-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A224",
     "space_name": "A224",
     "zone": "A-Wing Classrooms",
@@ -5422,7 +5422,7 @@
   },
   {
     "record_id": "A224-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A224",
     "space_name": "A224",
     "zone": "A-Wing Classrooms",
@@ -5435,7 +5435,7 @@
   },
   {
     "record_id": "A224-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A224",
     "space_name": "A224",
     "zone": "A-Wing Classrooms",
@@ -5448,7 +5448,7 @@
   },
   {
     "record_id": "A224-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A224",
     "space_name": "A224",
     "zone": "A-Wing Classrooms",
@@ -5461,7 +5461,7 @@
   },
   {
     "record_id": "A225-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A225",
     "space_name": "A225",
     "zone": "A-Wing Classrooms",
@@ -5474,7 +5474,7 @@
   },
   {
     "record_id": "A225-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A225",
     "space_name": "A225",
     "zone": "A-Wing Classrooms",
@@ -5487,7 +5487,7 @@
   },
   {
     "record_id": "A225-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A225",
     "space_name": "A225",
     "zone": "A-Wing Classrooms",
@@ -5500,7 +5500,7 @@
   },
   {
     "record_id": "A225-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A225",
     "space_name": "A225",
     "zone": "A-Wing Classrooms",
@@ -5513,7 +5513,7 @@
   },
   {
     "record_id": "A225-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A225",
     "space_name": "A225",
     "zone": "A-Wing Classrooms",
@@ -5526,7 +5526,7 @@
   },
   {
     "record_id": "A225-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A225",
     "space_name": "A225",
     "zone": "A-Wing Classrooms",
@@ -5539,7 +5539,7 @@
   },
   {
     "record_id": "A225-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A225",
     "space_name": "A225",
     "zone": "A-Wing Classrooms",
@@ -5552,7 +5552,7 @@
   },
   {
     "record_id": "A228-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A228",
     "space_name": "A228",
     "zone": "Studios & Labs",
@@ -5565,7 +5565,7 @@
   },
   {
     "record_id": "A228-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A228",
     "space_name": "A228",
     "zone": "Studios & Labs",
@@ -5578,7 +5578,7 @@
   },
   {
     "record_id": "A228-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A228",
     "space_name": "A228",
     "zone": "Studios & Labs",
@@ -5591,7 +5591,7 @@
   },
   {
     "record_id": "A228-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A228",
     "space_name": "A228",
     "zone": "Studios & Labs",
@@ -5604,7 +5604,7 @@
   },
   {
     "record_id": "A228-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A228",
     "space_name": "A228",
     "zone": "Studios & Labs",
@@ -5617,7 +5617,7 @@
   },
   {
     "record_id": "A228-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A228",
     "space_name": "A228",
     "zone": "Studios & Labs",
@@ -5630,7 +5630,7 @@
   },
   {
     "record_id": "A228-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "A228",
     "space_name": "A228",
     "zone": "Studios & Labs",
@@ -5643,7 +5643,7 @@
   },
   {
     "record_id": "M100-1-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-1",
     "space_name": "M100-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -5656,7 +5656,7 @@
   },
   {
     "record_id": "M100-1-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-1",
     "space_name": "M100-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -5669,7 +5669,7 @@
   },
   {
     "record_id": "M100-1-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-1",
     "space_name": "M100-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -5682,7 +5682,7 @@
   },
   {
     "record_id": "M100-1-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-1",
     "space_name": "M100-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -5695,7 +5695,7 @@
   },
   {
     "record_id": "M100-1-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-1",
     "space_name": "M100-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -5708,7 +5708,7 @@
   },
   {
     "record_id": "M100-1-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-1",
     "space_name": "M100-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -5721,7 +5721,7 @@
   },
   {
     "record_id": "M100-1-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-1",
     "space_name": "M100-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -5734,7 +5734,7 @@
   },
   {
     "record_id": "M100-2-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-2",
     "space_name": "M100-2",
     "zone": "M-Wing Classrooms & Labs",
@@ -5747,7 +5747,7 @@
   },
   {
     "record_id": "M100-2-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-2",
     "space_name": "M100-2",
     "zone": "M-Wing Classrooms & Labs",
@@ -5760,7 +5760,7 @@
   },
   {
     "record_id": "M100-2-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-2",
     "space_name": "M100-2",
     "zone": "M-Wing Classrooms & Labs",
@@ -5773,7 +5773,7 @@
   },
   {
     "record_id": "M100-2-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-2",
     "space_name": "M100-2",
     "zone": "M-Wing Classrooms & Labs",
@@ -5786,7 +5786,7 @@
   },
   {
     "record_id": "M100-2-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-2",
     "space_name": "M100-2",
     "zone": "M-Wing Classrooms & Labs",
@@ -5799,7 +5799,7 @@
   },
   {
     "record_id": "M100-2-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-2",
     "space_name": "M100-2",
     "zone": "M-Wing Classrooms & Labs",
@@ -5812,7 +5812,7 @@
   },
   {
     "record_id": "M100-2-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M100-2",
     "space_name": "M100-2",
     "zone": "M-Wing Classrooms & Labs",
@@ -5825,7 +5825,7 @@
   },
   {
     "record_id": "M101-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M101",
     "space_name": "M101",
     "zone": "M-Wing Classrooms & Labs",
@@ -5838,7 +5838,7 @@
   },
   {
     "record_id": "M101-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M101",
     "space_name": "M101",
     "zone": "M-Wing Classrooms & Labs",
@@ -5851,7 +5851,7 @@
   },
   {
     "record_id": "M101-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M101",
     "space_name": "M101",
     "zone": "M-Wing Classrooms & Labs",
@@ -5864,7 +5864,7 @@
   },
   {
     "record_id": "M101-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M101",
     "space_name": "M101",
     "zone": "M-Wing Classrooms & Labs",
@@ -5877,7 +5877,7 @@
   },
   {
     "record_id": "M101-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M101",
     "space_name": "M101",
     "zone": "M-Wing Classrooms & Labs",
@@ -5890,7 +5890,7 @@
   },
   {
     "record_id": "M101-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M101",
     "space_name": "M101",
     "zone": "M-Wing Classrooms & Labs",
@@ -5903,7 +5903,7 @@
   },
   {
     "record_id": "M101-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M101",
     "space_name": "M101",
     "zone": "M-Wing Classrooms & Labs",
@@ -5916,7 +5916,7 @@
   },
   {
     "record_id": "M105-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M105",
     "space_name": "M105",
     "zone": "M-Wing Classrooms & Labs",
@@ -5929,7 +5929,7 @@
   },
   {
     "record_id": "M105-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M105",
     "space_name": "M105",
     "zone": "M-Wing Classrooms & Labs",
@@ -5942,7 +5942,7 @@
   },
   {
     "record_id": "M105-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M105",
     "space_name": "M105",
     "zone": "M-Wing Classrooms & Labs",
@@ -5955,7 +5955,7 @@
   },
   {
     "record_id": "M105-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M105",
     "space_name": "M105",
     "zone": "M-Wing Classrooms & Labs",
@@ -5968,7 +5968,7 @@
   },
   {
     "record_id": "M105-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M105",
     "space_name": "M105",
     "zone": "M-Wing Classrooms & Labs",
@@ -5981,7 +5981,7 @@
   },
   {
     "record_id": "M105-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M105",
     "space_name": "M105",
     "zone": "M-Wing Classrooms & Labs",
@@ -5994,7 +5994,7 @@
   },
   {
     "record_id": "M105-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M105",
     "space_name": "M105",
     "zone": "M-Wing Classrooms & Labs",
@@ -6007,7 +6007,7 @@
   },
   {
     "record_id": "M106-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106",
     "space_name": "M106",
     "zone": "M-Wing Classrooms & Labs",
@@ -6020,7 +6020,7 @@
   },
   {
     "record_id": "M106-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106",
     "space_name": "M106",
     "zone": "M-Wing Classrooms & Labs",
@@ -6033,7 +6033,7 @@
   },
   {
     "record_id": "M106-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106",
     "space_name": "M106",
     "zone": "M-Wing Classrooms & Labs",
@@ -6046,7 +6046,7 @@
   },
   {
     "record_id": "M106-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106",
     "space_name": "M106",
     "zone": "M-Wing Classrooms & Labs",
@@ -6059,7 +6059,7 @@
   },
   {
     "record_id": "M106-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106",
     "space_name": "M106",
     "zone": "M-Wing Classrooms & Labs",
@@ -6072,7 +6072,7 @@
   },
   {
     "record_id": "M106-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106",
     "space_name": "M106",
     "zone": "M-Wing Classrooms & Labs",
@@ -6085,7 +6085,7 @@
   },
   {
     "record_id": "M106-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106",
     "space_name": "M106",
     "zone": "M-Wing Classrooms & Labs",
@@ -6098,7 +6098,7 @@
   },
   {
     "record_id": "M106-1-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106-1",
     "space_name": "M106-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -6111,7 +6111,7 @@
   },
   {
     "record_id": "M106-1-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106-1",
     "space_name": "M106-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -6124,7 +6124,7 @@
   },
   {
     "record_id": "M106-1-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106-1",
     "space_name": "M106-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -6137,7 +6137,7 @@
   },
   {
     "record_id": "M106-1-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106-1",
     "space_name": "M106-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -6150,7 +6150,7 @@
   },
   {
     "record_id": "M106-1-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106-1",
     "space_name": "M106-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -6163,7 +6163,7 @@
   },
   {
     "record_id": "M106-1-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106-1",
     "space_name": "M106-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -6176,7 +6176,7 @@
   },
   {
     "record_id": "M106-1-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M106-1",
     "space_name": "M106-1",
     "zone": "M-Wing Classrooms & Labs",
@@ -6189,7 +6189,7 @@
   },
   {
     "record_id": "M107-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M107",
     "space_name": "M107",
     "zone": "M-Wing Classrooms & Labs",
@@ -6202,7 +6202,7 @@
   },
   {
     "record_id": "M107-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M107",
     "space_name": "M107",
     "zone": "M-Wing Classrooms & Labs",
@@ -6215,7 +6215,7 @@
   },
   {
     "record_id": "M107-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M107",
     "space_name": "M107",
     "zone": "M-Wing Classrooms & Labs",
@@ -6228,7 +6228,7 @@
   },
   {
     "record_id": "M107-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M107",
     "space_name": "M107",
     "zone": "M-Wing Classrooms & Labs",
@@ -6241,7 +6241,7 @@
   },
   {
     "record_id": "M107-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M107",
     "space_name": "M107",
     "zone": "M-Wing Classrooms & Labs",
@@ -6254,7 +6254,7 @@
   },
   {
     "record_id": "M107-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M107",
     "space_name": "M107",
     "zone": "M-Wing Classrooms & Labs",
@@ -6267,7 +6267,7 @@
   },
   {
     "record_id": "M107-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M107",
     "space_name": "M107",
     "zone": "M-Wing Classrooms & Labs",
@@ -6280,7 +6280,7 @@
   },
   {
     "record_id": "M108-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M108",
     "space_name": "M108",
     "zone": "M-Wing Classrooms & Labs",
@@ -6293,7 +6293,7 @@
   },
   {
     "record_id": "M108-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M108",
     "space_name": "M108",
     "zone": "M-Wing Classrooms & Labs",
@@ -6306,7 +6306,7 @@
   },
   {
     "record_id": "M108-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M108",
     "space_name": "M108",
     "zone": "M-Wing Classrooms & Labs",
@@ -6319,7 +6319,7 @@
   },
   {
     "record_id": "M108-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M108",
     "space_name": "M108",
     "zone": "M-Wing Classrooms & Labs",
@@ -6332,7 +6332,7 @@
   },
   {
     "record_id": "M108-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M108",
     "space_name": "M108",
     "zone": "M-Wing Classrooms & Labs",
@@ -6345,7 +6345,7 @@
   },
   {
     "record_id": "M108-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M108",
     "space_name": "M108",
     "zone": "M-Wing Classrooms & Labs",
@@ -6358,7 +6358,7 @@
   },
   {
     "record_id": "M108-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M108",
     "space_name": "M108",
     "zone": "M-Wing Classrooms & Labs",
@@ -6371,7 +6371,7 @@
   },
   {
     "record_id": "M110-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M110",
     "space_name": "M110",
     "zone": "M-Wing Classrooms & Labs",
@@ -6384,7 +6384,7 @@
   },
   {
     "record_id": "M110-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M110",
     "space_name": "M110",
     "zone": "M-Wing Classrooms & Labs",
@@ -6397,7 +6397,7 @@
   },
   {
     "record_id": "M110-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M110",
     "space_name": "M110",
     "zone": "M-Wing Classrooms & Labs",
@@ -6410,7 +6410,7 @@
   },
   {
     "record_id": "M110-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M110",
     "space_name": "M110",
     "zone": "M-Wing Classrooms & Labs",
@@ -6423,7 +6423,7 @@
   },
   {
     "record_id": "M110-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M110",
     "space_name": "M110",
     "zone": "M-Wing Classrooms & Labs",
@@ -6436,7 +6436,7 @@
   },
   {
     "record_id": "M110-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M110",
     "space_name": "M110",
     "zone": "M-Wing Classrooms & Labs",
@@ -6449,7 +6449,7 @@
   },
   {
     "record_id": "M110-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M110",
     "space_name": "M110",
     "zone": "M-Wing Classrooms & Labs",
@@ -6462,7 +6462,7 @@
   },
   {
     "record_id": "M111-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M111",
     "space_name": "M111",
     "zone": "M-Wing Classrooms & Labs",
@@ -6475,7 +6475,7 @@
   },
   {
     "record_id": "M111-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M111",
     "space_name": "M111",
     "zone": "M-Wing Classrooms & Labs",
@@ -6488,7 +6488,7 @@
   },
   {
     "record_id": "M111-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M111",
     "space_name": "M111",
     "zone": "M-Wing Classrooms & Labs",
@@ -6501,7 +6501,7 @@
   },
   {
     "record_id": "M111-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M111",
     "space_name": "M111",
     "zone": "M-Wing Classrooms & Labs",
@@ -6514,7 +6514,7 @@
   },
   {
     "record_id": "M111-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M111",
     "space_name": "M111",
     "zone": "M-Wing Classrooms & Labs",
@@ -6527,7 +6527,7 @@
   },
   {
     "record_id": "M111-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M111",
     "space_name": "M111",
     "zone": "M-Wing Classrooms & Labs",
@@ -6540,7 +6540,7 @@
   },
   {
     "record_id": "M111-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M111",
     "space_name": "M111",
     "zone": "M-Wing Classrooms & Labs",
@@ -6553,7 +6553,7 @@
   },
   {
     "record_id": "M112-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M112",
     "space_name": "M112",
     "zone": "M-Wing Classrooms & Labs",
@@ -6566,7 +6566,7 @@
   },
   {
     "record_id": "M112-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M112",
     "space_name": "M112",
     "zone": "M-Wing Classrooms & Labs",
@@ -6579,7 +6579,7 @@
   },
   {
     "record_id": "M112-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M112",
     "space_name": "M112",
     "zone": "M-Wing Classrooms & Labs",
@@ -6592,7 +6592,7 @@
   },
   {
     "record_id": "M112-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M112",
     "space_name": "M112",
     "zone": "M-Wing Classrooms & Labs",
@@ -6605,7 +6605,7 @@
   },
   {
     "record_id": "M112-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M112",
     "space_name": "M112",
     "zone": "M-Wing Classrooms & Labs",
@@ -6618,7 +6618,7 @@
   },
   {
     "record_id": "M112-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M112",
     "space_name": "M112",
     "zone": "M-Wing Classrooms & Labs",
@@ -6631,7 +6631,7 @@
   },
   {
     "record_id": "M112-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M112",
     "space_name": "M112",
     "zone": "M-Wing Classrooms & Labs",
@@ -6644,7 +6644,7 @@
   },
   {
     "record_id": "M113-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M113",
     "space_name": "M113",
     "zone": "M-Wing Classrooms & Labs",
@@ -6657,7 +6657,7 @@
   },
   {
     "record_id": "M113-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M113",
     "space_name": "M113",
     "zone": "M-Wing Classrooms & Labs",
@@ -6670,7 +6670,7 @@
   },
   {
     "record_id": "M113-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M113",
     "space_name": "M113",
     "zone": "M-Wing Classrooms & Labs",
@@ -6683,7 +6683,7 @@
   },
   {
     "record_id": "M113-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M113",
     "space_name": "M113",
     "zone": "M-Wing Classrooms & Labs",
@@ -6696,7 +6696,7 @@
   },
   {
     "record_id": "M113-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M113",
     "space_name": "M113",
     "zone": "M-Wing Classrooms & Labs",
@@ -6709,7 +6709,7 @@
   },
   {
     "record_id": "M113-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M113",
     "space_name": "M113",
     "zone": "M-Wing Classrooms & Labs",
@@ -6722,7 +6722,7 @@
   },
   {
     "record_id": "M113-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M113",
     "space_name": "M113",
     "zone": "M-Wing Classrooms & Labs",
@@ -6735,7 +6735,7 @@
   },
   {
     "record_id": "M115-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M115",
     "space_name": "M115",
     "zone": "M-Wing Classrooms & Labs",
@@ -6748,7 +6748,7 @@
   },
   {
     "record_id": "M115-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M115",
     "space_name": "M115",
     "zone": "M-Wing Classrooms & Labs",
@@ -6761,7 +6761,7 @@
   },
   {
     "record_id": "M115-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M115",
     "space_name": "M115",
     "zone": "M-Wing Classrooms & Labs",
@@ -6774,7 +6774,7 @@
   },
   {
     "record_id": "M115-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M115",
     "space_name": "M115",
     "zone": "M-Wing Classrooms & Labs",
@@ -6787,7 +6787,7 @@
   },
   {
     "record_id": "M115-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M115",
     "space_name": "M115",
     "zone": "M-Wing Classrooms & Labs",
@@ -6800,7 +6800,7 @@
   },
   {
     "record_id": "M115-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M115",
     "space_name": "M115",
     "zone": "M-Wing Classrooms & Labs",
@@ -6813,7 +6813,7 @@
   },
   {
     "record_id": "M115-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M115",
     "space_name": "M115",
     "zone": "M-Wing Classrooms & Labs",
@@ -6826,7 +6826,7 @@
   },
   {
     "record_id": "M119-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M119",
     "space_name": "M119",
     "zone": "M-Wing Classrooms & Labs",
@@ -6839,7 +6839,7 @@
   },
   {
     "record_id": "M119-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M119",
     "space_name": "M119",
     "zone": "M-Wing Classrooms & Labs",
@@ -6852,7 +6852,7 @@
   },
   {
     "record_id": "M119-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M119",
     "space_name": "M119",
     "zone": "M-Wing Classrooms & Labs",
@@ -6865,7 +6865,7 @@
   },
   {
     "record_id": "M119-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M119",
     "space_name": "M119",
     "zone": "M-Wing Classrooms & Labs",
@@ -6878,7 +6878,7 @@
   },
   {
     "record_id": "M119-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M119",
     "space_name": "M119",
     "zone": "M-Wing Classrooms & Labs",
@@ -6891,7 +6891,7 @@
   },
   {
     "record_id": "M119-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M119",
     "space_name": "M119",
     "zone": "M-Wing Classrooms & Labs",
@@ -6904,7 +6904,7 @@
   },
   {
     "record_id": "M119-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M119",
     "space_name": "M119",
     "zone": "M-Wing Classrooms & Labs",
@@ -6917,7 +6917,7 @@
   },
   {
     "record_id": "M120-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M120",
     "space_name": "M120",
     "zone": "M-Wing Classrooms & Labs",
@@ -6930,7 +6930,7 @@
   },
   {
     "record_id": "M120-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M120",
     "space_name": "M120",
     "zone": "M-Wing Classrooms & Labs",
@@ -6943,7 +6943,7 @@
   },
   {
     "record_id": "M120-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M120",
     "space_name": "M120",
     "zone": "M-Wing Classrooms & Labs",
@@ -6956,7 +6956,7 @@
   },
   {
     "record_id": "M120-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M120",
     "space_name": "M120",
     "zone": "M-Wing Classrooms & Labs",
@@ -6969,7 +6969,7 @@
   },
   {
     "record_id": "M120-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M120",
     "space_name": "M120",
     "zone": "M-Wing Classrooms & Labs",
@@ -6982,7 +6982,7 @@
   },
   {
     "record_id": "M120-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M120",
     "space_name": "M120",
     "zone": "M-Wing Classrooms & Labs",
@@ -6995,7 +6995,7 @@
   },
   {
     "record_id": "M120-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M120",
     "space_name": "M120",
     "zone": "M-Wing Classrooms & Labs",
@@ -7008,7 +7008,7 @@
   },
   {
     "record_id": "M121-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M121",
     "space_name": "M121",
     "zone": "M-Wing Classrooms & Labs",
@@ -7021,7 +7021,7 @@
   },
   {
     "record_id": "M121-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M121",
     "space_name": "M121",
     "zone": "M-Wing Classrooms & Labs",
@@ -7034,7 +7034,7 @@
   },
   {
     "record_id": "M121-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M121",
     "space_name": "M121",
     "zone": "M-Wing Classrooms & Labs",
@@ -7047,7 +7047,7 @@
   },
   {
     "record_id": "M121-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M121",
     "space_name": "M121",
     "zone": "M-Wing Classrooms & Labs",
@@ -7060,7 +7060,7 @@
   },
   {
     "record_id": "M121-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M121",
     "space_name": "M121",
     "zone": "M-Wing Classrooms & Labs",
@@ -7073,7 +7073,7 @@
   },
   {
     "record_id": "M121-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M121",
     "space_name": "M121",
     "zone": "M-Wing Classrooms & Labs",
@@ -7086,7 +7086,7 @@
   },
   {
     "record_id": "M121-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M121",
     "space_name": "M121",
     "zone": "M-Wing Classrooms & Labs",
@@ -7099,7 +7099,7 @@
   },
   {
     "record_id": "M122-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M122",
     "space_name": "M122",
     "zone": "M-Wing Classrooms & Labs",
@@ -7112,7 +7112,7 @@
   },
   {
     "record_id": "M122-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M122",
     "space_name": "M122",
     "zone": "M-Wing Classrooms & Labs",
@@ -7125,7 +7125,7 @@
   },
   {
     "record_id": "M122-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M122",
     "space_name": "M122",
     "zone": "M-Wing Classrooms & Labs",
@@ -7138,7 +7138,7 @@
   },
   {
     "record_id": "M122-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M122",
     "space_name": "M122",
     "zone": "M-Wing Classrooms & Labs",
@@ -7151,7 +7151,7 @@
   },
   {
     "record_id": "M122-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M122",
     "space_name": "M122",
     "zone": "M-Wing Classrooms & Labs",
@@ -7164,7 +7164,7 @@
   },
   {
     "record_id": "M122-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M122",
     "space_name": "M122",
     "zone": "M-Wing Classrooms & Labs",
@@ -7177,7 +7177,7 @@
   },
   {
     "record_id": "M122-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M122",
     "space_name": "M122",
     "zone": "M-Wing Classrooms & Labs",
@@ -7190,7 +7190,7 @@
   },
   {
     "record_id": "M123-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M123",
     "space_name": "M123",
     "zone": "M-Wing Classrooms & Labs",
@@ -7203,7 +7203,7 @@
   },
   {
     "record_id": "M123-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M123",
     "space_name": "M123",
     "zone": "M-Wing Classrooms & Labs",
@@ -7216,7 +7216,7 @@
   },
   {
     "record_id": "M123-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M123",
     "space_name": "M123",
     "zone": "M-Wing Classrooms & Labs",
@@ -7229,7 +7229,7 @@
   },
   {
     "record_id": "M123-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M123",
     "space_name": "M123",
     "zone": "M-Wing Classrooms & Labs",
@@ -7242,7 +7242,7 @@
   },
   {
     "record_id": "M123-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M123",
     "space_name": "M123",
     "zone": "M-Wing Classrooms & Labs",
@@ -7255,7 +7255,7 @@
   },
   {
     "record_id": "M123-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M123",
     "space_name": "M123",
     "zone": "M-Wing Classrooms & Labs",
@@ -7268,7 +7268,7 @@
   },
   {
     "record_id": "M123-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M123",
     "space_name": "M123",
     "zone": "M-Wing Classrooms & Labs",
@@ -7281,7 +7281,7 @@
   },
   {
     "record_id": "M125-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M125",
     "space_name": "M125",
     "zone": "M-Wing Classrooms & Labs",
@@ -7294,7 +7294,7 @@
   },
   {
     "record_id": "M125-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M125",
     "space_name": "M125",
     "zone": "M-Wing Classrooms & Labs",
@@ -7307,7 +7307,7 @@
   },
   {
     "record_id": "M125-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M125",
     "space_name": "M125",
     "zone": "M-Wing Classrooms & Labs",
@@ -7320,7 +7320,7 @@
   },
   {
     "record_id": "M125-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M125",
     "space_name": "M125",
     "zone": "M-Wing Classrooms & Labs",
@@ -7333,7 +7333,7 @@
   },
   {
     "record_id": "M125-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M125",
     "space_name": "M125",
     "zone": "M-Wing Classrooms & Labs",
@@ -7346,7 +7346,7 @@
   },
   {
     "record_id": "M125-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M125",
     "space_name": "M125",
     "zone": "M-Wing Classrooms & Labs",
@@ -7359,7 +7359,7 @@
   },
   {
     "record_id": "M125-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M125",
     "space_name": "M125",
     "zone": "M-Wing Classrooms & Labs",
@@ -7372,7 +7372,7 @@
   },
   {
     "record_id": "S102-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S102",
     "space_name": "S102",
     "zone": "Studios & Labs",
@@ -7385,7 +7385,7 @@
   },
   {
     "record_id": "S102-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S102",
     "space_name": "S102",
     "zone": "Studios & Labs",
@@ -7398,7 +7398,7 @@
   },
   {
     "record_id": "S102-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S102",
     "space_name": "S102",
     "zone": "Studios & Labs",
@@ -7411,7 +7411,7 @@
   },
   {
     "record_id": "S102-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S102",
     "space_name": "S102",
     "zone": "Studios & Labs",
@@ -7424,7 +7424,7 @@
   },
   {
     "record_id": "S102-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S102",
     "space_name": "S102",
     "zone": "Studios & Labs",
@@ -7437,7 +7437,7 @@
   },
   {
     "record_id": "S102-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S102",
     "space_name": "S102",
     "zone": "Studios & Labs",
@@ -7450,7 +7450,7 @@
   },
   {
     "record_id": "S102-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S102",
     "space_name": "S102",
     "zone": "Studios & Labs",
@@ -7463,7 +7463,7 @@
   },
   {
     "record_id": "S103-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S103",
     "space_name": "S103",
     "zone": "Offices & Support",
@@ -7476,7 +7476,7 @@
   },
   {
     "record_id": "S103-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S103",
     "space_name": "S103",
     "zone": "Offices & Support",
@@ -7489,7 +7489,7 @@
   },
   {
     "record_id": "S103-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S103",
     "space_name": "S103",
     "zone": "Offices & Support",
@@ -7502,7 +7502,7 @@
   },
   {
     "record_id": "S103-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S103",
     "space_name": "S103",
     "zone": "Offices & Support",
@@ -7515,7 +7515,7 @@
   },
   {
     "record_id": "S103-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S103",
     "space_name": "S103",
     "zone": "Offices & Support",
@@ -7528,7 +7528,7 @@
   },
   {
     "record_id": "S103-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S103",
     "space_name": "S103",
     "zone": "Offices & Support",
@@ -7541,7 +7541,7 @@
   },
   {
     "record_id": "S103-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S103",
     "space_name": "S103",
     "zone": "Offices & Support",
@@ -7554,7 +7554,7 @@
   },
   {
     "record_id": "S201-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S201",
     "space_name": "S201",
     "zone": "Offices & Support",
@@ -7567,7 +7567,7 @@
   },
   {
     "record_id": "S201-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S201",
     "space_name": "S201",
     "zone": "Offices & Support",
@@ -7580,7 +7580,7 @@
   },
   {
     "record_id": "S201-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S201",
     "space_name": "S201",
     "zone": "Offices & Support",
@@ -7593,7 +7593,7 @@
   },
   {
     "record_id": "S201-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S201",
     "space_name": "S201",
     "zone": "Offices & Support",
@@ -7606,7 +7606,7 @@
   },
   {
     "record_id": "S201-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S201",
     "space_name": "S201",
     "zone": "Offices & Support",
@@ -7619,7 +7619,7 @@
   },
   {
     "record_id": "S201-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S201",
     "space_name": "S201",
     "zone": "Offices & Support",
@@ -7632,7 +7632,7 @@
   },
   {
     "record_id": "S201-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S201",
     "space_name": "S201",
     "zone": "Offices & Support",
@@ -7645,7 +7645,7 @@
   },
   {
     "record_id": "S206-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S206",
     "space_name": "S206",
     "zone": "Offices & Support",
@@ -7658,7 +7658,7 @@
   },
   {
     "record_id": "S206-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S206",
     "space_name": "S206",
     "zone": "Offices & Support",
@@ -7671,7 +7671,7 @@
   },
   {
     "record_id": "S206-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S206",
     "space_name": "S206",
     "zone": "Offices & Support",
@@ -7684,7 +7684,7 @@
   },
   {
     "record_id": "S206-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S206",
     "space_name": "S206",
     "zone": "Offices & Support",
@@ -7697,7 +7697,7 @@
   },
   {
     "record_id": "S206-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S206",
     "space_name": "S206",
     "zone": "Offices & Support",
@@ -7710,7 +7710,7 @@
   },
   {
     "record_id": "S206-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S206",
     "space_name": "S206",
     "zone": "Offices & Support",
@@ -7723,7 +7723,7 @@
   },
   {
     "record_id": "S206-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S206",
     "space_name": "S206",
     "zone": "Offices & Support",
@@ -7736,7 +7736,7 @@
   },
   {
     "record_id": "S208-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S208",
     "space_name": "S208",
     "zone": "Studios & Labs",
@@ -7749,7 +7749,7 @@
   },
   {
     "record_id": "S208-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S208",
     "space_name": "S208",
     "zone": "Studios & Labs",
@@ -7762,7 +7762,7 @@
   },
   {
     "record_id": "S208-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S208",
     "space_name": "S208",
     "zone": "Studios & Labs",
@@ -7775,7 +7775,7 @@
   },
   {
     "record_id": "S208-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S208",
     "space_name": "S208",
     "zone": "Studios & Labs",
@@ -7788,7 +7788,7 @@
   },
   {
     "record_id": "S208-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S208",
     "space_name": "S208",
     "zone": "Studios & Labs",
@@ -7801,7 +7801,7 @@
   },
   {
     "record_id": "S208-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S208",
     "space_name": "S208",
     "zone": "Studios & Labs",
@@ -7814,7 +7814,7 @@
   },
   {
     "record_id": "S208-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S208",
     "space_name": "S208",
     "zone": "Studios & Labs",
@@ -7827,7 +7827,7 @@
   },
   {
     "record_id": "S209-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S209",
     "space_name": "S209",
     "zone": "Offices & Support",
@@ -7840,7 +7840,7 @@
   },
   {
     "record_id": "S209-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S209",
     "space_name": "S209",
     "zone": "Offices & Support",
@@ -7853,7 +7853,7 @@
   },
   {
     "record_id": "S209-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S209",
     "space_name": "S209",
     "zone": "Offices & Support",
@@ -7866,7 +7866,7 @@
   },
   {
     "record_id": "S209-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S209",
     "space_name": "S209",
     "zone": "Offices & Support",
@@ -7879,7 +7879,7 @@
   },
   {
     "record_id": "S209-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S209",
     "space_name": "S209",
     "zone": "Offices & Support",
@@ -7892,7 +7892,7 @@
   },
   {
     "record_id": "S209-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S209",
     "space_name": "S209",
     "zone": "Offices & Support",
@@ -7905,7 +7905,7 @@
   },
   {
     "record_id": "S209-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S209",
     "space_name": "S209",
     "zone": "Offices & Support",
@@ -7918,7 +7918,7 @@
   },
   {
     "record_id": "S210-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S210",
     "space_name": "S210",
     "zone": "Offices & Support",
@@ -7931,7 +7931,7 @@
   },
   {
     "record_id": "S210-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S210",
     "space_name": "S210",
     "zone": "Offices & Support",
@@ -7944,7 +7944,7 @@
   },
   {
     "record_id": "S210-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S210",
     "space_name": "S210",
     "zone": "Offices & Support",
@@ -7957,7 +7957,7 @@
   },
   {
     "record_id": "S210-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S210",
     "space_name": "S210",
     "zone": "Offices & Support",
@@ -7970,7 +7970,7 @@
   },
   {
     "record_id": "S210-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S210",
     "space_name": "S210",
     "zone": "Offices & Support",
@@ -7983,7 +7983,7 @@
   },
   {
     "record_id": "S210-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S210",
     "space_name": "S210",
     "zone": "Offices & Support",
@@ -7996,7 +7996,7 @@
   },
   {
     "record_id": "S210-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S210",
     "space_name": "S210",
     "zone": "Offices & Support",
@@ -8009,7 +8009,7 @@
   },
   {
     "record_id": "S301-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S301",
     "space_name": "S301",
     "zone": "Studios & Labs",
@@ -8022,7 +8022,7 @@
   },
   {
     "record_id": "S301-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S301",
     "space_name": "S301",
     "zone": "Studios & Labs",
@@ -8035,7 +8035,7 @@
   },
   {
     "record_id": "S301-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S301",
     "space_name": "S301",
     "zone": "Studios & Labs",
@@ -8048,7 +8048,7 @@
   },
   {
     "record_id": "S301-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S301",
     "space_name": "S301",
     "zone": "Studios & Labs",
@@ -8061,7 +8061,7 @@
   },
   {
     "record_id": "S301-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S301",
     "space_name": "S301",
     "zone": "Studios & Labs",
@@ -8074,7 +8074,7 @@
   },
   {
     "record_id": "S301-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S301",
     "space_name": "S301",
     "zone": "Studios & Labs",
@@ -8087,7 +8087,7 @@
   },
   {
     "record_id": "S301-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S301",
     "space_name": "S301",
     "zone": "Studios & Labs",
@@ -8100,7 +8100,7 @@
   },
   {
     "record_id": "S302-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S302",
     "space_name": "S302",
     "zone": "Offices & Support",
@@ -8113,7 +8113,7 @@
   },
   {
     "record_id": "S302-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S302",
     "space_name": "S302",
     "zone": "Offices & Support",
@@ -8126,7 +8126,7 @@
   },
   {
     "record_id": "S302-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S302",
     "space_name": "S302",
     "zone": "Offices & Support",
@@ -8139,7 +8139,7 @@
   },
   {
     "record_id": "S302-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S302",
     "space_name": "S302",
     "zone": "Offices & Support",
@@ -8152,7 +8152,7 @@
   },
   {
     "record_id": "S302-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S302",
     "space_name": "S302",
     "zone": "Offices & Support",
@@ -8165,7 +8165,7 @@
   },
   {
     "record_id": "S302-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S302",
     "space_name": "S302",
     "zone": "Offices & Support",
@@ -8178,7 +8178,7 @@
   },
   {
     "record_id": "S302-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S302",
     "space_name": "S302",
     "zone": "Offices & Support",
@@ -8191,7 +8191,7 @@
   },
   {
     "record_id": "S303-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S303",
     "space_name": "S303",
     "zone": "Offices & Support",
@@ -8204,7 +8204,7 @@
   },
   {
     "record_id": "S303-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S303",
     "space_name": "S303",
     "zone": "Offices & Support",
@@ -8217,7 +8217,7 @@
   },
   {
     "record_id": "S303-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S303",
     "space_name": "S303",
     "zone": "Offices & Support",
@@ -8230,7 +8230,7 @@
   },
   {
     "record_id": "S303-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S303",
     "space_name": "S303",
     "zone": "Offices & Support",
@@ -8243,7 +8243,7 @@
   },
   {
     "record_id": "S303-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S303",
     "space_name": "S303",
     "zone": "Offices & Support",
@@ -8256,7 +8256,7 @@
   },
   {
     "record_id": "S303-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S303",
     "space_name": "S303",
     "zone": "Offices & Support",
@@ -8269,7 +8269,7 @@
   },
   {
     "record_id": "S303-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S303",
     "space_name": "S303",
     "zone": "Offices & Support",
@@ -8282,7 +8282,7 @@
   },
   {
     "record_id": "S304-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S304",
     "space_name": "S304",
     "zone": "Offices & Support",
@@ -8295,7 +8295,7 @@
   },
   {
     "record_id": "S304-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S304",
     "space_name": "S304",
     "zone": "Offices & Support",
@@ -8308,7 +8308,7 @@
   },
   {
     "record_id": "S304-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S304",
     "space_name": "S304",
     "zone": "Offices & Support",
@@ -8321,7 +8321,7 @@
   },
   {
     "record_id": "S304-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S304",
     "space_name": "S304",
     "zone": "Offices & Support",
@@ -8334,7 +8334,7 @@
   },
   {
     "record_id": "S304-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S304",
     "space_name": "S304",
     "zone": "Offices & Support",
@@ -8347,7 +8347,7 @@
   },
   {
     "record_id": "S304-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S304",
     "space_name": "S304",
     "zone": "Offices & Support",
@@ -8360,7 +8360,7 @@
   },
   {
     "record_id": "S304-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S304",
     "space_name": "S304",
     "zone": "Offices & Support",
@@ -8373,7 +8373,7 @@
   },
   {
     "record_id": "S305-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S305",
     "space_name": "S305",
     "zone": "Offices & Support",
@@ -8386,7 +8386,7 @@
   },
   {
     "record_id": "S305-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S305",
     "space_name": "S305",
     "zone": "Offices & Support",
@@ -8399,7 +8399,7 @@
   },
   {
     "record_id": "S305-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S305",
     "space_name": "S305",
     "zone": "Offices & Support",
@@ -8412,7 +8412,7 @@
   },
   {
     "record_id": "S305-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S305",
     "space_name": "S305",
     "zone": "Offices & Support",
@@ -8425,7 +8425,7 @@
   },
   {
     "record_id": "S305-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S305",
     "space_name": "S305",
     "zone": "Offices & Support",
@@ -8438,7 +8438,7 @@
   },
   {
     "record_id": "S305-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S305",
     "space_name": "S305",
     "zone": "Offices & Support",
@@ -8451,7 +8451,7 @@
   },
   {
     "record_id": "S305-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S305",
     "space_name": "S305",
     "zone": "Offices & Support",
@@ -8464,7 +8464,7 @@
   },
   {
     "record_id": "S306-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S306",
     "space_name": "S306",
     "zone": "Offices & Support",
@@ -8477,7 +8477,7 @@
   },
   {
     "record_id": "S306-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S306",
     "space_name": "S306",
     "zone": "Offices & Support",
@@ -8490,7 +8490,7 @@
   },
   {
     "record_id": "S306-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S306",
     "space_name": "S306",
     "zone": "Offices & Support",
@@ -8503,7 +8503,7 @@
   },
   {
     "record_id": "S306-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S306",
     "space_name": "S306",
     "zone": "Offices & Support",
@@ -8516,7 +8516,7 @@
   },
   {
     "record_id": "S306-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S306",
     "space_name": "S306",
     "zone": "Offices & Support",
@@ -8529,7 +8529,7 @@
   },
   {
     "record_id": "S306-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S306",
     "space_name": "S306",
     "zone": "Offices & Support",
@@ -8542,7 +8542,7 @@
   },
   {
     "record_id": "S306-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S306",
     "space_name": "S306",
     "zone": "Offices & Support",
@@ -8555,7 +8555,7 @@
   },
   {
     "record_id": "S307-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S307",
     "space_name": "S307",
     "zone": "Offices & Support",
@@ -8568,7 +8568,7 @@
   },
   {
     "record_id": "S307-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S307",
     "space_name": "S307",
     "zone": "Offices & Support",
@@ -8581,7 +8581,7 @@
   },
   {
     "record_id": "S307-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S307",
     "space_name": "S307",
     "zone": "Offices & Support",
@@ -8594,7 +8594,7 @@
   },
   {
     "record_id": "S307-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S307",
     "space_name": "S307",
     "zone": "Offices & Support",
@@ -8607,7 +8607,7 @@
   },
   {
     "record_id": "S307-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S307",
     "space_name": "S307",
     "zone": "Offices & Support",
@@ -8620,7 +8620,7 @@
   },
   {
     "record_id": "S307-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S307",
     "space_name": "S307",
     "zone": "Offices & Support",
@@ -8633,7 +8633,7 @@
   },
   {
     "record_id": "S307-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S307",
     "space_name": "S307",
     "zone": "Offices & Support",
@@ -8646,7 +8646,7 @@
   },
   {
     "record_id": "S308-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S308",
     "space_name": "S308",
     "zone": "Offices & Support",
@@ -8659,7 +8659,7 @@
   },
   {
     "record_id": "S308-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S308",
     "space_name": "S308",
     "zone": "Offices & Support",
@@ -8672,7 +8672,7 @@
   },
   {
     "record_id": "S308-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S308",
     "space_name": "S308",
     "zone": "Offices & Support",
@@ -8685,7 +8685,7 @@
   },
   {
     "record_id": "S308-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S308",
     "space_name": "S308",
     "zone": "Offices & Support",
@@ -8698,7 +8698,7 @@
   },
   {
     "record_id": "S308-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S308",
     "space_name": "S308",
     "zone": "Offices & Support",
@@ -8711,7 +8711,7 @@
   },
   {
     "record_id": "S308-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S308",
     "space_name": "S308",
     "zone": "Offices & Support",
@@ -8724,7 +8724,7 @@
   },
   {
     "record_id": "S308-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S308",
     "space_name": "S308",
     "zone": "Offices & Support",
@@ -8737,7 +8737,7 @@
   },
   {
     "record_id": "S309-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S309",
     "space_name": "S309",
     "zone": "Offices & Support",
@@ -8750,7 +8750,7 @@
   },
   {
     "record_id": "S309-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S309",
     "space_name": "S309",
     "zone": "Offices & Support",
@@ -8763,7 +8763,7 @@
   },
   {
     "record_id": "S309-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S309",
     "space_name": "S309",
     "zone": "Offices & Support",
@@ -8776,7 +8776,7 @@
   },
   {
     "record_id": "S309-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S309",
     "space_name": "S309",
     "zone": "Offices & Support",
@@ -8789,7 +8789,7 @@
   },
   {
     "record_id": "S309-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S309",
     "space_name": "S309",
     "zone": "Offices & Support",
@@ -8802,7 +8802,7 @@
   },
   {
     "record_id": "S309-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S309",
     "space_name": "S309",
     "zone": "Offices & Support",
@@ -8815,7 +8815,7 @@
   },
   {
     "record_id": "S309-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S309",
     "space_name": "S309",
     "zone": "Offices & Support",
@@ -8828,7 +8828,7 @@
   },
   {
     "record_id": "S310-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S310",
     "space_name": "S310",
     "zone": "Studios & Labs",
@@ -8841,7 +8841,7 @@
   },
   {
     "record_id": "S310-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S310",
     "space_name": "S310",
     "zone": "Studios & Labs",
@@ -8854,7 +8854,7 @@
   },
   {
     "record_id": "S310-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S310",
     "space_name": "S310",
     "zone": "Studios & Labs",
@@ -8867,7 +8867,7 @@
   },
   {
     "record_id": "S310-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S310",
     "space_name": "S310",
     "zone": "Studios & Labs",
@@ -8880,7 +8880,7 @@
   },
   {
     "record_id": "S310-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S310",
     "space_name": "S310",
     "zone": "Studios & Labs",
@@ -8893,7 +8893,7 @@
   },
   {
     "record_id": "S310-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S310",
     "space_name": "S310",
     "zone": "Studios & Labs",
@@ -8906,7 +8906,7 @@
   },
   {
     "record_id": "S310-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S310",
     "space_name": "S310",
     "zone": "Studios & Labs",
@@ -8919,7 +8919,7 @@
   },
   {
     "record_id": "S401-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S401",
     "space_name": "S401",
     "zone": "Library & Study",
@@ -8932,7 +8932,7 @@
   },
   {
     "record_id": "S401-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S401",
     "space_name": "S401",
     "zone": "Library & Study",
@@ -8945,7 +8945,7 @@
   },
   {
     "record_id": "S401-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S401",
     "space_name": "S401",
     "zone": "Library & Study",
@@ -8958,7 +8958,7 @@
   },
   {
     "record_id": "S401-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S401",
     "space_name": "S401",
     "zone": "Library & Study",
@@ -8971,7 +8971,7 @@
   },
   {
     "record_id": "S401-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S401",
     "space_name": "S401",
     "zone": "Library & Study",
@@ -8984,7 +8984,7 @@
   },
   {
     "record_id": "S401-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S401",
     "space_name": "S401",
     "zone": "Library & Study",
@@ -8997,7 +8997,7 @@
   },
   {
     "record_id": "S401-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S401",
     "space_name": "S401",
     "zone": "Library & Study",
@@ -9010,7 +9010,7 @@
   },
   {
     "record_id": "S402-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S402",
     "space_name": "S402",
     "zone": "Studios & Labs",
@@ -9023,7 +9023,7 @@
   },
   {
     "record_id": "S402-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S402",
     "space_name": "S402",
     "zone": "Studios & Labs",
@@ -9036,7 +9036,7 @@
   },
   {
     "record_id": "S402-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S402",
     "space_name": "S402",
     "zone": "Studios & Labs",
@@ -9049,7 +9049,7 @@
   },
   {
     "record_id": "S402-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S402",
     "space_name": "S402",
     "zone": "Studios & Labs",
@@ -9062,7 +9062,7 @@
   },
   {
     "record_id": "S402-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S402",
     "space_name": "S402",
     "zone": "Studios & Labs",
@@ -9075,7 +9075,7 @@
   },
   {
     "record_id": "S402-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S402",
     "space_name": "S402",
     "zone": "Studios & Labs",
@@ -9088,7 +9088,7 @@
   },
   {
     "record_id": "S402-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S402",
     "space_name": "S402",
     "zone": "Studios & Labs",
@@ -9101,7 +9101,7 @@
   },
   {
     "record_id": "S406-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S406",
     "space_name": "S406",
     "zone": "Offices & Support",
@@ -9114,7 +9114,7 @@
   },
   {
     "record_id": "S406-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S406",
     "space_name": "S406",
     "zone": "Offices & Support",
@@ -9127,7 +9127,7 @@
   },
   {
     "record_id": "S406-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S406",
     "space_name": "S406",
     "zone": "Offices & Support",
@@ -9140,7 +9140,7 @@
   },
   {
     "record_id": "S406-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S406",
     "space_name": "S406",
     "zone": "Offices & Support",
@@ -9153,7 +9153,7 @@
   },
   {
     "record_id": "S406-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S406",
     "space_name": "S406",
     "zone": "Offices & Support",
@@ -9166,7 +9166,7 @@
   },
   {
     "record_id": "S406-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S406",
     "space_name": "S406",
     "zone": "Offices & Support",
@@ -9179,7 +9179,7 @@
   },
   {
     "record_id": "S406-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "S406",
     "space_name": "S406",
     "zone": "Offices & Support",
@@ -9192,7 +9192,7 @@
   },
   {
     "record_id": "M109-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M109",
     "space_name": "M109",
     "zone": "M-Wing Classrooms & Labs",
@@ -9205,7 +9205,7 @@
   },
   {
     "record_id": "M109-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M109",
     "space_name": "M109",
     "zone": "M-Wing Classrooms & Labs",
@@ -9218,7 +9218,7 @@
   },
   {
     "record_id": "M109-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M109",
     "space_name": "M109",
     "zone": "M-Wing Classrooms & Labs",
@@ -9231,7 +9231,7 @@
   },
   {
     "record_id": "M109-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M109",
     "space_name": "M109",
     "zone": "M-Wing Classrooms & Labs",
@@ -9244,7 +9244,7 @@
   },
   {
     "record_id": "M109-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M109",
     "space_name": "M109",
     "zone": "M-Wing Classrooms & Labs",
@@ -9257,7 +9257,7 @@
   },
   {
     "record_id": "M109-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M109",
     "space_name": "M109",
     "zone": "M-Wing Classrooms & Labs",
@@ -9270,7 +9270,7 @@
   },
   {
     "record_id": "M109-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "M109",
     "space_name": "M109",
     "zone": "M-Wing Classrooms & Labs",
@@ -9283,7 +9283,7 @@
   },
   {
     "record_id": "ROOM-01-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-01",
     "space_name": "ROOM-01",
     "zone": "Studios & Labs",
@@ -9296,7 +9296,7 @@
   },
   {
     "record_id": "ROOM-01-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-01",
     "space_name": "ROOM-01",
     "zone": "Studios & Labs",
@@ -9309,7 +9309,7 @@
   },
   {
     "record_id": "ROOM-01-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-01",
     "space_name": "ROOM-01",
     "zone": "Studios & Labs",
@@ -9322,7 +9322,7 @@
   },
   {
     "record_id": "ROOM-01-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-01",
     "space_name": "ROOM-01",
     "zone": "Studios & Labs",
@@ -9335,7 +9335,7 @@
   },
   {
     "record_id": "ROOM-01-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-01",
     "space_name": "ROOM-01",
     "zone": "Studios & Labs",
@@ -9348,7 +9348,7 @@
   },
   {
     "record_id": "ROOM-01-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-01",
     "space_name": "ROOM-01",
     "zone": "Studios & Labs",
@@ -9361,7 +9361,7 @@
   },
   {
     "record_id": "ROOM-01-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-01",
     "space_name": "ROOM-01",
     "zone": "Studios & Labs",
@@ -9374,7 +9374,7 @@
   },
   {
     "record_id": "ROOM-02-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-02",
     "space_name": "ROOM-02",
     "zone": "Studios & Labs",
@@ -9387,7 +9387,7 @@
   },
   {
     "record_id": "ROOM-02-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-02",
     "space_name": "ROOM-02",
     "zone": "Studios & Labs",
@@ -9400,7 +9400,7 @@
   },
   {
     "record_id": "ROOM-02-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-02",
     "space_name": "ROOM-02",
     "zone": "Studios & Labs",
@@ -9413,7 +9413,7 @@
   },
   {
     "record_id": "ROOM-02-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-02",
     "space_name": "ROOM-02",
     "zone": "Studios & Labs",
@@ -9426,7 +9426,7 @@
   },
   {
     "record_id": "ROOM-02-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-02",
     "space_name": "ROOM-02",
     "zone": "Studios & Labs",
@@ -9439,7 +9439,7 @@
   },
   {
     "record_id": "ROOM-02-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-02",
     "space_name": "ROOM-02",
     "zone": "Studios & Labs",
@@ -9452,7 +9452,7 @@
   },
   {
     "record_id": "ROOM-02-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-02",
     "space_name": "ROOM-02",
     "zone": "Studios & Labs",
@@ -9465,7 +9465,7 @@
   },
   {
     "record_id": "ROOM-03-electrical_input_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-03",
     "space_name": "ROOM-03",
     "zone": "Offices & Support",
@@ -9478,7 +9478,7 @@
   },
   {
     "record_id": "ROOM-03-illuminance_lux",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-03",
     "space_name": "ROOM-03",
     "zone": "Offices & Support",
@@ -9491,7 +9491,7 @@
   },
   {
     "record_id": "ROOM-03-thermal_loss_w",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-03",
     "space_name": "ROOM-03",
     "zone": "Offices & Support",
@@ -9504,7 +9504,7 @@
   },
   {
     "record_id": "ROOM-03-ambient_temp_c",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-03",
     "space_name": "ROOM-03",
     "zone": "Offices & Support",
@@ -9517,7 +9517,7 @@
   },
   {
     "record_id": "ROOM-03-relative_humidity_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-03",
     "space_name": "ROOM-03",
     "zone": "Offices & Support",
@@ -9530,7 +9530,7 @@
   },
   {
     "record_id": "ROOM-03-co2_ppm",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-03",
     "space_name": "ROOM-03",
     "zone": "Offices & Support",
@@ -9543,7 +9543,7 @@
   },
   {
     "record_id": "ROOM-03-utilization_efficiency_pct",
-    "timestamp": "2026-12-14T05:18:38.659Z",
+    "timestamp": "2026-12-14T05:50:20.610Z",
     "space_id": "ROOM-03",
     "space_name": "ROOM-03",
     "zone": "Offices & Support",

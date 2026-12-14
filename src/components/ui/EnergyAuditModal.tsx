@@ -83,6 +83,19 @@ export const EnergyAuditModal: React.FC<EnergyAuditModalProps> = ({
     [spaces, lighting.state, activeHypotheses, audit]
   );
 
+  // Exact single-hypothesis daily kWh savings computed directly from the 24h model (not hardcoded)
+  const hypothesisImpacts = useMemo(() => {
+    const map = new Map<HypothesisId, { savedKwh: number; savedPct: number }>();
+    const baseDaily = baselineAudit.totals.dailyKwh;
+    for (const h of AUDIT_HYPOTHESES) {
+      const sim = computeEnergyAudit(spaces, lighting.state, new Set([h.id]));
+      const savedKwh = Math.max(0, Number((baseDaily - sim.totals.dailyKwh).toFixed(1)));
+      const savedPct = baseDaily > 0 ? Number(((savedKwh / baseDaily) * 100).toFixed(1)) : 0;
+      map.set(h.id, { savedKwh, savedPct });
+    }
+    return map;
+  }, [spaces, lighting.state, baselineAudit.totals.dailyKwh]);
+
   const filteredRecords = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return audit.records.filter((r) => {
@@ -119,7 +132,8 @@ export const EnergyAuditModal: React.FC<EnergyAuditModalProps> = ({
     });
   };
 
-  const savedVsBaselineW = Math.max(0, baselineAudit.totals.inputW - audit.totals.inputW);
+  const savedDailyKwh = Math.max(0, Number((baselineAudit.totals.dailyKwh - audit.totals.dailyKwh).toFixed(1)));
+  const savedAnnualCo2Kg = Math.max(0, Math.round(baselineAudit.totals.annualCo2Kg - audit.totals.annualCo2Kg));
 
   // Sankey layout geometry
   const sankeyTotal = Math.max(1, audit.totals.inputW);
@@ -233,13 +247,15 @@ export const EnergyAuditModal: React.FC<EnergyAuditModalProps> = ({
               {/* Top KPI strip */}
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <div className="rounded-[16px] border hairline bg-white p-4">
-                  <div className="text-[11.5px] text-crater">Total Electrical Input</div>
+                  <div className="text-[11.5px] text-crater">24h Integrated Load &amp; Carbon</div>
                   <div className="mt-1 text-[26px] font-semibold leading-none tracking-[-0.02em] tabular-nums">
-                    {(audit.totals.inputW / 1000).toFixed(2)} <span className="text-[13px] font-medium text-crater">kW</span>
+                    {audit.totals.dailyKwh} <span className="text-[13px] font-medium text-crater">kWh/day</span>
                   </div>
                   <div className="mt-1.5 text-[11px] text-dust">
-                    {audit.totals.dailyKwh} kWh/day · ¥{audit.totals.dailyCostYuan}/day
-                    {savedVsBaselineW > 0 && <span className="ml-1 font-medium text-calm">(-{(savedVsBaselineW / 1000).toFixed(2)} kW)</span>}
+                    ¥{audit.totals.dailyCostYuan}/day · {audit.totals.dailyCo2Kg} kg CO₂/day ({(audit.totals.annualCo2Kg / 1000).toFixed(1)} t/yr)
+                    {savedDailyKwh > 0 && (
+                      <span className="ml-1 font-medium text-calm">(-{savedDailyKwh} kWh/day, -{savedAnnualCo2Kg} kg CO₂/yr)</span>
+                    )}
                   </div>
                 </div>
 
@@ -312,8 +328,8 @@ export const EnergyAuditModal: React.FC<EnergyAuditModalProps> = ({
                             <span className="mr-1.5 rounded bg-ink px-1.5 py-0.5 text-[10.5px] text-white">{h.code}</span>
                             {h.title}
                           </span>
-                          <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${active ? 'bg-[#f5b623] text-ink' : 'bg-ink/[0.07] text-crater'}`}>
-                            ~{h.expectedSavingPct}% impact
+                          <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums ${active ? 'bg-[#f5b623] text-ink' : 'bg-ink/[0.07] text-crater'}`}>
+                            -{hypothesisImpacts.get(h.id)?.savedKwh ?? 0} kWh/d ({hypothesisImpacts.get(h.id)?.savedPct ?? h.expectedSavingPct}%)
                           </span>
                         </div>
                         <p className="mt-1.5 text-[11.5px] leading-relaxed text-crater">{h.mechanism}</p>
@@ -380,7 +396,13 @@ export const EnergyAuditModal: React.FC<EnergyAuditModalProps> = ({
                       const barPct = (z.inputW / maxZoneW) * 100;
                       const usefulShare = z.inputW > 0 ? (z.usefulW / z.inputW) * 100 : 0;
                       return (
-                        <div key={z.zone} className="text-[11.5px]">
+                        <button
+                          key={z.zone}
+                          type="button"
+                          onClick={() => { setSearchQuery(z.zone); setVarFilter('all'); setSourceFilter('all'); setTab('database'); }}
+                          className="block w-full rounded-[10px] p-1 text-left text-[11.5px] transition-colors hover:bg-ink/[0.03]"
+                          title={`Click to inspect ${z.zone} records in Audit Database`}
+                        >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-medium text-ink">{z.zone} <span className="text-dust">({z.rooms})</span></span>
                             <span className="tabular-nums text-crater">
@@ -393,7 +415,7 @@ export const EnergyAuditModal: React.FC<EnergyAuditModalProps> = ({
                               <div className="h-full bg-[#f5b623]" style={{ width: `${100 - usefulShare}%` }} title={`Waste: ${z.wasteW} W`} />
                             </div>
                           </div>
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
@@ -627,13 +649,15 @@ export const EnergyAuditModal: React.FC<EnergyAuditModalProps> = ({
               </section>
 
               <section>
-                <h4 className="text-[15px] font-semibold">3. Mathematical Quantification &amp; Current Efficiency</h4>
+                <h4 className="text-[15px] font-semibold">3. Mathematical Quantification, Regression &amp; Carbon Impact (PHC-1)</h4>
                 <div className="mt-2 rounded-[12px] bg-[#f8f9fb] p-3.5 font-mono text-[12px] text-ink">
-                  <div>P_elec = N_lamps × 40 W = {(audit.totals.inputW / 1000).toFixed(2)} kW</div>
+                  <div>P_elec = N_lamps × 40 W = {(audit.totals.inputW / 1000).toFixed(2)} kW (instantaneous nameplate load)</div>
+                  <div>E_24h  = Σ P(t)·Δt = {audit.totals.dailyKwh} kWh/day ({audit.totals.annualKwh.toLocaleString('en-US')} kWh / 180-day school year)</div>
+                  <div>CO2    = E_24h × 0.581 kg CO₂/kWh = {audit.totals.dailyCo2Kg} kg/day ({(audit.totals.annualCo2Kg / 1000).toFixed(2)} t CO₂/year, North China Grid)</div>
                   <div>E_lux  = (P_elec × 100 lm/W × UF 0.62 × MF 0.85) / Area_m2</div>
                   <div>Q_heat = P_elec × (1 - 0.25) = {(audit.totals.thermalLossW / 1000).toFixed(2)} kW (sensible heat gain)</div>
-                  <div>η_util = (P_useful_occupied / P_elec) × 100% = {audit.totals.utilizationEfficiencyPct}%</div>
-                  <div>η_net  = (P_useful_occupied × 0.25 / P_elec) × 100% = {audit.totals.netSystemEfficiencyPct}% (electrical → occupied visible light)</div>
+                  <div>OLS Regression (n={audit.areaPowerRegression.n}): P_elec = {audit.areaPowerRegression.slope}·Area_m2 + ({audit.areaPowerRegression.intercept}) W, R² = {audit.areaPowerRegression.rSquared}</div>
+                  <div>η_util = (P_useful_occupied / P_elec) × 100% = {audit.totals.utilizationEfficiencyPct}% · η_net = {audit.totals.netSystemEfficiencyPct}%</div>
                 </div>
               </section>
 

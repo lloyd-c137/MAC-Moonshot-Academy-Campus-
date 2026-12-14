@@ -158,6 +158,8 @@ export const AUDIT_CONSTANTS = {
   visibleRadiantFraction: 0.25, // 25% visible light, 75% sensible heat dissipation
   utilizationFactor: 0.62,
   maintenanceFactor: 0.85,
+  gridCo2KgPerKwh: 0.581, // North China Grid emission factor (kg CO2 / kWh, MEE cited)
+  schoolDaysPerYear: 180,
   // Baseline school-day occupancy schedule factor (fraction of active/occupied time across operating window 08:00-21:00)
   defaultOccupancyByCategory: {
     classroom: 0.58,
@@ -183,6 +185,13 @@ function zoneOfSpace(space: CampusSpace): string {
 
 const LIT_BASIS_MAP = new Map(LIT_ROOMS.map((r) => [r.id, r]));
 
+export interface LinearRegressionResult {
+  n: number;
+  slope: number;
+  intercept: number;
+  rSquared: number;
+}
+
 export interface AuditSnapshot {
   timestamp: string;
   nodes: RoomAuditNode[];
@@ -200,15 +209,47 @@ export interface AuditSnapshot {
     utilizationEfficiencyPct: number;
     netSystemEfficiencyPct: number;
     dailyKwh: number;
+    dailyUsefulKwh: number;
     dailyCostYuan: number;
     dailyWasteKwh: number;
     dailyWasteCostYuan: number;
+    dailyCo2Kg: number;
+    annualKwh: number;
+    annualCostYuan: number;
+    annualCo2Kg: number;
     bottleneckZone: string;
     bottleneckEfficiencyPct: number;
   };
+  areaPowerRegression: LinearRegressionResult;
   sankeyLinks: SankeyLink[];
   zoneData: ZoneEfficiencyDatum[];
   hourlySeries: HourlyAuditPoint[];
+}
+
+function computeOlsRegression(points: Array<{ x: number; y: number }>): LinearRegressionResult {
+  const n = points.length;
+  if (n < 2) return { n, slope: 0, intercept: 0, rSquared: 0 };
+  const meanX = points.reduce((s, p) => s + p.x, 0) / n;
+  const meanY = points.reduce((s, p) => s + p.y, 0) / n;
+  let ssXX = 0;
+  let ssYY = 0;
+  let ssXY = 0;
+  for (const p of points) {
+    const dx = p.x - meanX;
+    const dy = p.y - meanY;
+    ssXX += dx * dx;
+    ssYY += dy * dy;
+    ssXY += dx * dy;
+  }
+  const slope = ssXX > 0 ? ssXY / ssXX : 0;
+  const intercept = meanY - slope * meanX;
+  const rSquared = ssXX > 0 && ssYY > 0 ? (ssXY * ssXY) / (ssXX * ssYY) : 0;
+  return {
+    n,
+    slope: Number(slope.toFixed(2)),
+    intercept: Number(intercept.toFixed(1)),
+    rSquared: Number(rSquared.toFixed(3)),
+  };
 }
 
 /**
@@ -405,12 +446,10 @@ export function computeEnergyAudit(
     ? Number((((usefulOccupiedW * AUDIT_CONSTANTS.visibleRadiantFraction) / inputW) * 100).toFixed(1))
     : 0;
 
-  // Operating day ~13 hours (08:00-21:00)
-  const operatingHours = 13;
-  const dailyKwh = Number(((inputW / 1000) * operatingHours).toFixed(1));
-  const dailyCostYuan = Number((dailyKwh * LIGHTING.pricePerKwh).toFixed(2));
-  const dailyWasteKwh = Number(((unoccupiedWasteW / 1000) * operatingHours).toFixed(1));
-  const dailyWasteCostYuan = Number((dailyWasteKwh * LIGHTING.pricePerKwh).toFixed(2));
+  // OLS Linear Regression: Floor Area (m2) -> Electrical Input Power (W)
+  const areaPowerRegression = computeOlsRegression(
+    nodes.map((n) => ({ x: n.areaM2, y: n.electricalInputW }))
+  );
 
   // Zone aggregation
   const zoneMap = new Map<string, RoomAuditNode[]>();
@@ -525,6 +564,17 @@ export function computeEnergyAudit(
     };
   });
 
+  // Integrate 24-hour curve directly so all hypotheses (including H1 post-17:40 shutoff) reflect accurately in daily/annual totals.
+  const dailyKwh = Number(hourlySeries.reduce((s, p) => s + p.simulatedInputKw, 0).toFixed(1));
+  const dailyUsefulKwh = Number(hourlySeries.reduce((s, p) => s + p.usefulKw, 0).toFixed(1));
+  const dailyWasteKwh = Number(hourlySeries.reduce((s, p) => s + p.wasteKw, 0).toFixed(1));
+  const dailyCostYuan = Number((dailyKwh * LIGHTING.pricePerKwh).toFixed(2));
+  const dailyWasteCostYuan = Number((dailyWasteKwh * LIGHTING.pricePerKwh).toFixed(2));
+  const dailyCo2Kg = Number((dailyKwh * AUDIT_CONSTANTS.gridCo2KgPerKwh).toFixed(1));
+  const annualKwh = Number((dailyKwh * AUDIT_CONSTANTS.schoolDaysPerYear).toFixed(0));
+  const annualCostYuan = Number((dailyCostYuan * AUDIT_CONSTANTS.schoolDaysPerYear).toFixed(0));
+  const annualCo2Kg = Number((dailyCo2Kg * AUDIT_CONSTANTS.schoolDaysPerYear).toFixed(0));
+
   return {
     timestamp: ts,
     nodes,
@@ -542,12 +592,18 @@ export function computeEnergyAudit(
       utilizationEfficiencyPct,
       netSystemEfficiencyPct,
       dailyKwh,
+      dailyUsefulKwh,
       dailyCostYuan,
       dailyWasteKwh,
       dailyWasteCostYuan,
+      dailyCo2Kg,
+      annualKwh,
+      annualCostYuan,
+      annualCo2Kg,
       bottleneckZone: bottleneck.zone,
       bottleneckEfficiencyPct: bottleneck.efficiencyPct,
     },
+    areaPowerRegression,
     sankeyLinks,
     zoneData,
     hourlySeries,
