@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Lightbulb, LightbulbOff, Power, X, Zap } from 'lucide-react';
+import { BarChart3, Lightbulb, LightbulbOff, Power, X, Zap } from 'lucide-react';
 import type { CampusSpace } from '../../types/campus';
 import { CLASSROOM_IDS, FULL_LOAD_W, LAMPS_PER_M2, LIGHTING, LIT_ROOMS, roomFigures, useEnergyMeter, type Lighting, type LitRoom } from '../../services/energyModel';
 import { displayCode, displayName } from './format';
@@ -39,6 +39,7 @@ interface EnergyPanelProps {
   lighting: Lighting;
   selectedSpaceId: string | null;
   onSelectSpace: (id: string) => void;
+  onOpenAudit?: () => void;
   onClose: () => void;
 }
 
@@ -47,7 +48,7 @@ interface EnergyPanelProps {
  * (12 × 40 W per classroom) and the switchboard state; turning lights off here or in a
  * room sheet changes them at once.
  */
-export const EnergyPanel: React.FC<EnergyPanelProps> = ({ isOpen, spaces, lighting, selectedSpaceId, onSelectSpace, onClose }) => {
+export const EnergyPanel: React.FC<EnergyPanelProps> = ({ isOpen, spaces, lighting, selectedSpaceId, onSelectSpace, onOpenAudit, onClose }) => {
   const byId = useMemo(() => new Map(spaces.map((s) => [s.id, s])), [spaces]);
   const { figures: f, lampsOf, setLamps, setAll } = lighting;
   const meter = useEnergyMeter(f.watts, isOpen);
@@ -129,6 +130,23 @@ export const EnergyPanel: React.FC<EnergyPanelProps> = ({ isOpen, spaces, lighti
             <Lightbulb className="h-4 w-4" />全部开灯
           </button>
         </div>
+
+        {onOpenAudit && (
+          <button
+            type="button"
+            onClick={onOpenAudit}
+            className="mt-2.5 flex w-full items-center justify-between rounded-[14px] border border-[#f5b623]/45 bg-[#fff9eb] px-3.5 py-2.5 text-left transition-colors hover:border-[#f5b623] hover:bg-[#fff3d6]"
+          >
+            <span className="flex items-center gap-2">
+              <BarChart3 className="h-4 w-4 text-[#c98a00]" />
+              <span>
+                <span className="block text-[12.5px] font-semibold text-ink">Cycle 2 能量审计仪表盘</span>
+                <span className="block text-[11px] text-crater">7 变量模型 · 桑基图/柱状图/趋势图 · 英文数据库与报告</span>
+              </span>
+            </span>
+            <span className="shrink-0 rounded-full bg-ink px-2.5 py-1 text-[11px] font-medium text-white">打开</span>
+          </button>
+        )}
 
         {/* Rooms, by group */}
         {groups.map(({ title, rooms, estimated }) => {

@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TopNav } from './components/ui/TopNav';
 import { EnergyPanel } from './components/ui/EnergyPanel';
+import { EnergyAuditModal } from './components/ui/EnergyAuditModal';
 import { litRoom, useLighting } from './services/energyModel';
 import { LayerRail } from './components/ui/LayerRail';
 import { ContextDetailPanel, type DetailTab } from './components/ui/ContextDetailPanel';
@@ -19,6 +20,9 @@ import { ToastProvider, useToast } from './components/ui/Toast';
 const NotAvailable: React.FC = () => null;
 const CampusCanvas = lazy(() => import('./components/canvas/CampusCanvas').then((m) => ({ default: m.CampusCanvas })));
 const AdminPage = lazy(() => import('./admin/AdminPage').then((m) => ({ default: m.AdminPage })));
+const BookingPage = lazy(() => import('./features/booking/BookingPage').then((m) => ({ default: m.BookingPage })));
+const LoginPage = lazy(() => import('./features/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
+const SessionGate = lazy(() => import('./features/auth/SessionGate').then((m) => ({ default: m.SessionGate })));
 const GeometryReviewEditor = import.meta.env.DEV ? lazy(() => import('./components/dev/GeometryReviewEditor').then((m) => ({ default: m.GeometryReviewEditor }))) : NotAvailable;
 const GeometryReviewSession = import.meta.env.DEV ? lazy(() => import('./components/dev/GeometryReviewSession').then((m) => ({ default: m.GeometryReviewSession }))) : NotAvailable;
 const BuildingPreviewV6 = import.meta.env.DEV ? lazy(() => import('./components/dev/BuildingPreviewV6').then((m) => ({ default: m.BuildingPreviewV6 }))) : NotAvailable;
@@ -49,6 +53,7 @@ function CampusApp() {
   const { config, ready } = useCampusConfig();
   const { readings: live, refreshing: refreshingSensors, refresh: refreshSensors } = useLiveSensors(config, ready);
   const lighting = useLighting();
+  const [auditOpen, setAuditOpen] = useState(false);
   const spaces = useMemo(() => buildSpaces(CAMPUS_SPACES, config, live).map((s) => (
     (() => {
       const lit = litRoom(s.id);
@@ -200,7 +205,7 @@ function CampusApp() {
   // Escape closes the topmost layer first. Dialogs handle their own Escape.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (findOpen || momentSpaceId) return;
+      if (findOpen || momentSpaceId || auditOpen) return;
       const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes((event.target as HTMLElement).tagName);
       if (guiding && !typing && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
         event.preventDefault();
@@ -215,7 +220,7 @@ function CampusApp() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [findOpen, momentSpaceId, leftPanel, pickField, closeRoute, guiding, guideStep, goToStep]);
+  }, [findOpen, momentSpaceId, auditOpen, leftPanel, pickField, closeRoute, guiding, guideStep, goToStep]);
 
   return (
     <main className={`relative h-dvh w-screen overflow-hidden text-ink transition-colors duration-700 ${energyOpen ? 'night bg-[#0a0f1c]' : 'bg-regolith'}`}>
@@ -313,9 +318,18 @@ function CampusApp() {
           lighting={lighting}
           selectedSpaceId={selectedSpaceId}
           onSelectSpace={(id) => setSelectedSpaceId(id)}
+          onOpenAudit={() => setAuditOpen(true)}
           onClose={() => setLeftPanel('none')}
         />
       )}
+
+      <EnergyAuditModal
+        isOpen={auditOpen}
+        onClose={() => setAuditOpen(false)}
+        spaces={spaces}
+        lighting={lighting}
+        onSelectSpace={(id) => setSelectedSpaceId(id)}
+      />
 
       <ContextDetailPanel
         space={selectedSpace}
@@ -329,6 +343,7 @@ function CampusApp() {
         onShare={shareSpace}
         onRouteTo={(id) => openRoute('to', id)}
         onRouteFrom={(id) => openRoute('from', id)}
+        onBook={(id) => { window.location.assign(`/booking?space=${encodeURIComponent(id)}`); }}
         lampsOn={selectedSpace?.lighting?.lampsOn}
         lampsTotal={selectedSpace?.lighting?.lampsTotal}
         lampsEstimated={selectedSpace?.lighting?.estimated}
@@ -372,7 +387,10 @@ export default function App() {
   if (path === '/tab/demo' || path.startsWith('/tab/demo/')) return <RetiredTabDemoRoute />;
   return (
     <ToastProvider>
-      {path === '/admin' ? <Suspense fallback={null}><AdminPage /></Suspense> : <CampusApp />}
+      {path === '/admin' ? <Suspense fallback={null}><SessionGate requiredRole="admin"><AdminPage /></SessionGate></Suspense>
+        : path === '/booking' ? <Suspense fallback={<DismissSplash />}><SessionGate><BookingPage /></SessionGate></Suspense>
+          : path === '/login' ? <Suspense fallback={<DismissSplash />}><LoginPage /></Suspense>
+          : <CampusApp />}
     </ToastProvider>
   );
 }

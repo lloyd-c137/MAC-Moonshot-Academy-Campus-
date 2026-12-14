@@ -7,6 +7,11 @@ coverage/
 *.log
 .env*
 !.env.example
+.dev.vars*
+!.dev.vars.example
+wrangler.staging.toml
+wrangler.toml
+/firmware/tab/include/tab/device_config.local.h
 .playwright-cli/
 __pycache__/
 *.py[cod]
@@ -18,6 +23,10 @@ output/playwright/*
 !output/playwright/architecture-preview-v6-rotated.png
 !output/playwright/architecture-v7-*.png
 !output/playwright/architecture-v8-*.png
+!output/playwright/mac-m3-events-admin-panel.png
+!output/playwright/mac-m4-booking-page.png
+!output/playwright/mac-m4-booking-mobile.png
+!output/playwright/mac-m5-tab-device-admin.png
 !output/architecture-v8/
 output/architecture-v8/*
 !output/architecture-v8/*.png
